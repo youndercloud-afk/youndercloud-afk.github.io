@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Guía de Estudio Completa</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFBFD;
+  --card:#fff;
+  --text:#3D2637;
+  --muted:#9E7E8C;
+  --border:#F5D7E5;
+  --shadow:0 2px 18px rgba(219,39,119,.07);
+  --shadow2:0 8px 32px rgba(219,39,119,.14);
+  --pink:#F472B6;
+  --pink-l:#FFF0F7;
+  --pink-m:#FBCFE8;
+  --rose:#BE185D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',sans-serif;
+  background-color:var(--bg);
+  background-image:radial-gradient(circle,#F9A8D4 1.8px,transparent 1.8px);
+  background-size:28px 28px;
+  color:var(--text);
+  line-height:1.6;
+}
+[id]{scroll-margin-top:82px}
+
+/* ── DECORACIÓN DE FONDO (esquinas, NO molesta al contenido) ── */
+.deco-fixed{position:fixed;pointer-events:none;z-index:999;}
+.deco-tr{top:0;right:0;width:240px;height:240px;opacity:.5}
+.deco-bl{bottom:0;left:0;width:200px;height:200px;opacity:.45;transform:scaleX(-1)}
+
+/* ── HEADER ── */
+.hdr{
+  position:sticky;top:0;z-index:200;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:2px solid #FBCFE8;
+  height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.5rem;
+}
+.hdr-title{
+  font-family:'Dancing Script',cursive;
+  font-weight:700;font-size:1.6rem;
+  background:linear-gradient(135deg,#EC4899,#F9A8D4,#C026D3);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:flex;align-items:center;gap:.4rem;
+  filter:drop-shadow(0 1px 2px rgba(236,72,153,.2));
+}
+.hdr-star{font-size:1rem;-webkit-text-fill-color:#F9A8D4;animation:twinkle 2.5s ease-in-out infinite}
+.hdr-star:nth-child(3){animation-delay:.8s}
+@keyframes twinkle{0%,100%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+.tabs{display:flex;gap:.5rem}
+.tab-btn{
+  padding:.45rem 1.25rem;border:2px solid #FBCFE8;border-radius:50px;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.82rem;
+  cursor:pointer;transition:all .25s;background:#FFF5F8;color:var(--muted);
+}
+.tab-btn.tl{background:linear-gradient(135deg,#F472B6,#EC4899);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(236,72,153,.3)}
+.tab-btn.tm{background:linear-gradient(135deg,#4361EE,#7B2FBE);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(67,97,238,.3)}
+.tab-btn:not(.tl):not(.tm):hover{background:#FCE7F3}
+
+/* ── LAYOUT ── */
+.layout{display:flex;min-height:calc(100vh - 68px)}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:252px;min-width:252px;
+  position:sticky;top:68px;height:calc(100vh - 68px);
+  overflow-y:auto;
+  background:linear-gradient(180deg,#FFF8FC 0%,#FFF5F9 100%);
+  border-right:1.5px solid #FBCFE8;
+  padding:1.2rem .8rem;
+}
+.sidebar::-webkit-scrollbar{width:3px}
+.sidebar::-webkit-scrollbar-thumb{background:#F9A8D4;border-radius:2px}
+.sb-section{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.65rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--pink);margin:1rem 0 .4rem;padding-left:.5rem;
+}
+.sb-link{
+  display:flex;align-items:center;gap:.5rem;padding:.42rem .65rem;
+  border-radius:8px;font-size:.82rem;font-weight:600;
+  color:var(--text);text-decoration:none;transition:all .18s;
+  border-left:3px solid transparent;margin-bottom:2px;
+}
+.sb-link:hover{background:#FCE7F3}
+.sb-link.active{background:#FCE7F3;border-left-color:#EC4899;color:#BE185D}
+.sb-link span.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* ── MAIN ── */
+.main{flex:1;padding:1.75rem 1.5rem;max-width:calc(100% - 252px)}
+.section{display:none}
+.section.visible{display:block}
+
+/* ── SECTION TITLE ── */
+.sec-title{
+  font-family:'Dancing Script',cursive;font-weight:700;font-size:2.1rem;
+  margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem;
+}
+
+/* ── TOPIC CARD ── */
+.card{
+  background:var(--card);border-radius:18px;
+  box-shadow:var(--shadow);
+  margin-bottom:1.75rem;overflow:hidden;transition:box-shadow .25s, transform .2s;
+  border:1px solid #FDE8F3;
+}
+.card:hover{box-shadow:var(--shadow2);transform:translateY(-1px)}
+.card-hdr{padding:1.1rem 1.6rem;display:flex;align-items:center;gap:.75rem;position:relative;overflow:hidden}
+.card-hdr::after{
+  content:'';position:absolute;right:-20px;top:-20px;
+  width:80px;height:80px;border-radius:50%;
+  background:rgba(255,255,255,.12);
+}
+.card-icon{font-size:1.5rem;line-height:1}
+.card-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:#fff}
+.card-body{padding:1.6rem}
+
+/* ── DEFINITION ── */
+.def{
+  background:#FFF5FA;border-radius:10px;
+  padding:.9rem 1.1rem;margin-bottom:1.1rem;
+  border-left:4px solid #F472B6;
+}
+.def-lbl{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#BE185D;margin-bottom:.3rem}
+.def p{font-size:.9rem;line-height:1.6;color:#4A3040;margin:0}
+
+/* ── EXAMPLE ── */
+.ex{background:#FFF8F0;border:1px solid #FDE68A;border-radius:9px;padding:.75rem 1rem;margin:.6rem 0}
+.ex-lbl{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#92400E;margin-bottom:.25rem}
+.ex p,.ex ul{font-size:.87rem;color:#78350F;margin:0}
+.ex ul{padding-left:1.2rem}
+.ex li{margin-bottom:.15rem}
+
+/* ── FORMULA ── */
+.fml{
+  background:linear-gradient(135deg,#FFF0F7,#FCE7F3);
+  border:1px solid #FBCFE8;border-radius:11px;
+  padding:.9rem 1.25rem;margin:.6rem 0;text-align:center;
+}
+.fml-lbl{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#9D174D;margin-bottom:.4rem}
+.fml-text{font-family:'Courier New',monospace;font-size:1rem;font-weight:700;color:#831843;line-height:1.8}
+.fml-note{font-size:.78rem;color:#BE185D;margin-top:.3rem}
+
+/* ── TABLES ── */
+.tbl-wrap{overflow-x:auto;margin:.8rem 0;border-radius:10px;border:1px solid #F5D7E5}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th{
+  background:linear-gradient(135deg,#5B2150,#7B2F6E);
+  color:#fff;padding:.65rem 1rem;text-align:left;
+  font-family:'Syne',sans-serif;font-weight:600;font-size:.82rem;
+}
+td{padding:.55rem 1rem;border-bottom:1px solid #FDE8F3;color:#4A3040;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#FFF5F9}
+.t-center{text-align:center}
+
+/* ── MINI CARDS GRID ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:.85rem;margin:.8rem 0}
+.mc{background:#FFF8FB;border-radius:10px;padding:.8rem .95rem;border-top:3px solid #FBCFE8}
+.mc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;color:var(--text);margin-bottom:.3rem}
+.mc-text{font-size:.8rem;color:var(--muted);line-height:1.5}
+
+/* ── SUBTÍTULO ── */
+h3{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);
+  margin:1.1rem 0 .5rem;padding-bottom:.3rem;
+  border-bottom:2px solid #FBCFE8;
+}
+h3:first-child{margin-top:0}
+p{font-size:.89rem;line-height:1.7;color:#4A3040;margin-bottom:.65rem}
+ul,ol{padding-left:1.4rem;margin-bottom:.65rem}
+li{font-size:.86rem;line-height:1.6;color:#4A3040;margin-bottom:.2rem}
+strong{color:var(--text);font-weight:700}
+.tag{display:inline-block;padding:.15rem .6rem;border-radius:50px;font-size:.72rem;font-weight:600;margin:.15rem}
+.tag-list{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0}
+
+/* ── TRIG VISUAL ── */
+.trig-box{background:linear-gradient(135deg,#1E3A5F,#2D5986);border-radius:12px;padding:1.25rem;display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap;margin:.8rem 0}
+.triangle-svg{flex-shrink:0}
+.trig-mnemo{color:#fff;font-size:.95rem}
+.trig-mnemo .row{display:flex;gap:.5rem;margin-bottom:.4rem;align-items:center}
+.trig-mnemo .row span{background:rgba(255,255,255,.15);padding:.2rem .6rem;border-radius:6px;font-family:'Courier New',monospace;font-weight:700;font-size:.9rem}
+.trig-mnemo .row em{color:#93C5FD;font-style:normal;font-size:.82rem}
+
+/* ── STEPS ── */
+.step{display:flex;gap:.7rem;align-items:flex-start;background:#FFF0F7;border-radius:9px;padding:.75rem .9rem;margin-bottom:.5rem}
+.step-n{
+  width:26px;height:26px;min-width:26px;
+  background:linear-gradient(135deg,#EC4899,#F472B6);
+  color:#fff;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.75rem;font-family:'Syne',sans-serif;
+}
+.step p{margin:0;font-size:.85rem;color:#831843}
+
+/* ── TWO COL ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:.8rem 0}
+@media(max-width:600px){.two-col{grid-template-columns:1fr}}
+
+/* ── HIGHLIGHTS ── */
+.hl{background:#FEF3C7;padding:.05rem .35rem;border-radius:4px;font-weight:600}
+.hl-b{background:#DBEAFE;padding:.05rem .35rem;border-radius:4px;font-weight:600}
+.hl-g{background:#D1FAE5;padding:.05rem .35rem;border-radius:4px;font-weight:600}
+.hl-p{background:#FCE7F3;padding:.05rem .35rem;border-radius:4px;font-weight:600}
+
+/* ── MENU BTN (solo móvil) ── */
+.menu-btn{
+  display:none;
+  background:none;border:none;cursor:pointer;
+  padding:.3rem .4rem;border-radius:8px;
+  flex-direction:column;gap:4px;
+  transition:background .2s;
+}
+.menu-btn:hover{background:#FCE7F3}
+.menu-btn span{display:block;width:22px;height:2.5px;background:var(--pink);border-radius:3px;transition:all .3s}
+.sidebar-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(61,38,55,.35);
+  z-index:199;backdrop-filter:blur(2px);
+}
+
+/* ── TABLET (iPad) ── */
+@media(max-width:1024px) and (min-width:601px){
+  .sidebar{width:210px;min-width:210px}
+  .main{max-width:calc(100% - 210px)}
+  .sb-link{font-size:.78rem;padding:.38rem .55rem}
+}
+
+/* ── MÓVIL ── */
+@media(max-width:600px){
+  .menu-btn{display:flex}
+  .sidebar{
+    position:fixed;top:0;left:0;
+    height:100vh;width:260px;
+    transform:translateX(-100%);
+    transition:transform .3s cubic-bezier(.4,0,.2,1);
+    z-index:400;padding-top:68px;
+    box-shadow:4px 0 24px rgba(219,39,119,.15);
+  }
+  .sidebar.sb-open{transform:translateX(0)}
+  .sidebar-overlay.sb-open{display:block}
+  .main{max-width:100%;padding:1rem}
+  .hdr{padding:0 .85rem;height:56px;gap:.3rem}
+  .hdr-title{font-size:1rem;gap:.2rem}
+  .hdr-star{display:none}
+  .tab-btn{padding:.35rem .65rem;font-size:.72rem}
+  .tabs{gap:.25rem}
+  .deco-tr{width:130px;height:130px;opacity:.38}
+  .deco-bl{width:110px;height:110px;opacity:.32}
+  .sec-title{font-size:1.6rem}
+}
+@media print{
+  .hdr,.sidebar,.deco-fixed{display:none}
+  .section{display:block!important}
+  .card{page-break-inside:avoid;box-shadow:none;border:1px solid #FBCFE8}
+}
+
+/* ── QUIZ SECTION ── */
+.quiz-section{margin-top:1.5rem;border-top:2px dashed #FBCFE8;padding-top:1.2rem}
+.quiz-header{display:flex;align-items:center;gap:.5rem;margin-bottom:.65rem}
+.quiz-badge{
+  background:linear-gradient(135deg,#EC4899,#C026D3);color:#fff;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.68rem;
+  letter-spacing:.07em;text-transform:uppercase;
+  padding:.25rem .8rem;border-radius:50px;
+}
+.quiz-reset{
+  margin-left:auto;padding:.22rem .7rem;
+  border:1.5px solid #FBCFE8;border-radius:20px;
+  background:#FFF0F7;color:#BE185D;
+  font-size:.73rem;font-weight:700;cursor:pointer;transition:all .2s;
+}
+.quiz-reset:hover{background:#FCE7F3;border-color:#F472B6}
+.quiz-q{font-size:.92rem;font-weight:700;color:#3D2637;margin-bottom:.75rem;line-height:1.55}
+.quiz-opts{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.2rem}
+.opt-btn{
+  text-align:left;padding:.6rem .95rem;
+  border:1.5px solid #FBCFE8;border-radius:9px;
+  background:#FFF8FB;color:#3D2637;
+  font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:600;
+  cursor:pointer;transition:all .22s;
+}
+.opt-btn:hover:not(:disabled){background:#FCE7F3;border-color:#F472B6;transform:translateX(4px)}
+.opt-btn:disabled{cursor:default}
+.opt-btn.opt-correct{background:#D1FAE5!important;border-color:#10B981!important;color:#065F46!important;font-weight:700}
+.opt-btn.opt-wrong{background:#FEE2E2!important;border-color:#EF4444!important;color:#991B1B!important;opacity:.75}
+.quiz-fb{
+  margin-top:.85rem;border-radius:10px;padding:.9rem 1.1rem;
+  animation:fbIn .35s ease;
+}
+.fb-ok{background:linear-gradient(135deg,#D1FAE5,#ECFDF5);border:1.5px solid #10B981}
+.fb-no{background:linear-gradient(135deg,#FFF7ED,#FEF3C7);border:1.5px solid #F59E0B}
+.fb-title{font-family:'Syne',sans-serif;font-weight:800;font-size:.92rem;margin-bottom:.3rem}
+.fb-ok .fb-title{color:#065F46}
+.fb-no .fb-title{color:#92400E}
+.fb-ok p,.fb-no p{font-size:.85rem;margin:0;line-height:1.6}
+.fb-ok p{color:#064E3B}
+.fb-no p{color:#78350F}
+@keyframes fbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── BOTÓN FLOTANTE (FAB) + PANEL DE TEMAS ── */
+.fab{
+  position:fixed;bottom:1.6rem;right:1.4rem;
+  width:54px;height:54px;
+  background:linear-gradient(135deg,#EC4899,#C026D3);
+  border-radius:50%;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;
+  box-shadow:0 4px 20px rgba(236,72,153,.45);
+  z-index:500;transition:transform .2s,box-shadow .2s;
+}
+.fab:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(236,72,153,.55)}
+.fab:active{transform:scale(.94)}
+/* FAB solo visible en móvil — en tablet e iPad ya hay sidebar */
+@media(min-width:601px){.fab{display:none}}
+
+/* Panel de temas (bottom sheet) */
+.topics-overlay{
+  position:fixed;inset:0;z-index:600;
+  background:rgba(61,38,55,.45);
+  backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;
+}
+.topics-overlay.ts-open{opacity:1;pointer-events:auto}
+.topics-sheet{
+  position:absolute;bottom:0;left:0;right:0;
+  max-height:78vh;
+  background:#fff;
+  border-radius:22px 22px 0 0;
+  padding:0 1.2rem 2rem;
+  overflow-y:auto;
+  transform:translateY(100%);
+  transition:transform .32s cubic-bezier(.4,0,.2,1);
+  border-top:3px solid #FBCFE8;
+}
+.topics-overlay.ts-open .topics-sheet{transform:translateY(0)}
+.sheet-drag{
+  width:44px;height:5px;border-radius:3px;
+  background:#FBCFE8;margin:1rem auto .8rem;
+}
+.sheet-title{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;
+  color:var(--rose);margin-bottom:.9rem;
+  display:flex;align-items:center;gap:.4rem;
+}
+.sheet-section{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.62rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--pink);margin:1rem 0 .45rem;
+}
+.sheet-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:.4rem;
+}
+.sheet-chip{
+  display:flex;align-items:center;gap:.4rem;
+  padding:.5rem .75rem;
+  background:#FFF8FB;border:1.5px solid #FBCFE8;border-radius:10px;
+  font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:700;
+  color:#3D2637;text-decoration:none;
+  transition:all .18s;
+}
+.sheet-chip:hover{background:#FCE7F3;border-color:#F472B6;color:#BE185D}
+.sheet-chip .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<!-- ✿ DECORACIÓN DE ESQUINAS (no interfiere con contenido) -->
+<div class="deco-fixed deco-tr" aria-hidden="true">
+<svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <!-- Flor grande -->
+  <g transform="translate(170,55)">
+    <ellipse cx="0" cy="-28" rx="13" ry="20" fill="#F9A8D4" transform="rotate(0)"/>
+    <ellipse cx="0" cy="-28" rx="13" ry="20" fill="#FBCFE8" transform="rotate(72)"/>
+    <ellipse cx="0" cy="-28" rx="13" ry="20" fill="#F9A8D4" transform="rotate(144)"/>
+    <ellipse cx="0" cy="-28" rx="13" ry="20" fill="#FBCFE8" transform="rotate(216)"/>
+    <ellipse cx="0" cy="-28" rx="13" ry="20" fill="#F9A8D4" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="12" fill="#FEF9C3"/>
+    <circle cx="0" cy="0" r="5" fill="#FDE68A"/>
+  </g>
+  <!-- Flor mediana -->
+  <g transform="translate(90,30)">
+    <ellipse cx="0" cy="-20" rx="9" ry="14" fill="#FBCFE8" transform="rotate(0)"/>
+    <ellipse cx="0" cy="-20" rx="9" ry="14" fill="#F9A8D4" transform="rotate(72)"/>
+    <ellipse cx="0" cy="-20" rx="9" ry="14" fill="#FBCFE8" transform="rotate(144)"/>
+    <ellipse cx="0" cy="-20" rx="9" ry="14" fill="#F9A8D4" transform="rotate(216)"/>
+    <ellipse cx="0" cy="-20" rx="9" ry="14" fill="#FBCFE8" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="8" fill="#FEF9C3"/>
+    <circle cx="0" cy="0" r="3.5" fill="#FDE68A"/>
+  </g>
+  <!-- Flor pequeña -->
+  <g transform="translate(210,130)">
+    <ellipse cx="0" cy="-14" rx="6" ry="10" fill="#F9A8D4" transform="rotate(0)"/>
+    <ellipse cx="0" cy="-14" rx="6" ry="10" fill="#FBCFE8" transform="rotate(72)"/>
+    <ellipse cx="0" cy="-14" rx="6" ry="10" fill="#F9A8D4" transform="rotate(144)"/>
+    <ellipse cx="0" cy="-14" rx="6" ry="10" fill="#FBCFE8" transform="rotate(216)"/>
+    <ellipse cx="0" cy="-14" rx="6" ry="10" fill="#F9A8D4" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="6" fill="#FEF9C3"/>
+    <circle cx="0" cy="0" r="2.5" fill="#FDE68A"/>
+  </g>
+  <!-- Hojitas -->
+  <ellipse cx="130" cy="80" rx="8" ry="18" fill="#BBF7D0" transform="rotate(-30,130,80)"/>
+  <ellipse cx="145" cy="100" rx="7" ry="15" fill="#86EFAC" transform="rotate(20,145,100)"/>
+  <ellipse cx="240" cy="80" rx="6" ry="14" fill="#BBF7D0" transform="rotate(50,240,80)"/>
+  <!-- Estrellitas -->
+  <polygon points="55,70 57,64 59,70 65,70 60,74 62,80 57,76 52,80 54,74 49,70" fill="#FDE68A" opacity=".8"/>
+  <polygon points="240,40 241.5,35 243,40 248,40 244,43 245.5,48 241.5,45 237.5,48 239,43 235,40" fill="#FBCFE8" opacity=".9"/>
+  <polygon points="110,100 111,96 112,100 116,100 113,102.5 114,106.5 111,104 108,106.5 109,102.5 106,100" fill="#FDE68A" opacity=".7"/>
+  <!-- Puntitos -->
+  <circle cx="65" cy="45" r="4" fill="#FBCFE8"/>
+  <circle cx="180" cy="20" r="3" fill="#F9A8D4"/>
+  <circle cx="255" cy="55" r="5" fill="#FCE7F3"/>
+  <circle cx="160" cy="100" r="3" fill="#FBCFE8"/>
+</svg>
+</div>
+
+<div class="deco-fixed deco-bl" aria-hidden="true">
+<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <g transform="translate(60,160)">
+    <ellipse cx="0" cy="-24" rx="11" ry="17" fill="#FBCFE8" transform="rotate(0)"/>
+    <ellipse cx="0" cy="-24" rx="11" ry="17" fill="#F9A8D4" transform="rotate(72)"/>
+    <ellipse cx="0" cy="-24" rx="11" ry="17" fill="#FBCFE8" transform="rotate(144)"/>
+    <ellipse cx="0" cy="-24" rx="11" ry="17" fill="#F9A8D4" transform="rotate(216)"/>
+    <ellipse cx="0" cy="-24" rx="11" ry="17" fill="#FBCFE8" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="10" fill="#FEF9C3"/>
+    <circle cx="0" cy="0" r="4" fill="#FDE68A"/>
+  </g>
+  <g transform="translate(150,190)">
+    <ellipse cx="0" cy="-16" rx="7" ry="11" fill="#F9A8D4" transform="rotate(0)"/>
+    <ellipse cx="0" cy="-16" rx="7" ry="11" fill="#FBCFE8" transform="rotate(72)"/>
+    <ellipse cx="0" cy="-16" rx="7" ry="11" fill="#F9A8D4" transform="rotate(144)"/>
+    <ellipse cx="0" cy="-16" rx="7" ry="11" fill="#FBCFE8" transform="rotate(216)"/>
+    <ellipse cx="0" cy="-16" rx="7" ry="11" fill="#F9A8D4" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="7" fill="#FEF9C3"/>
+    <circle cx="0" cy="0" r="3" fill="#FDE68A"/>
+  </g>
+  <ellipse cx="100" cy="140" rx="7" ry="16" fill="#BBF7D0" transform="rotate(15,100,140)"/>
+  <ellipse cx="120" cy="155" rx="6" ry="13" fill="#86EFAC" transform="rotate(-20,120,155)"/>
+  <polygon points="170,140 171.5,135 173,140 178,140 174,143 175.5,148 171.5,145 167.5,148 169,143 165,140" fill="#FDE68A" opacity=".8"/>
+  <circle cx="30" cy="180" r="4" fill="#FBCFE8"/>
+  <circle cx="190" cy="160" r="3" fill="#F9A8D4"/>
+</svg>
+</div>
+
+<!-- Overlay sidebar existente -->
+<div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+
+<!-- ✿ PANEL FLOTANTE DE TEMAS (móvil/tablet) -->
+<div class="topics-overlay" id="ts-overlay" onclick="closeTopics(event)">
+  <div class="topics-sheet" id="ts-sheet">
+    <div class="sheet-drag"></div>
+    <div class="sheet-title">🌸 Temas de la guía</div>
+
+    <div id="ts-lengua">
+      <div class="sheet-section">Lengua</div>
+      <div class="sheet-grid">
+        <a class="sheet-chip" href="#yuxtaposicion" onclick="closeTopics()"><span class="dot" style="background:#E84393"></span>Yuxtaposición</a>
+        <a class="sheet-chip" href="#sustantivos" onclick="closeTopics()"><span class="dot" style="background:#FF6B35"></span>Sustantivos</a>
+        <a class="sheet-chip" href="#adjetivos" onclick="closeTopics()"><span class="dot" style="background:#F7B731"></span>Adjetivos</a>
+        <a class="sheet-chip" href="#verbos" onclick="closeTopics()"><span class="dot" style="background:#20BF6B"></span>Verbos</a>
+        <a class="sheet-chip" href="#adverbios" onclick="closeTopics()"><span class="dot" style="background:#4361EE"></span>Adverbios</a>
+        <a class="sheet-chip" href="#preposiciones" onclick="closeTopics()"><span class="dot" style="background:#A55EEA"></span>Preposiciones</a>
+        <a class="sheet-chip" href="#conjunciones" onclick="closeTopics()"><span class="dot" style="background:#FC5C7D"></span>Conjunciones</a>
+        <a class="sheet-chip" href="#comp-directo" onclick="closeTopics()"><span class="dot" style="background:#FF9500"></span>Comp. Directo</a>
+        <a class="sheet-chip" href="#paronimos" onclick="closeTopics()"><span class="dot" style="background:#00B894"></span>Parónimos</a>
+        <a class="sheet-chip" href="#voz-pasiva" onclick="closeTopics()"><span class="dot" style="background:#6C5CE7"></span>Voz Pasiva</a>
+        <a class="sheet-chip" href="#pron-relativos" onclick="closeTopics()"><span class="dot" style="background:#F7C948"></span>Pron. Relativos</a>
+        <a class="sheet-chip" href="#funciones-lengua" onclick="closeTopics()"><span class="dot" style="background:#E84393"></span>Func. Lengua</a>
+        <a class="sheet-chip" href="#tipos-textos" onclick="closeTopics()"><span class="dot" style="background:#26C6DA"></span>Tipos Textos</a>
+        <a class="sheet-chip" href="#analogias" onclick="closeTopics()"><span class="dot" style="background:#FF7675"></span>Analogías</a>
+      </div>
+    </div>
+
+    <div id="ts-math" style="display:none">
+      <div class="sheet-section">Matemáticas</div>
+      <div class="sheet-grid">
+        <a class="sheet-chip" href="#ley-senos" onclick="closeTopics()"><span class="dot" style="background:#2980B9"></span>Ley Senos/Cos.</a>
+        <a class="sheet-chip" href="#trigonometria" onclick="closeTopics()"><span class="dot" style="background:#8E44AD"></span>Sen, Cos, Tan</a>
+        <a class="sheet-chip" href="#recta" onclick="closeTopics()"><span class="dot" style="background:#16A085"></span>La Recta</a>
+        <a class="sheet-chip" href="#parabola" onclick="closeTopics()"><span class="dot" style="background:#D35400"></span>Parábola</a>
+        <a class="sheet-chip" href="#circunferencia" onclick="closeTopics()"><span class="dot" style="background:#C0392B"></span>Circunferencia</a>
+        <a class="sheet-chip" href="#areas" onclick="closeTopics()"><span class="dot" style="background:#27AE60"></span>Áreas</a>
+        <a class="sheet-chip" href="#regla-corresp" onclick="closeTopics()"><span class="dot" style="background:#1565C0"></span>Regla Corresp.</a>
+        <a class="sheet-chip" href="#combinaciones" onclick="closeTopics()"><span class="dot" style="background:#6C3483"></span>Combinaciones</a>
+        <a class="sheet-chip" href="#dispersion" onclick="closeTopics()"><span class="dot" style="background:#117A65"></span>Dispersión</a>
+        <a class="sheet-chip" href="#secciones-circulo" onclick="closeTopics()"><span class="dot" style="background:#1A5276"></span>Secc. Círculo</a>
+        <a class="sheet-chip" href="#areas-sombreadas" onclick="closeTopics()"><span class="dot" style="background:#6E2F91"></span>Áreas Sombreadas</a>
+        <a class="sheet-chip" href="#volumenes" onclick="closeTopics()"><span class="dot" style="background:#1B4F72"></span>Volúmenes</a>
+        <a class="sheet-chip" href="#dominios" onclick="closeTopics()"><span class="dot" style="background:#922B21"></span>Dominios</a>
+        <a class="sheet-chip" href="#valor-absoluto" onclick="closeTopics()"><span class="dot" style="background:#145A32"></span>Valor Absoluto</a>
+        <a class="sheet-chip" href="#func-exp" onclick="closeTopics()"><span class="dot" style="background:#784212"></span>Func. Exponencial</a>
+        <a class="sheet-chip" href="#elipses" onclick="closeTopics()"><span class="dot" style="background:#212F3D"></span>Elipses</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Botón flotante -->
+<button class="fab" id="fab-btn" onclick="openTopics()" aria-label="Ver temas">📋</button>
+
+<header class="hdr">
+  <button class="menu-btn" id="menu-btn" onclick="toggleSidebar()" aria-label="Menú de temas">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="hdr-title">
+    <span class="hdr-star">✦</span>
+    Guía de Estudio
+    <span class="hdr-star">✦</span>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn tl" id="btn-l" onclick="sw('l')">📝 Lengua</button>
+    <button class="tab-btn" id="btn-m" onclick="sw('m')">🔢 Matemáticas</button>
+  </div>
+</header>
+
+<div class="layout">
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div id="nav-l">
+    <div class="sb-section">Lengua</div>
+    <a class="sb-link" href="#yuxtaposicion"><span class="dot" style="background:#E84393"></span>Yuxtaposición</a>
+    <a class="sb-link" href="#sustantivos"><span class="dot" style="background:#FF6B35"></span>Sustantivos</a>
+    <a class="sb-link" href="#adjetivos"><span class="dot" style="background:#F7B731"></span>Adjetivos</a>
+    <a class="sb-link" href="#verbos"><span class="dot" style="background:#20BF6B"></span>Verbos</a>
+    <a class="sb-link" href="#adverbios"><span class="dot" style="background:#4361EE"></span>Adverbios</a>
+    <a class="sb-link" href="#preposiciones"><span class="dot" style="background:#A55EEA"></span>Preposiciones</a>
+    <a class="sb-link" href="#conjunciones"><span class="dot" style="background:#FC5C7D"></span>Conjunciones</a>
+    <a class="sb-link" href="#comp-directo"><span class="dot" style="background:#FF9500"></span>Complemento Directo</a>
+    <a class="sb-link" href="#paronimos"><span class="dot" style="background:#00B894"></span>Parónimos</a>
+    <a class="sb-link" href="#voz-pasiva"><span class="dot" style="background:#6C5CE7"></span>Voz Pasiva</a>
+    <a class="sb-link" href="#pron-relativos"><span class="dot" style="background:#F7C948"></span>Pronombres Relativos</a>
+    <a class="sb-link" href="#funciones-lengua"><span class="dot" style="background:#E84393"></span>Funciones de la Lengua</a>
+    <a class="sb-link" href="#tipos-textos"><span class="dot" style="background:#26C6DA"></span>Tipos de Textos</a>
+    <a class="sb-link" href="#analogias"><span class="dot" style="background:#FF7675"></span>Analogías</a>
+  </div>
+  <div id="nav-m" style="display:none">
+    <div class="sb-section">Matemáticas</div>
+    <a class="sb-link" href="#ley-senos"><span class="dot" style="background:#2980B9"></span>Ley de Senos y Cosenos</a>
+    <a class="sb-link" href="#trigonometria"><span class="dot" style="background:#8E44AD"></span>Sen, Cos, Tan</a>
+    <a class="sb-link" href="#recta"><span class="dot" style="background:#16A085"></span>Fórmulas de la Recta</a>
+    <a class="sb-link" href="#parabola"><span class="dot" style="background:#D35400"></span>Fórmulas de la Parábola</a>
+    <a class="sb-link" href="#circunferencia"><span class="dot" style="background:#C0392B"></span>Circunferencia</a>
+    <a class="sb-link" href="#areas"><span class="dot" style="background:#27AE60"></span>Áreas de Figuras</a>
+    <a class="sb-link" href="#regla-corresp"><span class="dot" style="background:#1565C0"></span>Regla de Correspondencia</a>
+    <a class="sb-link" href="#combinaciones"><span class="dot" style="background:#6C3483"></span>Combinaciones</a>
+    <a class="sb-link" href="#dispersion"><span class="dot" style="background:#117A65"></span>Medidas de Dispersión</a>
+    <a class="sb-link" href="#secciones-circulo"><span class="dot" style="background:#1A5276"></span>Secciones del Círculo</a>
+    <a class="sb-link" href="#areas-sombreadas"><span class="dot" style="background:#6E2F91"></span>Áreas Sombreadas</a>
+    <a class="sb-link" href="#volumenes"><span class="dot" style="background:#1B4F72"></span>Volúmenes</a>
+    <a class="sb-link" href="#dominios"><span class="dot" style="background:#922B21"></span>Dominios</a>
+    <a class="sb-link" href="#valor-absoluto"><span class="dot" style="background:#145A32"></span>Valor Absoluto</a>
+    <a class="sb-link" href="#func-exp"><span class="dot" style="background:#784212"></span>Funciones Exponenciales</a>
+    <a class="sb-link" href="#elipses"><span class="dot" style="background:#212F3D"></span>Elipses</a>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- ======================== LENGUA ======================== -->
+<section id="sec-l" class="section visible">
+<div class="sec-title">📝 <span style="background:linear-gradient(135deg,#FF6B6B,#FF8E53);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Lengua y Literatura</span></div>
+
+<!-- YUXTAPOSICIÓN -->
+<div class="card" id="yuxtaposicion">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#E84393,#FF6B9D)">
+    <span class="card-icon">🔗</span><h2 class="card-title">Yuxtaposición</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>La <strong>yuxtaposición</strong> es la unión de oraciones u oraciones simples sin usar nexos (conjunciones o preposiciones). Los elementos se separan por <strong>coma</strong>, <strong>punto y coma</strong> o <strong>dos puntos</strong>.</p></div>
+    <h3>Características</h3>
+    <ul>
+      <li>No hay conector explícito entre las proposiciones</li>
+      <li>La relación semántica se infiere por el contexto</li>
+      <li>Muy usada en estilos literarios ágiles y en enumeraciones</li>
+      <li>Signo de puntuación que la marca: <strong>, ; :</strong></li>
+    </ul>
+    <h3>Tipos</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Tipo</th><th>Relación implícita</th><th>Ejemplo</th></tr>
+      <tr><td><strong>Copulativa</strong></td><td>Suma o adición</td><td><em>Llegó, se sentó, abrió el libro.</em></td></tr>
+      <tr><td><strong>Adversativa</strong></td><td>Contraste</td><td><em>Estudió mucho; reprobó el examen.</em></td></tr>
+      <tr><td><strong>Causal</strong></td><td>Causa-efecto</td><td><em>Llovía: no salimos.</em></td></tr>
+      <tr><td><strong>Consecutiva</strong></td><td>Consecuencia</td><td><em>Era tarde; decidí quedarme.</em></td></tr>
+    </table></div>
+    <div class="ex"><div class="ex-lbl">Ejemplos clásicos</div>
+      <ul>
+        <li><em>"Vine, vi, vencí."</em> — Julio César</li>
+        <li><em>"Era tarde; las luces se apagaban una a una."</em></li>
+        <li><em>"Llegué a la puerta: estaba cerrada."</em></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SUSTANTIVOS -->
+<div class="card" id="sustantivos">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#FF6B35,#FF9A3C)">
+    <span class="card-icon">🏷️</span><h2 class="card-title">Sustantivos</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>Los <strong>sustantivos</strong> son palabras que nombran personas, animales, cosas, lugares, sentimientos o ideas. Son el núcleo del sintagma nominal.</p></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Clasificación</th><th>Tipos</th><th>Ejemplos</th></tr>
+      <tr><td><strong>Por su naturaleza</strong></td><td>Propios / Comunes</td><td>María, Madrid / ciudad, perro</td></tr>
+      <tr><td><strong>Por su existencia</strong></td><td>Concretos / Abstractos</td><td>silla, agua / amor, libertad</td></tr>
+      <tr><td><strong>Por su extensión</strong></td><td>Individuales / Colectivos</td><td>árbol, oveja / bosque, manada</td></tr>
+      <tr><td><strong>Por composición</strong></td><td>Simples / Derivados / Compuestos / Parasintéticos</td><td>sol / solcito / girasol / aterrizaje</td></tr>
+      <tr><td><strong>Por contabilidad</strong></td><td>Contables / Incontables</td><td>libro, casa / agua, arena</td></tr>
+      <tr><td><strong>Por género</strong></td><td>Masculino / Femenino / Neutro</td><td>el niño / la niña / lo bueno</td></tr>
+    </table></div>
+    <div class="ex"><div class="ex-lbl">Ejemplos por categoría</div>
+      <ul>
+        <li><strong>Propio:</strong> Santiago, Andes, Atlántico — <em>nombran un ser específico y único</em></li>
+        <li><strong>Colectivo:</strong> flota (barcos), cardumen (peces), bandada (pájaros)</li>
+        <li><strong>Abstracto:</strong> amistad, tristeza, valentía, democracia</li>
+        <li><strong>Compuesto:</strong> sacacorchos, paraguas, portavoz</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ADJETIVOS -->
+<div class="card" id="adjetivos">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#F7B731,#F9C74F)">
+    <span class="card-icon">🎨</span><h2 class="card-title">Adjetivos</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>Los <strong>adjetivos</strong> son palabras que acompañan al sustantivo para calificarlo o determinarlo. Concuerdan en <strong>género y número</strong> con el sustantivo.</p></div>
+    <h3>Clasificación principal</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Tipo</th><th>Subtipo</th><th>Ejemplos</th></tr>
+      <tr><td rowspan="1"><strong>Calificativos</strong></td><td>Expresan cualidad</td><td>grande, rojo, hermoso, frío, inteligente</td></tr>
+      <tr><td rowspan="5"><strong>Determinativos</strong></td><td>Posesivos</td><td>mi, tu, su, nuestro, vuestro</td></tr>
+      <tr><td>Demostrativos</td><td>este, ese, aquel, esta, esa, aquella</td></tr>
+      <tr><td>Indefinidos</td><td>algún, ningún, todo, mucho, poco, varios</td></tr>
+      <tr><td>Numerales</td><td>dos casas, primer lugar, doble ración</td></tr>
+      <tr><td>Interrogativos/Exclamativos</td><td>¿qué libro?, ¡qué belleza!</td></tr>
+    </table></div>
+    <h3>Función sintáctica</h3>
+    <div class="two-col">
+      <div class="mc" style="border-top-color:#F7B731"><div class="mc-title">Atributivo (epíteto)</div><div class="mc-text">Acompaña directamente al sustantivo.<br><em>La <strong>casa vieja</strong> crujía.</em></div></div>
+      <div class="mc" style="border-top-color:#F9C74F"><div class="mc-title">Predicativo</div><div class="mc-text">Forma parte del predicado nominal.<br><em>La casa <strong>es vieja</strong>.</em></div></div>
+    </div>
+    <h3>Grado del adjetivo calificativo</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Grado</th><th>Tipo</th><th>Ejemplo (alto)</th></tr>
+      <tr><td>Positivo</td><td>Simple calidad</td><td>alto</td></tr>
+      <tr><td rowspan="3">Comparativo</td><td>Superioridad</td><td>más alto que</td></tr>
+      <tr><td>Igualdad</td><td>tan alto como</td></tr>
+      <tr><td>Inferioridad</td><td>menos alto que</td></tr>
+      <tr><td rowspan="2">Superlativo</td><td>Absoluto</td><td>altísimo / muy alto</td></tr>
+      <tr><td>Relativo</td><td>el más alto (de todos)</td></tr>
+    </table></div>
+    <div class="ex"><div class="ex-lbl">Ejemplos en contexto</div>
+      <ul>
+        <li>"El <strong>enorme</strong> edificio gris dominaba el horizonte." — calificativo atributivo</li>
+        <li>"<strong>Ese</strong> libro es <strong>mío</strong>." — demostrativo + posesivo</li>
+        <li>"<strong>Ningún</strong> estudiante llegó tarde." — indefinido</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- VERBOS -->
+<div class="card" id="verbos">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#20BF6B,#0BE881)">
+    <span class="card-icon">⚡</span><h2 class="card-title">Verbos</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>Los <strong>verbos</strong> son palabras que expresan acciones, procesos, estados o fenómenos en relación con un sujeto. Constituyen el núcleo del sintagma verbal.</p></div>
+    <h3>Modos verbales</h3>
+    <div class="grid">
+      <div class="mc" style="border-top-color:#20BF6B"><div class="mc-title">Indicativo</div><div class="mc-text">Expresa hechos reales o ciertos.<br><em>Yo <strong>como</strong>, ella <strong>vino</strong>.</em></div></div>
+      <div class="mc" style="border-top-color:#F7B731"><div class="mc-title">Subjuntivo</div><div class="mc-text">Expresa deseos, dudas, posibilidades.<br><em>Quizás <strong>llueva</strong>. Espero que <strong>vengas</strong>.</em></div></div>
+      <div class="mc" style="border-top-color:#E84393"><div class="mc-title">Imperativo</div><div class="mc-text">Expresa órdenes o peticiones.<br><em>¡<strong>Ven</strong>! ¡<strong>Escucha</strong> bien!</em></div></div>
+    </div>
+    <h3>Clasificación semántica</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Tipo</th><th>Descripción</th><th>Ejemplo</th></tr>
+      <tr><td><strong>Transitivos</strong></td><td>Admiten complemento directo</td><td><em>Escribo <u>una carta</u>.</em></td></tr>
+      <tr><td><strong>Intransitivos</strong></td><td>No admiten complemento directo</td><td><em>El bebé <u>llora</u>.</em></td></tr>
+      <tr><td><strong>Reflexivos</strong></td><td>Acción recae en el propio sujeto</td><td><em>Yo <u>me lavo</u> las manos.</em></td></tr>
+      <tr><td><strong>Recíprocos</strong></td><td>Acción mutua entre sujetos</td><td><em>Ellos <u>se abrazan</u>.</em></td></tr>
+      <tr><td><strong>Copulativos</strong></td><td>Unen sujeto y atributo (ser, estar, parecer)</td><td><em>El cielo <u>es</u> azul.</em></td></tr>
+      <tr><td><strong>Auxiliares</strong></td><td>Acompañan a otro verbo (haber, ser, estar)</td><td><em><u>He comido</u>. <u>Fue visto</u>.</em></td></tr>
+      <tr><td><strong>Impersonales</strong></td><td>Solo se conjugan en 3ª persona sg.</td><td><em><u>Llueve</u>. <u>Nieva</u>. <u>Amanece</u>.</em></td></tr>
+    </table></div>
+    <h3>Tipos morfológicos</h3>
+    <div class="two-col">
+      <div class="mc" style="border-top-color:#20BF6B"><div class="mc-title">Regulares</div><div class="mc-text">Mantienen su raíz en todas las conjugaciones.<br><em>cantar → canto, cantas, canta...</em></div></div>
+      <div class="mc" style="border-top-color:#FF6B35"><div class="mc-title">Irregulares</div><div class="mc-text">Cambian la raíz o la desinencia.<br><em>poder → puedo, puedes, puede...</em></div></div>
+      <div class="mc" style="border-top-color:#A55EEA"><div class="mc-title">Defectivos</div><div class="mc-text">Solo se conjugan en algunas personas.<br><em>llover, amanecer, atañer</em></div></div>
+      <div class="mc" style="border-top-color:#F7B731"><div class="mc-title">Parasintéticos</div><div class="mc-text">Formados por prefijo + raíz + sufijo.<br><em>aterrizar, enrojecer</em></div></div>
+    </div>
+    <h3>Conjugación Presente Indicativo (verbos regulares)</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Persona</th><th>-AR (cantar)</th><th>-ER (comer)</th><th>-IR (vivir)</th></tr>
+      <tr><td>yo</td><td>cant<strong>o</strong></td><td>com<strong>o</strong></td><td>viv<strong>o</strong></td></tr>
+      <tr><td>tú</td><td>cant<strong>as</strong></td><td>com<strong>es</strong></td><td>viv<strong>es</strong></td></tr>
+      <tr><td>él/ella</td><td>cant<strong>a</strong></td><td>com<strong>e</strong></td><td>viv<strong>e</strong></td></tr>
+      <tr><td>nosotros</td><td>cant<strong>amos</strong></td><td>com<strong>emos</strong></td><td>viv<strong>imos</strong></td></tr>
+      <tr><td>vosotros</td><td>cant<strong>áis</strong></td><td>com<strong>éis</strong></td><td>viv<strong>ís</strong></td></tr>
+      <tr><td>ellos</td><td>cant<strong>an</strong></td><td>com<strong>en</strong></td><td>viv<strong>en</strong></td></tr>
+    </table></div>
+    <h3>Tiempos verbales del Indicativo</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Tiempo</th><th>Uso</th><th>Ejemplo (cantar)</th></tr>
+      <tr><td>Presente</td><td>Acción actual o habitual</td><td>canto</td></tr>
+      <tr><td>Pretérito perfecto simple</td><td>Acción pasada terminada</td><td>canté</td></tr>
+      <tr><td>Pretérito perfecto compuesto</td><td>Pasado vinculado al presente</td><td>he cantado</td></tr>
+      <tr><td>Pretérito imperfecto</td><td>Acción pasada continua o habitual</td><td>cantaba</td></tr>
+      <tr><td>Pretérito pluscuamperfecto</td><td>Acción anterior a otra pasada</td><td>había cantado</td></tr>
+      <tr><td>Futuro simple</td><td>Acción venidera</td><td>cantaré</td></tr>
+      <tr><td>Condicional simple</td><td>Acción hipotética o cortés</td><td>cantaría</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- ADVERBIOS -->
+<div class="card" id="adverbios">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#4361EE,#3A0CA3)">
+    <span class="card-icon">🗺️</span><h2 class="card-title">Adverbios</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>Los <strong>adverbios</strong> son palabras invariables que modifican al verbo, a un adjetivo o a otro adverbio. No tienen género ni número.</p></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Tipo</th><th>Pregunta que responde</th><th>Ejemplos</th></tr>
+      <tr><td><strong>De lugar</strong></td><td>¿Dónde?</td><td>aquí, allí, acá, allá, cerca, lejos, arriba, abajo, dentro, fuera, delante, detrás</td></tr>
+      <tr><td><strong>De tiempo</strong></td><td>¿Cuándo?</td><td>ahora, antes, después, siempre, nunca, hoy, ayer, mañana, ya, todavía, pronto, tarde</td></tr>
+      <tr><td><strong>De modo</strong></td><td>¿Cómo?</td><td>bien, mal, así, rápidamente, lentamente, fácilmente (los -<em>mente</em>)</td></tr>
+      <tr><td><strong>De cantidad</strong></td><td>¿Cuánto?</td><td>mucho, poco, bastante, demasiado, muy, casi, apenas, nada, algo</td></tr>
+      <tr><td><strong>De afirmación</strong></td><td>—</td><td>sí, también, ciertamente, efectivamente, claro, exactamente</td></tr>
+      <tr><td><strong>De negación</strong></td><td>—</td><td>no, nunca, jamás, tampoco, nada (con valor negativo)</td></tr>
+      <tr><td><strong>De duda</strong></td><td>—</td><td>quizás, acaso, probablemente, tal vez, posiblemente</td></tr>
+    </table></div>
+    <div class="ex"><div class="ex-lbl">Ejemplos en oraciones</div>
+      <ul>
+        <li>"El gato estaba <span class="hl">arriba</span> de la mesa." — lugar</li>
+        <li>"<span class="hl">Siempre</span> llega tarde, pero <span class="hl">hoy</span> fue puntual." — tiempo</li>
+        <li>"Habló <span class="hl">claramente</span>." — modo</li>
+        <li>"Comió <span class="hl">demasiado</span>." — cantidad</li>
+        <li>"<span class="hl">Quizás</span> llueva mañana." — duda</li>
+      </ul>
+    </div>
+    <p><strong>⚠️ Atención:</strong> Los adverbios en <strong>-mente</strong> se forman añadiendo este sufijo al femenino del adjetivo: <em>rápida → rápidamente, lenta → lentamente</em>.</p>
+  </div>
+</div>
+
+<!-- PREPOSICIONES -->
+<div class="card" id="preposiciones">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#A55EEA,#7B2FBE)">
+    <span class="card-icon">🔀</span><h2 class="card-title">Preposiciones</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>Las <strong>preposiciones</strong> son palabras invariables que relacionan un elemento con otro dentro de la oración, introduciendo un complemento.</p></div>
+    <h3>Lista completa de preposiciones del español</h3>
+    <div class="tag-list">
+      <span class="tag" style="background:#EDE9FE;color:#5B21B6">a</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">ante</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">bajo</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">cabe</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">con</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">contra</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">de</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">desde</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">durante</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">en</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">entre</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">hacia</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">hasta</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">mediante</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">para</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">por</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">según</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">sin</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">so</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">sobre</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">tras</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">versus</span><span class="tag" style="background:#EDE9FE;color:#5B21B6">vía</span>
+    </div>
+    <h3>Usos principales</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Preposición</th><th>Usos principales</th><th>Ejemplos</th></tr>
+      <tr><td><strong>A</strong></td><td>Dirección, destinatario, tiempo, modo</td><td><em>Voy a Madrid. Se lo di a Juan. A las 5.</em></td></tr>
+      <tr><td><strong>DE</strong></td><td>Origen, posesión, materia, causa</td><td><em>Vengo de casa. El libro de Ana. Mesa de madera.</em></td></tr>
+      <tr><td><strong>EN</strong></td><td>Lugar, tiempo, modo, medio</td><td><em>Estoy en casa. En verano. En silencio. En avión.</em></td></tr>
+      <tr><td><strong>PARA</strong></td><td>Finalidad, destino, opinión</td><td><em>Estudio para el examen. Esto es para ti.</em></td></tr>
+      <tr><td><strong>POR</strong></td><td>Causa, agente, duración, cambio</td><td><em>Lo hice por amor. Escrito por Cervantes. Por dos días.</em></td></tr>
+      <tr><td><strong>CON</strong></td><td>Compañía, medio, modo</td><td><em>Fui con ella. Escribe con lápiz. Con cuidado.</em></td></tr>
+      <tr><td><strong>SIN</strong></td><td>Carencia, exclusión</td><td><em>Café sin azúcar. Sin dudas.</em></td></tr>
+      <tr><td><strong>SOBRE</strong></td><td>Lugar superior, tema, aproximación</td><td><em>El libro sobre la mesa. Habló sobre política.</em></td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- CONJUNCIONES -->
+<div class="card" id="conjunciones">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#FC5C7D,#FF8E53)">
+    <span class="card-icon">🤝</span><h2 class="card-title">Conjunciones</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>Las <strong>conjunciones</strong> son palabras invariables que unen palabras u oraciones estableciendo una relación lógica entre ellas.</p></div>
+    <h3>Conjunciones Coordinantes</h3>
+    <p>Unen elementos del mismo nivel sintáctico (dos oraciones independientes).</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Tipo</th><th>Conjunciones</th><th>Ejemplo</th></tr>
+      <tr><td><strong>Copulativas</strong></td><td>y, e, ni, que</td><td><em>Pedro <strong>y</strong> Juan llegaron. <strong>Ni</strong> come <strong>ni</strong> duerme.</em></td></tr>
+      <tr><td><strong>Disyuntivas</strong></td><td>o, u, ya...ya</td><td><em>¿Vienes <strong>o</strong> te quedas?</em></td></tr>
+      <tr><td><strong>Adversativas</strong></td><td>pero, sino, mas, aunque, sin embargo, no obstante</td><td><em>Estudié <strong>pero</strong> no aprobé.</em></td></tr>
+      <tr><td><strong>Distributivas</strong></td><td>bien...bien, ora...ora, ya...ya</td><td><em><strong>Bien</strong> ríe, <strong>bien</strong> llora.</em></td></tr>
+      <tr><td><strong>Explicativas</strong></td><td>es decir, o sea, esto es</td><td><em>Llegó tarde, <strong>es decir</strong>, a las 10.</em></td></tr>
+    </table></div>
+    <h3>Conjunciones Subordinantes</h3>
+    <p>Introducen una oración subordinada dependiente de la principal.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Tipo</th><th>Conjunciones</th><th>Ejemplo</th></tr>
+      <tr><td><strong>Causales</strong></td><td>porque, ya que, puesto que, dado que</td><td><em>No fui <strong>porque</strong> estaba enfermo.</em></td></tr>
+      <tr><td><strong>Consecutivas</strong></td><td>así que, de modo que, por lo tanto, conque</td><td><em>Estudié, <strong>así que</strong> aprobé.</em></td></tr>
+      <tr><td><strong>Condicionales</strong></td><td>si, con tal de que, a menos que, siempre que</td><td><em><strong>Si</strong> estudias, aprobarás.</em></td></tr>
+      <tr><td><strong>Concesivas</strong></td><td>aunque, a pesar de que, si bien, aun cuando</td><td><em><strong>Aunque</strong> llueva, iré.</em></td></tr>
+      <tr><td><strong>Finales</strong></td><td>para que, a fin de que, con el objeto de que</td><td><em>Trabajo <strong>para que</strong> seas feliz.</em></td></tr>
+      <tr><td><strong>Comparativas</strong></td><td>más...que, tan...como, menos...que</td><td><em>Es <strong>más alto que</strong> Pedro.</em></td></tr>
+      <tr><td><strong>Temporales</strong></td><td>cuando, mientras, antes de que, después de que</td><td><em><strong>Cuando</strong> llegues, come.</em></td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- COMPLEMENTO DIRECTO -->
+<div class="card" id="comp-directo">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#FF9500,#FFCA28)">
+    <span class="card-icon">🎯</span><h2 class="card-title">Complemento Directo</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>El <strong>complemento directo (CD)</strong> es el elemento de la oración que recibe directamente la acción del verbo transitivo. Responde a la pregunta <strong>¿qué?</strong> o <strong>¿a quién?</strong></p></div>
+    <h3>Cómo identificarlo — 3 métodos</h3>
+    <div class="step"><div class="step-n">1</div><p><strong>Sustitución por pronombres átonos:</strong> lo, la, los, las. Si la sustitución funciona, es CD. <br><em>"Compré un libro" → <strong>Lo</strong> compré ✓</em></p></div>
+    <div class="step"><div class="step-n">2</div><p><strong>Pregunta al verbo:</strong> ¿qué + verbo? o ¿a quién + verbo?<br><em>"¿Qué compré?" → "un libro" → CD</em></p></div>
+    <div class="step"><div class="step-n">3</div><p><strong>Transformación a voz pasiva:</strong> el CD se convierte en sujeto paciente.<br><em>"Compré un libro" → "Un libro fue comprado (por mí)"</em></p></div>
+    <div class="ex"><div class="ex-lbl">Ejemplos</div>
+      <ul>
+        <li>"Compré <span class="hl">un libro</span>." → Lo compré. ✅ CD: <em>un libro</em></li>
+        <li>"Veo <span class="hl">a María</span>." → La veo. ✅ CD: <em>a María</em> (a personal)</li>
+        <li>"Corrí mucho." → No hay sustitución posible. ❌ Sin CD</li>
+        <li>"El gato comió <span class="hl">el ratón</span>." → Lo comió. ✅ CD: <em>el ratón</em></li>
+      </ul>
+    </div>
+    <div class="def" style="border-left-color:#FF9500"><div class="def-lbl" style="color:#FF9500">⚠️ A personal</div><p>Cuando el CD es una persona o animal determinado, se usa la preposición <strong>"a"</strong> antes del CD:<br><em>Llamo <strong>a</strong> mi madre. Busco <strong>a</strong> mi perro.</em></p></div>
+  </div>
+</div>
+
+<!-- PARÓNIMOS -->
+<div class="card" id="paronimos">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#00B894,#00CEC9)">
+    <span class="card-icon">🔤</span><h2 class="card-title">Parónimos</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>Los <strong>parónimos</strong> son palabras de pronunciación o escritura <strong>parecida</strong> (no idéntica) pero con significados diferentes. Se diferencian de los homófonos en que los parónimos son <em>similares</em>, no idénticos.</p></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Parónimo 1</th><th>Significado</th><th>Parónimo 2</th><th>Significado</th></tr>
+      <tr><td><strong>aptitud</strong></td><td>Capacidad o habilidad</td><td><strong>actitud</strong></td><td>Disposición de ánimo</td></tr>
+      <tr><td><strong>absorber</strong></td><td>Aspirar, embeber</td><td><strong>absolver</strong></td><td>Perdonar, declarar inocente</td></tr>
+      <tr><td><strong>efecto</strong></td><td>Resultado, consecuencia</td><td><strong>afecto</strong></td><td>Cariño, sentimiento</td></tr>
+      <tr><td><strong>infligir</strong></td><td>Causar un daño o pena</td><td><strong>infringir</strong></td><td>Violar una norma o ley</td></tr>
+      <tr><td><strong>especie</strong></td><td>Tipo, clase, categoría</td><td><strong>especia</strong></td><td>Condimento aromático</td></tr>
+      <tr><td><strong>losa</strong></td><td>Piedra plana, baldosa</td><td><strong>loza</strong></td><td>Cerámica, vajilla</td></tr>
+      <tr><td><strong>rebelar</strong></td><td>Sublevar, resistir</td><td><strong>revelar</strong></td><td>Descubrir, mostrar</td></tr>
+      <tr><td><strong>prevenir</strong></td><td>Adelantarse, evitar</td><td><strong>provenir</strong></td><td>Proceder, tener origen</td></tr>
+      <tr><td><strong>taza</strong></td><td>Recipiente para beber</td><td><strong>tasa</strong></td><td>Medida, precio, impuesto</td></tr>
+      <tr><td><strong>cede</strong></td><td>Sede (lugar central)</td><td><strong>cede</strong></td><td>Cede (de ceder, entregar)</td></tr>
+      <tr><td><strong>ola</strong></td><td>Movimiento del mar</td><td><strong>hola</strong></td><td>Saludo informal</td></tr>
+      <tr><td><strong>honda</strong></td><td>Arma para lanzar piedras</td><td><strong>onda</strong></td><td>Movimiento ondulatorio</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- VOZ PASIVA -->
+<div class="card" id="voz-pasiva">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#6C5CE7,#A29BFE)">
+    <span class="card-icon">🔄</span><h2 class="card-title">Voz Pasiva</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>En la <strong>voz pasiva</strong> el sujeto recibe la acción (sujeto paciente) en lugar de realizarla. Se opone a la voz activa donde el sujeto ejecuta la acción.</p></div>
+    <h3>Tipos de voz pasiva</h3>
+    <div class="two-col">
+      <div class="mc" style="border-top-color:#6C5CE7">
+        <div class="mc-title">Pasiva Perifrástica</div>
+        <div class="mc-text"><strong>SER + participio</strong> (+ complemento agente "por + agente")<br><br><em>"El libro <strong>fue escrito</strong> por García Márquez."</em></div>
+      </div>
+      <div class="mc" style="border-top-color:#A29BFE">
+        <div class="mc-title">Pasiva Refleja (con SE)</div>
+        <div class="mc-text"><strong>SE + verbo 3ª persona</strong> (sin agente expreso)<br><br><em>"<strong>Se venden</strong> pisos." / "<strong>Se habla</strong> español."</em></div>
+      </div>
+    </div>
+    <h3>Transformación: Activa ↔ Pasiva</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Voz activa</th><th>Voz pasiva perifrástica</th></tr>
+      <tr><td>Los estudiantes aprobaron <u>el examen</u>.</td><td><u>El examen</u> fue aprobado <em>por los estudiantes</em>.</td></tr>
+      <tr><td>Cervantes escribió <u>el Quijote</u>.</td><td><u>El Quijote</u> fue escrito <em>por Cervantes</em>.</td></tr>
+      <tr><td>El perro mordió <u>a Juan</u>.</td><td><u>Juan</u> fue mordido <em>por el perro</em>.</td></tr>
+    </table></div>
+    <div class="def" style="border-left-color:#6C5CE7"><div class="def-lbl" style="color:#6C5CE7">Regla de transformación</div><p>
+      CD de la activa → <strong>Sujeto paciente</strong> de la pasiva<br>
+      Sujeto de la activa → <strong>Complemento agente</strong> (por + …)<br>
+      Verbo activo → <strong>ser + participio</strong> (concuerda con nuevo sujeto)
+    </p></div>
+  </div>
+</div>
+
+<!-- PRONOMBRES RELATIVOS -->
+<div class="card" id="pron-relativos">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#F7C948,#FF9A3C)">
+    <span class="card-icon">🔗</span><h2 class="card-title">Pronombres Relativos</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>Los <strong>pronombres relativos</strong> encabezan oraciones subordinadas de relativo y se refieren a un <strong>antecedente</strong> (elemento mencionado antes). Cumplen a la vez función de nexo y de pronombre.</p></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Pronombre</th><th>Uso</th><th>Ejemplo</th></tr>
+      <tr><td><strong>que</strong></td><td>Más usado. Personas y cosas. Con o sin preposición.</td><td><em>El libro <strong>que</strong> leí. La chica <strong>que</strong> vino.</em></td></tr>
+      <tr><td><strong>quien / quienes</strong></td><td>Solo personas. Puede ir con preposición. Sin antecedente expreso.</td><td><em>El hombre de <strong>quien</strong> hablo. <strong>Quien</strong> calla, otorga.</em></td></tr>
+      <tr><td><strong>el cual / la cual / los cuales / las cuales</strong></td><td>Más formal. Evita ambigüedad. Siempre lleva artículo.</td><td><em>La decisión del director, <strong>la cual</strong> fue aprobada…</em></td></tr>
+      <tr><td><strong>cuyo / cuya / cuyos / cuyas</strong></td><td>Indica posesión. Concuerda con la cosa poseída.</td><td><em>El autor <strong>cuya</strong> novela leímos.</em></td></tr>
+      <tr><td><strong>donde</strong></td><td>Relativo de lugar (antecedente de lugar).</td><td><em>La casa <strong>donde</strong> nací. La ciudad <strong>donde</strong> vivo.</em></td></tr>
+      <tr><td><strong>cuando</strong></td><td>Relativo de tiempo.</td><td><em>El día <strong>cuando</strong> llegaste.</em></td></tr>
+      <tr><td><strong>como</strong></td><td>Relativo de modo.</td><td><em>La manera <strong>como</strong> lo dijo me sorprendió.</em></td></tr>
+      <tr><td><strong>cuanto / cuanta</strong></td><td>Indica cantidad. Equivale a "todo lo que".</td><td><em>Come <strong>cuanto</strong> quieras.</em></td></tr>
+    </table></div>
+    <div class="ex"><div class="ex-lbl">Diferencia QUE / QUIEN</div>
+      <ul>
+        <li>"El estudiante <strong>que</strong> ganó el premio." — que: sujeto de la relativa</li>
+        <li>"El estudiante a <strong>quien</strong> le dieron el premio." — quien: con preposición, persona</li>
+        <li>"El estudiante del <strong>que</strong> hablamos." — que con preposición también es válido</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FUNCIONES DE LA LENGUA -->
+<div class="card" id="funciones-lengua">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#E84393,#FF6B35)">
+    <span class="card-icon">📡</span><h2 class="card-title">Funciones de la Lengua</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Modelo de Roman Jakobson</div><p>Jakobson estableció que la comunicación involucra <strong>6 factores</strong> y que cada factor genera una <strong>función del lenguaje</strong> dominante.</p></div>
+    <h3>Factores de la comunicación</h3>
+    <div style="background:linear-gradient(135deg,#1A1A2E,#2D3561);border-radius:12px;padding:1.25rem;margin:.8rem 0;color:#fff;font-size:.85rem;text-align:center;line-height:2">
+      <div style="display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;align-items:center">
+        <div style="background:rgba(255,107,107,.2);border:1px solid #FF6B6B;padding:.4rem .9rem;border-radius:8px"><strong>EMISOR</strong><br><small style="color:#FF6B6B">→ Función Expresiva</small></div>
+        <div style="font-size:1.2rem">→</div>
+        <div style="background:rgba(67,97,238,.2);border:1px solid #4361EE;padding:.4rem .9rem;border-radius:8px"><strong>MENSAJE</strong><br><small style="color:#93C5FD">→ Función Poética</small></div>
+        <div style="font-size:1.2rem">→</div>
+        <div style="background:rgba(20,191,106,.2);border:1px solid #20BF6B;padding:.4rem .9rem;border-radius:8px"><strong>RECEPTOR</strong><br><small style="color:#6EE7B7">→ Función Apelativa</small></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:.75rem;align-items:center">
+        <div style="background:rgba(247,183,49,.2);border:1px solid #F7B731;padding:.4rem .9rem;border-radius:8px"><strong>CONTEXTO</strong><br><small style="color:#FDE68A">→ Función Referencial</small></div>
+        <div style="background:rgba(165,94,234,.2);border:1px solid #A55EEA;padding:.4rem .9rem;border-radius:8px"><strong>CANAL</strong><br><small style="color:#C4B5FD">→ Función Fática</small></div>
+        <div style="background:rgba(38,198,218,.2);border:1px solid #26C6DA;padding:.4rem .9rem;border-radius:8px"><strong>CÓDIGO</strong><br><small style="color:#A5F3FC">→ Función Metalingüística</small></div>
+      </div>
+    </div>
+    <h3>Las 6 funciones</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>#</th><th>Función</th><th>Factor</th><th>Característica</th><th>Ejemplo</th></tr>
+      <tr><td>1</td><td><strong style="color:#FDE68A">Referencial</strong></td><td>Contexto</td><td>Transmite información objetiva y verificable sobre la realidad</td><td><em>"El agua hierve a 100°C."</em></td></tr>
+      <tr><td>2</td><td><strong style="color:#FECACA">Expresiva / Emotiva</strong></td><td>Emisor</td><td>Expresa estados de ánimo, sentimientos del emisor</td><td><em>"¡Qué cansado estoy!" "Me duele la cabeza."</em></td></tr>
+      <tr><td>3</td><td><strong style="color:#A7F3D0">Apelativa / Conativa</strong></td><td>Receptor</td><td>Influye, ordena o convence al receptor. Usa imperativo o vocativo.</td><td><em>"¡Cierra la puerta!" "Por favor, ayúdame."</em></td></tr>
+      <tr><td>4</td><td><strong style="color:#C4B5FD">Fática / De contacto</strong></td><td>Canal</td><td>Verifica que el canal de comunicación funciona correctamente</td><td><em>"¿Aló?" "¿Me escuchas?" "Sí, sigo acá."</em></td></tr>
+      <tr><td>5</td><td><strong style="color:#A5F3FC">Metalingüística</strong></td><td>Código</td><td>El lenguaje habla sobre el propio lenguaje</td><td><em>"'Amor' es un sustantivo abstracto."</em></td></tr>
+      <tr><td>6</td><td><strong style="color:#FBD38D">Poética / Estética</strong></td><td>Mensaje</td><td>La atención recae en la forma del mensaje, en su belleza o arte</td><td><em>Poesía, metáforas, rimas, juegos de palabras</em></td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- TIPOS DE TEXTOS -->
+<div class="card" id="tipos-textos">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#26C6DA,#0097A7)">
+    <span class="card-icon">📄</span><h2 class="card-title">Tipos de Textos</h2>
+  </div>
+  <div class="card-body">
+    <div class="tbl-wrap"><table>
+      <tr><th>Tipo</th><th>Propósito</th><th>Estructura</th><th>Características</th><th>Ejemplos</th></tr>
+      <tr><td><strong>Narrativo</strong></td><td>Relatar hechos o eventos</td><td>Planteamiento → Nudo → Desenlace</td><td>Narrador, personajes, tiempo, espacio; verbos en pasado</td><td>Cuentos, novelas, crónicas, fábulas</td></tr>
+      <tr><td><strong>Descriptivo</strong></td><td>Presentar características</td><td>Presentación del objeto → Detalles → Cierre</td><td>Adjetivos abundantes; puede ser objetivo (científico) o subjetivo (literario)</td><td>Retratos, paisajes, definiciones, catálogos</td></tr>
+      <tr><td><strong>Expositivo</strong></td><td>Informar con objetividad</td><td>Introducción → Desarrollo → Conclusión</td><td>Lenguaje claro y formal; conectores lógicos; sin juicio personal</td><td>Enciclopedias, artículos informativos, manuales</td></tr>
+      <tr><td><strong>Argumentativo</strong></td><td>Defender una postura</td><td>Tesis → Argumentos → Conclusión</td><td>Uso de conectores causales y consecutivos; citas; contraargumentos</td><td>Ensayos, editoriales, debates, publicidades</td></tr>
+      <tr><td><strong>Instructivo</strong></td><td>Guiar una acción paso a paso</td><td>Objetivo → Materiales → Pasos → Resultado</td><td>Verbos en imperativo o infinitivo; pasos numerados; lenguaje preciso</td><td>Recetas, manuales, reglamentos, instrucciones</td></tr>
+      <tr><td><strong>Dialogado</strong></td><td>Presentar intercambio de ideas</td><td>Presentación → Intercambio → Cierre</td><td>Turnos de habla marcados; rayas de diálogo; registro variado</td><td>Obras de teatro, guiones, entrevistas, diálogos</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- ANALOGÍAS -->
+<div class="card" id="analogias">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#FF7675,#D63031)">
+    <span class="card-icon">⚖️</span><h2 class="card-title">Analogías</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>Una <strong>analogía</strong> es una relación de correspondencia entre dos pares de palabras. Se lee: "<em>A es a B, como C es a D</em>" → <strong>A : B :: C : D</strong></p></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Tipo de relación</th><th>Ejemplo</th></tr>
+      <tr><td><strong>Sinonimia</strong></td><td>feliz : contento :: triste : melancólico</td></tr>
+      <tr><td><strong>Antonimia</strong></td><td>frío : calor :: oscuro : claro</td></tr>
+      <tr><td><strong>Parte → Todo</strong></td><td>pétalo : flor :: rueda : automóvil</td></tr>
+      <tr><td><strong>Todo → Parte</strong></td><td>bosque : árbol :: océano : gota</td></tr>
+      <tr><td><strong>Causa → Efecto</strong></td><td>fuego : calor :: lluvia : humedad</td></tr>
+      <tr><td><strong>Efecto → Causa</strong></td><td>quemadura : fuego :: derrumbe : terremoto</td></tr>
+      <tr><td><strong>Objeto → Función</strong></td><td>cuchillo : cortar :: bolígrafo : escribir</td></tr>
+      <tr><td><strong>Función → Objeto</strong></td><td>cortar : cuchillo :: escribir : bolígrafo</td></tr>
+      <tr><td><strong>Género → Especie</strong></td><td>animal : perro :: vehículo : automóvil</td></tr>
+      <tr><td><strong>Especie → Género</strong></td><td>paloma : ave :: salmón : pez</td></tr>
+      <tr><td><strong>Intensidad</strong></td><td>tibio : caliente :: fresco : frío</td></tr>
+      <tr><td><strong>Reciprocidad</strong></td><td>maestro : alumno :: padre : hijo</td></tr>
+      <tr><td><strong>Contenedor → Contenido</strong></td><td>vaso : agua :: bolso : billetera</td></tr>
+      <tr><td><strong>Materia → Objeto</strong></td><td>madera : mueble :: barro : vasija</td></tr>
+    </table></div>
+    <div class="ex"><div class="ex-lbl">Estrategia para resolver analogías</div>
+      <ul>
+        <li>Identifica la relación entre el primer par (A : B)</li>
+        <li>Aplica la misma relación al segundo par (C : ?)</li>
+        <li>Verifica que la relación sea exactamente la misma (mismo tipo y dirección)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</section>
+<!-- ======================== MATEMÁTICAS ======================== -->
+<section id="sec-m" class="section">
+<div class="sec-title">🔢 <span style="background:linear-gradient(135deg,#4361EE,#7B2FBE);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Matemáticas</span></div>
+
+<!-- LEY DE SENOS Y COSENOS -->
+<div class="card" id="ley-senos">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#2980B9,#1A5276)">
+    <span class="card-icon">📐</span><h2 class="card-title">Ley de Senos y Ley de Cosenos</h2>
+  </div>
+  <div class="card-body">
+    <p>Estas leyes permiten resolver <strong>triángulos oblicuángulos</strong> (sin ángulo recto).</p>
+    <div class="two-col">
+      <div>
+        <h3>Ley de Senos</h3>
+        <div class="fml"><div class="fml-lbl">Fórmula</div>
+          <div class="fml-text">a/sen(A) = b/sen(B) = c/sen(C)</div>
+          <div class="fml-note">También: sen(A)/a = sen(B)/b = sen(C)/c</div>
+        </div>
+        <p><strong>Usar cuando se conoce:</strong></p>
+        <ul>
+          <li>Un lado y su ángulo opuesto + otro lado (LAL lateral)</li>
+          <li>Dos ángulos y un lado (ALA)</li>
+        </ul>
+        <div class="ex"><div class="ex-lbl">Ejemplo</div><p>Si a=8, A=30°, B=45° → b/sen(45°) = 8/sen(30°) → b = 8·sen(45°)/sen(30°) ≈ 11.3</p></div>
+      </div>
+      <div>
+        <h3>Ley de Cosenos</h3>
+        <div class="fml"><div class="fml-lbl">Fórmula</div>
+          <div class="fml-text">a² = b² + c² − 2bc·cos(A)<br>b² = a² + c² − 2ac·cos(B)<br>c² = a² + b² − 2ab·cos(C)</div>
+        </div>
+        <p><strong>Usar cuando se conoce:</strong></p>
+        <ul>
+          <li>Los 3 lados (LLL)</li>
+          <li>2 lados y el ángulo entre ellos (LAL)</li>
+        </ul>
+        <div class="ex"><div class="ex-lbl">Para hallar un ángulo</div><p>cos(A) = (b² + c² − a²) / (2bc)</p></div>
+      </div>
+    </div>
+    <div class="def" style="border-left-color:#2980B9"><div class="def-lbl" style="color:#2980B9">Nota importante</div><p>Cuando el triángulo es <strong>rectángulo</strong>, la Ley de Cosenos se reduce al Teorema de Pitágoras: si C = 90°, entonces c² = a² + b²</p></div>
+  </div>
+</div>
+
+<!-- TRIGONOMETRÍA -->
+<div class="card" id="trigonometria">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#8E44AD,#6C3483)">
+    <span class="card-icon">📊</span><h2 class="card-title">Seno, Coseno y Tangente</h2>
+  </div>
+  <div class="card-body">
+    <h3>Definición en triángulo rectángulo</h3>
+    <div class="trig-box">
+      <svg class="triangle-svg" width="140" height="120" viewBox="0 0 140 120">
+        <polygon points="10,110 130,110 130,10" fill="none" stroke="#93C5FD" stroke-width="2"/>
+        <rect x="118" y="98" width="12" height="12" fill="none" stroke="#93C5FD" stroke-width="1.5"/>
+        <text x="50" y="75" fill="#FDE68A" font-size="12" font-weight="bold">H</text>
+        <text x="133" y="65" fill="#A7F3D0" font-size="12" font-weight="bold">O</text>
+        <text x="65" y="120" fill="#FECACA" font-size="12" font-weight="bold">A</text>
+        <text x="12" y="107" fill="white" font-size="11">θ</text>
+      </svg>
+      <div class="trig-mnemo">
+        <div style="color:#FDE68A;font-weight:700;margin-bottom:.5rem;font-size:.9rem">Mnemotecnia: SOH-CAH-TOA</div>
+        <div class="row"><span>sen(θ) = O/H</span><em>Opuesto / Hipotenusa</em></div>
+        <div class="row"><span>cos(θ) = A/H</span><em>Adyacente / Hipotenusa</em></div>
+        <div class="row"><span>tan(θ) = O/A</span><em>Opuesto / Adyacente</em></div>
+      </div>
+    </div>
+    <h3>Valores notables</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>θ</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+      <tr><td><strong>sen(θ)</strong></td><td class="t-center">0</td><td class="t-center">1/2</td><td class="t-center">√2/2</td><td class="t-center">√3/2</td><td class="t-center">1</td></tr>
+      <tr><td><strong>cos(θ)</strong></td><td class="t-center">1</td><td class="t-center">√3/2</td><td class="t-center">√2/2</td><td class="t-center">1/2</td><td class="t-center">0</td></tr>
+      <tr><td><strong>tan(θ)</strong></td><td class="t-center">0</td><td class="t-center">√3/3</td><td class="t-center">1</td><td class="t-center">√3</td><td class="t-center">∞</td></tr>
+    </table></div>
+    <h3>Identidades trigonométricas fundamentales</h3>
+    <div class="fml"><div class="fml-lbl">Identidad pitagórica</div><div class="fml-text">sen²(θ) + cos²(θ) = 1</div></div>
+    <div class="grid">
+      <div class="mc" style="border-top-color:#8E44AD"><div class="mc-title">Cociente</div><div class="mc-text">tan(θ) = sen(θ)/cos(θ)</div></div>
+      <div class="mc" style="border-top-color:#8E44AD"><div class="mc-title">Ángulos complementarios</div><div class="mc-text">sen(90°−θ) = cos(θ)<br>cos(90°−θ) = sen(θ)</div></div>
+      <div class="mc" style="border-top-color:#8E44AD"><div class="mc-title">Ángulos negativos</div><div class="mc-text">sen(−θ) = −sen(θ)<br>cos(−θ) = cos(θ)</div></div>
+    </div>
+    <div class="ex"><div class="ex-lbl">Truco para memorizar los valores de seno</div><p>sen: √0/2, √1/2, √2/2, √3/2, √4/2 para 0°, 30°, 45°, 60°, 90°. El coseno es el orden inverso.</p></div>
+  </div>
+</div>
+
+<!-- RECTA -->
+<div class="card" id="recta">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#16A085,#1ABC9C)">
+    <span class="card-icon">📏</span><h2 class="card-title">Fórmulas de la Recta</h2>
+  </div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="fml"><div class="fml-lbl">Forma general</div><div class="fml-text">ax + by + c = 0</div></div>
+      <div class="fml"><div class="fml-lbl">Pendiente-intercepto</div><div class="fml-text">y = mx + b</div><div class="fml-note">m = pendiente, b = intercepto en y</div></div>
+      <div class="fml"><div class="fml-lbl">Punto-pendiente</div><div class="fml-text">y − y₁ = m(x − x₁)</div></div>
+      <div class="fml"><div class="fml-lbl">Pendiente (2 puntos)</div><div class="fml-text">m = (y₂ − y₁) / (x₂ − x₁)</div></div>
+    </div>
+    <div class="grid">
+      <div class="fml"><div class="fml-lbl">Distancia entre 2 puntos</div><div class="fml-text">d = √[(x₂−x₁)² + (y₂−y₁)²]</div></div>
+      <div class="fml"><div class="fml-lbl">Punto medio</div><div class="fml-text">M = ((x₁+x₂)/2 , (y₁+y₂)/2)</div></div>
+    </div>
+    <h3>Relación entre pendientes</h3>
+    <div class="two-col">
+      <div class="mc" style="border-top-color:#16A085"><div class="mc-title">Rectas paralelas</div><div class="mc-text">Tienen la misma pendiente:<br><strong>m₁ = m₂</strong><br><em>y = 2x+1 y y = 2x−5</em></div></div>
+      <div class="mc" style="border-top-color:#1ABC9C"><div class="mc-title">Rectas perpendiculares</div><div class="mc-text">Pendientes inversas y opuestas:<br><strong>m₁ · m₂ = −1</strong><br><em>m₁ = 3 → m₂ = −1/3</em></div></div>
+    </div>
+    <h3>Pendiente según inclinación</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Pendiente m</th><th>Comportamiento</th></tr>
+      <tr><td>m &gt; 0</td><td>Recta creciente (sube de izquierda a derecha)</td></tr>
+      <tr><td>m &lt; 0</td><td>Recta decreciente (baja de izquierda a derecha)</td></tr>
+      <tr><td>m = 0</td><td>Recta horizontal (y = b)</td></tr>
+      <tr><td>m = indefinida</td><td>Recta vertical (x = a)</td></tr>
+    </table></div>
+    <div class="ex"><div class="ex-lbl">Ejemplo</div><p>Recta que pasa por (2,3) y (4,7): m = (7−3)/(4−2) = 4/2 = <strong>2</strong> → y−3 = 2(x−2) → <strong>y = 2x − 1</strong></p></div>
+  </div>
+</div>
+
+<!-- PARÁBOLA -->
+<div class="card" id="parabola">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#D35400,#E67E22)">
+    <span class="card-icon">📈</span><h2 class="card-title">Fórmulas de la Parábola</h2>
+  </div>
+  <div class="card-body">
+    <div class="two-col">
+      <div>
+        <h3>Eje vertical (abre ↑↓)</h3>
+        <div class="fml"><div class="fml-lbl">Forma canónica o vértice</div><div class="fml-text">y = a(x − h)² + k</div><div class="fml-note">Vértice: V(h, k)</div></div>
+        <ul>
+          <li>Si <strong>a &gt; 0</strong>: abre hacia <strong>arriba</strong> ↑</li>
+          <li>Si <strong>a &lt; 0</strong>: abre hacia <strong>abajo</strong> ↓</li>
+          <li>Foco: F(h, k + 1/(4a))</li>
+          <li>Directriz: y = k − 1/(4a)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Eje horizontal (abre ←→)</h3>
+        <div class="fml"><div class="fml-lbl">Forma canónica o vértice</div><div class="fml-text">x = a(y − k)² + h</div><div class="fml-note">Vértice: V(h, k)</div></div>
+        <ul>
+          <li>Si <strong>a &gt; 0</strong>: abre hacia la <strong>derecha</strong> →</li>
+          <li>Si <strong>a &lt; 0</strong>: abre hacia la <strong>izquierda</strong> ←</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Forma estándar (vértice en el origen)</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Tipo</th><th>Ecuación</th><th>Foco</th><th>Directriz</th><th>Eje</th></tr>
+      <tr><td>Eje vertical</td><td>x² = 4py</td><td>F(0, p)</td><td>y = −p</td><td>Eje y</td></tr>
+      <tr><td>Eje horizontal</td><td>y² = 4px</td><td>F(p, 0)</td><td>x = −p</td><td>Eje x</td></tr>
+    </table></div>
+    <div class="def" style="border-left-color:#D35400"><div class="def-lbl" style="color:#D35400">p = distancia vértice-foco</div><p>Si p &gt; 0 → abre arriba/derecha. Si p &lt; 0 → abre abajo/izquierda.<br>La parábola es el lugar geométrico de todos los puntos equidistantes del foco y de la directriz.</p></div>
+    <div class="ex"><div class="ex-lbl">Ejemplo</div><p>y = 2(x−3)² + 1: Vértice V(3,1), a=2 &gt; 0 → abre arriba, Foco: F(3, 1+1/8) = F(3, 1.125), Directriz: y = 0.875</p></div>
+  </div>
+</div>
+
+<!-- CIRCUNFERENCIA -->
+<div class="card" id="circunferencia">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#C0392B,#E74C3C)">
+    <span class="card-icon">⭕</span><h2 class="card-title">Fórmulas de la Circunferencia</h2>
+  </div>
+  <div class="card-body">
+    <div class="two-col">
+      <div class="fml"><div class="fml-lbl">Ecuación estándar (canónica)</div><div class="fml-text">(x − h)² + (y − k)² = r²</div><div class="fml-note">Centro: C(h, k) — Radio: r</div></div>
+      <div class="fml"><div class="fml-lbl">Ecuación general</div><div class="fml-text">x² + y² + Dx + Ey + F = 0</div></div>
+    </div>
+    <h3>Pasar de general a estándar (completar el cuadrado)</h3>
+    <div class="step"><div class="step-n">1</div><p>Agrupar términos en x y en y: <em>(x² + Dx) + (y² + Ey) = −F</em></p></div>
+    <div class="step"><div class="step-n">2</div><p>Completar el cuadrado: agregar (D/2)² y (E/2)² a ambos lados</p></div>
+    <div class="step"><div class="step-n">3</div><p>Resultado: <em>(x + D/2)² + (y + E/2)² = (D/2)² + (E/2)² − F</em></p></div>
+    <div class="fml"><div class="fml-lbl">Centro y Radio desde ecuación general</div><div class="fml-text">Centro: C(−D/2, −E/2)<br>Radio: r = √[(D/2)² + (E/2)² − F]</div></div>
+    <h3>Casos especiales</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Condición</th><th>Resultado</th></tr>
+      <tr><td>(D/2)² + (E/2)² − F &gt; 0</td><td>Circunferencia real</td></tr>
+      <tr><td>(D/2)² + (E/2)² − F = 0</td><td>Punto (circunferencia degenerada)</td></tr>
+      <tr><td>(D/2)² + (E/2)² − F &lt; 0</td><td>Circunferencia imaginaria (no existe)</td></tr>
+    </table></div>
+    <div class="ex"><div class="ex-lbl">Ejemplo</div><p>x² + y² − 6x + 4y − 3 = 0 → (x−3)² + (y+2)² = 9+4+3 = 16 → Centro C(3,−2), Radio r = 4</p></div>
+  </div>
+</div>
+
+<!-- ÁREAS -->
+<div class="card" id="areas">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#27AE60,#2ECC71)">
+    <span class="card-icon">📐</span><h2 class="card-title">Fórmulas de Áreas de Figuras Geométricas</h2>
+  </div>
+  <div class="card-body">
+    <div class="tbl-wrap"><table>
+      <tr><th>Figura</th><th>Fórmula</th><th>Variables</th></tr>
+      <tr><td><strong>Cuadrado</strong></td><td>A = l²</td><td>l = lado</td></tr>
+      <tr><td><strong>Rectángulo</strong></td><td>A = b × h</td><td>b = base, h = altura</td></tr>
+      <tr><td><strong>Triángulo</strong></td><td>A = (b × h) / 2</td><td>b = base, h = altura perpendicular</td></tr>
+      <tr><td><strong>Triángulo equilátero</strong></td><td>A = (√3 / 4) × l²</td><td>l = lado</td></tr>
+      <tr><td><strong>Paralelogramo</strong></td><td>A = b × h</td><td>b = base, h = altura</td></tr>
+      <tr><td><strong>Rombo</strong></td><td>A = (d₁ × d₂) / 2</td><td>d₁, d₂ = diagonales</td></tr>
+      <tr><td><strong>Trapecio</strong></td><td>A = ((b₁ + b₂) × h) / 2</td><td>b₁, b₂ = bases paralelas, h = altura</td></tr>
+      <tr><td><strong>Círculo</strong></td><td>A = π × r²</td><td>r = radio</td></tr>
+      <tr><td><strong>Sector circular</strong></td><td>A = (θ/360°) × π × r²</td><td>θ = ángulo central en grados</td></tr>
+      <tr><td><strong>Hexágono regular</strong></td><td>A = (3√3 / 2) × l²</td><td>l = lado</td></tr>
+      <tr><td><strong>Pentágono regular</strong></td><td>A ≈ 1.720 × l²</td><td>l = lado</td></tr>
+    </table></div>
+    <div class="ex"><div class="ex-lbl">Ejercicios</div>
+      <ul>
+        <li><strong>Triángulo</strong> con base 8 cm y altura 5 cm: A = (8×5)/2 = <strong>20 cm²</strong></li>
+        <li><strong>Círculo</strong> con radio 7: A = π×7² = <strong>49π ≈ 153.94</strong></li>
+        <li><strong>Trapecio</strong> con b₁=6, b₂=10, h=4: A = (6+10)×4/2 = <strong>32</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- REGLA DE CORRESPONDENCIA -->
+<div class="card" id="regla-corresp">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#1565C0,#1976D2)">
+    <span class="card-icon">🔁</span><h2 class="card-title">Regla de Correspondencia</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>La <strong>regla de correspondencia</strong> es la expresión algebraica o fórmula que indica cómo se calcula el valor de salida (y) a partir de cada valor de entrada (x). Es la "receta" de la función.</p></div>
+    <div class="fml"><div class="fml-lbl">Notación</div><div class="fml-text">f(x) = expresión algebraica</div><div class="fml-note">f: A → B (f va del dominio A al codominio B)</div></div>
+    <h3>Elementos de una función</h3>
+    <div class="grid">
+      <div class="mc" style="border-top-color:#1565C0"><div class="mc-title">Dominio</div><div class="mc-text">Conjunto de todos los valores de x para los que f(x) está definida.</div></div>
+      <div class="mc" style="border-top-color:#1976D2"><div class="mc-title">Recorrido/Imagen</div><div class="mc-text">Conjunto de todos los valores que efectivamente toma f(x).</div></div>
+      <div class="mc" style="border-top-color:#42A5F5"><div class="mc-title">Evaluación</div><div class="mc-text">Reemplazar x por un valor y calcular.<br><em>f(x) = 2x+1 → f(3) = 7</em></div></div>
+    </div>
+    <div class="ex"><div class="ex-lbl">Ejemplo con tabla de valores</div>
+      <div class="tbl-wrap"><table>
+        <tr><th>x</th><th>f(x) = 3x − 2</th><th>Resultado</th></tr>
+        <tr><td>−1</td><td>3(−1) − 2</td><td>−5</td></tr>
+        <tr><td>0</td><td>3(0) − 2</td><td>−2</td></tr>
+        <tr><td>1</td><td>3(1) − 2</td><td>1</td></tr>
+        <tr><td>2</td><td>3(2) − 2</td><td>4</td></tr>
+        <tr><td>3</td><td>3(3) − 2</td><td>7</td></tr>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMBINACIONES -->
+<div class="card" id="combinaciones">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#6C3483,#9B59B6)">
+    <span class="card-icon">🎲</span><h2 class="card-title">Fórmula de Combinaciones</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Diferencia clave</div><p><strong>Combinaciones:</strong> no importa el orden (elegir un grupo) | <strong>Permutaciones:</strong> importa el orden (elegir y ordenar)</p></div>
+    <div class="two-col">
+      <div class="fml"><div class="fml-lbl">Combinaciones C(n,r)</div><div class="fml-text">C(n,r) = n! / [r!(n−r)!]</div><div class="fml-note">n = total, r = elegidos<br>También: ₙCᵣ o "n sobre r"</div></div>
+      <div class="fml"><div class="fml-lbl">Permutaciones P(n,r)</div><div class="fml-text">P(n,r) = n! / (n−r)!</div><div class="fml-note">Cuando el orden sí importa</div></div>
+    </div>
+    <div class="fml"><div class="fml-lbl">Permutación total (todos los elementos)</div><div class="fml-text">P(n) = n!</div><div class="fml-note">4! = 4×3×2×1 = 24</div></div>
+    <h3>Propiedades importantes</h3>
+    <ul>
+      <li>C(n, 0) = C(n, n) = 1</li>
+      <li>C(n, 1) = n</li>
+      <li>C(n, r) = C(n, n−r) → ¡elegir r es igual a excluir n−r!</li>
+      <li>C(n, r) + C(n, r+1) = C(n+1, r+1) — Triángulo de Pascal</li>
+    </ul>
+    <div class="ex"><div class="ex-lbl">Ejemplos</div>
+      <ul>
+        <li><strong>Combinación:</strong> De 5 personas, elegir 2 para un comité: C(5,2) = 5!/(2!×3!) = 120/12 = <strong>10 formas</strong></li>
+        <li><strong>Permutación:</strong> De 5 personas, elegir 2 para presidente y vicepresidente: P(5,2) = 5!/3! = <strong>20 formas</strong></li>
+        <li><strong>Permutación total:</strong> Ordenar 4 libros: 4! = <strong>24 formas</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- MEDIDAS DE DISPERSIÓN -->
+<div class="card" id="dispersion">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#117A65,#1ABC9C)">
+    <span class="card-icon">📉</span><h2 class="card-title">Medidas de Dispersión</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">¿Qué miden?</div><p>Indican cuán <strong>dispersos o concentrados</strong> están los datos respecto a un valor central (la media).</p></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Medida</th><th>Fórmula</th><th>Descripción</th></tr>
+      <tr><td><strong>Rango</strong></td><td>R = Máximo − Mínimo</td><td>La diferencia entre el valor más grande y el más pequeño</td></tr>
+      <tr><td><strong>Media (x̄)</strong></td><td>x̄ = Σxᵢ / n</td><td>Promedio aritmético de todos los datos</td></tr>
+      <tr><td><strong>Varianza (σ²)</strong></td><td>σ² = Σ(xᵢ − x̄)² / n</td><td>Promedio de las desviaciones al cuadrado</td></tr>
+      <tr><td><strong>Desv. estándar (σ)</strong></td><td>σ = √[Σ(xᵢ − x̄)² / n]</td><td>Raíz cuadrada de la varianza (mismas unidades que los datos)</td></tr>
+      <tr><td><strong>Coef. variación</strong></td><td>CV = (σ / x̄) × 100%</td><td>Dispersión relativa (permite comparar conjuntos)</td></tr>
+    </table></div>
+    <h3>Paso a paso para calcular σ</h3>
+    <div class="step"><div class="step-n">1</div><p>Calcular la media: x̄ = suma de todos / n</p></div>
+    <div class="step"><div class="step-n">2</div><p>Para cada dato, calcular (xᵢ − x̄)²</p></div>
+    <div class="step"><div class="step-n">3</div><p>Sumar todos los (xᵢ − x̄)² y dividir por n → varianza σ²</p></div>
+    <div class="step"><div class="step-n">4</div><p>Sacar la raíz cuadrada de σ² → desviación estándar σ</p></div>
+    <div class="ex"><div class="ex-lbl">Ejemplo</div><p>Datos: {2, 4, 4, 4, 5, 5, 7, 9} → n=8, x̄ = 40/8 = <strong>5</strong><br>
+    Desviaciones²: (2−5)²+(4−5)²+(4−5)²+(4−5)²+(5−5)²+(5−5)²+(7−5)²+(9−5)² = 9+1+1+1+0+0+4+16 = 32<br>
+    σ² = 32/8 = 4 → σ = <strong>2</strong></p></div>
+  </div>
+</div>
+
+<!-- SECCIONES DEL CÍRCULO -->
+<div class="card" id="secciones-circulo">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#1A5276,#2980B9)">
+    <span class="card-icon">🔵</span><h2 class="card-title">Secciones de un Círculo</h2>
+  </div>
+  <div class="card-body">
+    <div class="tbl-wrap"><table>
+      <tr><th>Sección</th><th>Descripción</th><th>Fórmula</th></tr>
+      <tr><td><strong>Arco</strong></td><td>Parte de la circunferencia entre dos puntos</td><td>L = rθ (θ en rad) o L = (θ/360°)×2πr</td></tr>
+      <tr><td><strong>Cuerda</strong></td><td>Segmento que une dos puntos de la circunferencia</td><td>c = 2r·sen(θ/2)</td></tr>
+      <tr><td><strong>Sector circular</strong></td><td>"Trozo de pizza": región entre dos radios y un arco</td><td>A = (θ/2)r² (rad) o A = (θ/360°)×πr²</td></tr>
+      <tr><td><strong>Segmento circular</strong></td><td>Región entre una cuerda y su arco</td><td>A = A_sector − A_triángulo</td></tr>
+      <tr><td><strong>Corona circular</strong></td><td>Región entre dos circunferencias concéntricas</td><td>A = π(R² − r²)</td></tr>
+      <tr><td><strong>Semicírculo</strong></td><td>Mitad del círculo</td><td>A = πr²/2</td></tr>
+    </table></div>
+    <div class="def" style="border-left-color:#2980B9"><div class="def-lbl" style="color:#2980B9">Conversión de ángulos</div>
+      <p><strong>Grados → Radianes:</strong> θ_rad = θ_grados × π / 180<br>
+      <strong>Radianes → Grados:</strong> θ_grados = θ_rad × 180 / π<br>
+      Ejemplos: 90° = π/2 rad | 180° = π rad | 360° = 2π rad</p>
+    </div>
+    <div class="ex"><div class="ex-lbl">Ejemplos</div>
+      <ul>
+        <li><strong>Arco:</strong> r=5, θ=60° → L = (60/360)×2π×5 = π×5/3 ≈ <strong>5.24</strong></li>
+        <li><strong>Sector:</strong> r=6, θ=90° → A = (90/360)×π×36 = 9π ≈ <strong>28.27</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ÁREAS SOMBREADAS -->
+<div class="card" id="areas-sombreadas">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#6E2F91,#9B59B6)">
+    <span class="card-icon">🖌️</span><h2 class="card-title">Áreas de Figuras Sombreadas</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Estrategia general</div><p><strong>A_sombreada = A_figura_completa − A_parte_no_sombreada</strong><br>O bien: A_sombreada = suma de áreas de partes sombreadas</p></div>
+    <h3>Pasos para resolver</h3>
+    <div class="step"><div class="step-n">1</div><p>Identificar la figura completa (exterior)</p></div>
+    <div class="step"><div class="step-n">2</div><p>Identificar qué figuras están "quitadas" o no sombreadas</p></div>
+    <div class="step"><div class="step-n">3</div><p>Aplicar las fórmulas de área correspondientes</p></div>
+    <div class="step"><div class="step-n">4</div><p>Calcular: área total − áreas no sombreadas</p></div>
+    <h3>Casos frecuentes</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Figura</th><th>Cálculo</th></tr>
+      <tr><td>Cuadrado con círculo inscrito</td><td>A = l² − πr² (donde r = l/2)</td></tr>
+      <tr><td>Círculo con cuadrado inscrito</td><td>A = πr² − (diagonal²/2) = πr² − 2r²</td></tr>
+      <tr><td>Cuadrado con 4 semicírculos (pétalos)</td><td>A_pétalos = πr²/2 (área de los semicírculos)</td></tr>
+      <tr><td>Triángulo con semicírculo interior</td><td>A = A_triángulo − A_semicírculo</td></tr>
+      <tr><td>Anillo (corona)</td><td>A = π(R² − r²)</td></tr>
+    </table></div>
+    <div class="ex"><div class="ex-lbl">Ejemplo resuelto</div><p>Cuadrado de lado 10 cm con un círculo inscrito (r=5):<br>A_sombreada (esquinas) = 10² − π(5²) = 100 − 25π ≈ 100 − 78.54 = <strong>21.46 cm²</strong></p></div>
+  </div>
+</div>
+
+<!-- VOLÚMENES -->
+<div class="card" id="volumenes">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#1B4F72,#2980B9)">
+    <span class="card-icon">📦</span><h2 class="card-title">Fórmulas de Volúmenes</h2>
+  </div>
+  <div class="card-body">
+    <div class="tbl-wrap"><table>
+      <tr><th>Figura</th><th>Volumen</th><th>Superficie total</th><th>Variables</th></tr>
+      <tr><td><strong>Cubo</strong></td><td>V = l³</td><td>S = 6l²</td><td>l = arista</td></tr>
+      <tr><td><strong>Prisma rectangular</strong></td><td>V = l × a × h</td><td>S = 2(la + lh + ah)</td><td>l, a, h lados</td></tr>
+      <tr><td><strong>Cilindro</strong></td><td>V = π r² h</td><td>S = 2πr(r + h)</td><td>r = radio, h = altura</td></tr>
+      <tr><td><strong>Cono</strong></td><td>V = (1/3) π r² h</td><td>S = πr(r + g) donde g = √(r²+h²)</td><td>r, h, g = generatriz</td></tr>
+      <tr><td><strong>Pirámide</strong></td><td>V = (1/3) A_base × h</td><td>S = A_base + A_laterales</td><td>A_base = área de la base</td></tr>
+      <tr><td><strong>Esfera</strong></td><td>V = (4/3) π r³</td><td>S = 4π r²</td><td>r = radio</td></tr>
+      <tr><td><strong>Tronco de cono</strong></td><td>V = (πh/3)(R² + Rr + r²)</td><td>—</td><td>R, r = radios, h = altura</td></tr>
+    </table></div>
+    <div class="ex"><div class="ex-lbl">Ejemplos</div>
+      <ul>
+        <li><strong>Cilindro</strong> r=3, h=7: V = π×9×7 = <strong>63π ≈ 197.9</strong></li>
+        <li><strong>Esfera</strong> r=4: V = (4/3)π×64 = <strong>(256/3)π ≈ 268.1</strong></li>
+        <li><strong>Cono</strong> r=5, h=12: V = (1/3)π×25×12 = <strong>100π ≈ 314.2</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- DOMINIOS -->
+<div class="card" id="dominios">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#922B21,#E74C3C)">
+    <span class="card-icon">🔍</span><h2 class="card-title">Dominios</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>El <strong>dominio</strong> es el conjunto de todos los valores de x para los que la función f(x) está definida (existe y es real).</p></div>
+    <h3>Restricciones principales</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Tipo de expresión</th><th>Restricción</th><th>Cómo resolver</th><th>Ejemplo</th></tr>
+      <tr><td><strong>Fracción</strong></td><td>Denominador ≠ 0</td><td>Igualar denominador a 0 y excluir</td><td>f(x)=1/(x−2) → x≠2 → Dom: ℝ\{2}</td></tr>
+      <tr><td><strong>Raíz par (√)</strong></td><td>Radicando ≥ 0</td><td>Resolver inecuación ≥ 0</td><td>f(x)=√(x−3) → x−3≥0 → x≥3 → Dom: [3,+∞)</td></tr>
+      <tr><td><strong>Logaritmo</strong></td><td>Argumento &gt; 0</td><td>Resolver inecuación &gt; 0</td><td>f(x)=log(x+1) → x+1&gt;0 → x&gt;−1 → Dom: (−1,+∞)</td></tr>
+      <tr><td><strong>Raíz par en denominador</strong></td><td>Radicando &gt; 0 (estricto)</td><td>Resolver &gt; 0 (excluir 0)</td><td>f(x)=1/√x → x&gt;0 → Dom: (0,+∞)</td></tr>
+      <tr><td><strong>Polinomio</strong></td><td>Sin restricciones</td><td>—</td><td>f(x)=3x²+2 → Dom: ℝ o (−∞,+∞)</td></tr>
+    </table></div>
+    <h3>Notación de intervalos</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Notación</th><th>Significado</th><th>En desigualdad</th></tr>
+      <tr><td>[a, b]</td><td>Intervalo cerrado: incluye a y b</td><td>a ≤ x ≤ b</td></tr>
+      <tr><td>(a, b)</td><td>Intervalo abierto: excluye a y b</td><td>a &lt; x &lt; b</td></tr>
+      <tr><td>[a, b)</td><td>Semiabierto: incluye a, excluye b</td><td>a ≤ x &lt; b</td></tr>
+      <tr><td>(−∞, +∞) = ℝ</td><td>Todos los reales</td><td>—</td></tr>
+      <tr><td>ℝ\{2}</td><td>Todos los reales excepto 2</td><td>x≠2</td></tr>
+    </table></div>
+    <div class="ex"><div class="ex-lbl">Ejemplo combinado</div><p>f(x) = √(x+4) / (x−1): raíz → x+4≥0 → x≥−4; denominador → x≠1<br>Dom: [−4, 1) ∪ (1, +∞)</p></div>
+  </div>
+</div>
+
+<!-- VALOR ABSOLUTO -->
+<div class="card" id="valor-absoluto">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#145A32,#1E8449)">
+    <span class="card-icon">📊</span><h2 class="card-title">Valor Absoluto</h2>
+  </div>
+  <div class="card-body">
+    <div class="fml"><div class="fml-lbl">Definición</div><div class="fml-text">|x| = x si x ≥ 0<br>|x| = −x si x &lt; 0</div><div class="fml-note">Geometricamente: distancia desde el origen hasta x</div></div>
+    <h3>Propiedades</h3>
+    <div class="grid">
+      <div class="mc" style="border-top-color:#145A32"><div class="mc-title">|x| ≥ 0</div><div class="mc-text">El valor absoluto siempre es positivo o cero</div></div>
+      <div class="mc" style="border-top-color:#1E8449"><div class="mc-title">|a · b| = |a| · |b|</div><div class="mc-text">Se distribuye en el producto</div></div>
+      <div class="mc" style="border-top-color:#27AE60"><div class="mc-title">|a/b| = |a|/|b|</div><div class="mc-text">Se distribuye en la división</div></div>
+      <div class="mc" style="border-top-color:#2ECC71"><div class="mc-title">|a+b| ≤ |a|+|b|</div><div class="mc-text">Desigualdad triangular</div></div>
+    </div>
+    <h3>Ecuaciones con valor absoluto</h3>
+    <div class="fml"><div class="fml-lbl">|expresión| = k (k ≥ 0)</div><div class="fml-text">expresión = k  ó  expresión = −k</div></div>
+    <div class="ex"><div class="ex-lbl">Ejemplo: |2x − 3| = 5</div>
+      <p>Caso 1: 2x − 3 = 5 → 2x = 8 → <strong>x = 4</strong><br>
+      Caso 2: 2x − 3 = −5 → 2x = −2 → <strong>x = −1</strong></p>
+    </div>
+    <h3>Inecuaciones con valor absoluto</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Inecuación</th><th>Solución</th><th>Interpretación</th></tr>
+      <tr><td>|x| &lt; k</td><td>−k &lt; x &lt; k</td><td>Intervalo centrado en 0</td></tr>
+      <tr><td>|x| &gt; k</td><td>x &lt; −k  ó  x &gt; k</td><td>Unión de dos rayos</td></tr>
+      <tr><td>|x − a| &lt; r</td><td>a − r &lt; x &lt; a + r</td><td>Entorno de a con radio r</td></tr>
+    </table></div>
+    <div class="ex"><div class="ex-lbl">Ejemplo: |x − 2| ≤ 3</div>
+      <p>−3 ≤ x−2 ≤ 3 → −1 ≤ x ≤ 5 → Solución: <strong>[−1, 5]</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- FUNCIONES EXPONENCIALES -->
+<div class="card" id="func-exp">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#784212,#BA4A00)">
+    <span class="card-icon">📈</span><h2 class="card-title">Funciones Exponenciales</h2>
+  </div>
+  <div class="card-body">
+    <div class="fml"><div class="fml-lbl">Forma general</div><div class="fml-text">f(x) = aˣ  (con a &gt; 0, a ≠ 1)</div></div>
+    <div class="two-col">
+      <div class="mc" style="border-top-color:#784212">
+        <div class="mc-title">Crecimiento (a &gt; 1)</div>
+        <div class="mc-text">La función aumenta al crecer x.<br><em>f(x) = 2ˣ, f(x) = eˣ</em><br>Ej: crecimiento poblacional</div>
+      </div>
+      <div class="mc" style="border-top-color:#BA4A00">
+        <div class="mc-title">Decaimiento (0 &lt; a &lt; 1)</div>
+        <div class="mc-text">La función disminuye al crecer x.<br><em>f(x) = (1/2)ˣ = 2⁻ˣ</em><br>Ej: decaimiento radiactivo</div>
+      </div>
+    </div>
+    <h3>Propiedades de f(x) = aˣ</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Propiedad</th><th>Valor</th></tr>
+      <tr><td>Dominio</td><td>ℝ = (−∞, +∞)</td></tr>
+      <tr><td>Recorrido</td><td>(0, +∞) — siempre positivo</td></tr>
+      <tr><td>Punto fijo</td><td>Siempre pasa por (0, 1) → a⁰ = 1</td></tr>
+      <tr><td>Asíntota horizontal</td><td>y = 0 (el eje x)</td></tr>
+      <tr><td>Función base natural</td><td>f(x) = eˣ, con e ≈ 2.71828</td></tr>
+    </table></div>
+    <h3>Propiedades de exponentes (para resolver ecuaciones)</h3>
+    <div class="grid">
+      <div class="mc" style="border-top-color:#784212"><div class="mc-title">aᵐ · aⁿ = aᵐ⁺ⁿ</div><div class="mc-text">Misma base: se suman exponentes</div></div>
+      <div class="mc" style="border-top-color:#784212"><div class="mc-title">aᵐ / aⁿ = aᵐ⁻ⁿ</div><div class="mc-text">División: se restan exponentes</div></div>
+      <div class="mc" style="border-top-color:#784212"><div class="mc-title">(aᵐ)ⁿ = aᵐⁿ</div><div class="mc-text">Potencia de potencia: se multiplican</div></div>
+      <div class="mc" style="border-top-color:#784212"><div class="mc-title">a⁻ⁿ = 1/aⁿ</div><div class="mc-text">Exponente negativo = fracción</div></div>
+    </div>
+    <div class="ex"><div class="ex-lbl">Ejemplo: resolver 2ˣ = 8</div>
+      <p>Escribir 8 como potencia de 2: 8 = 2³ → 2ˣ = 2³ → <strong>x = 3</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ELIPSES -->
+<div class="card" id="elipses">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#2C3E50,#4A6FA5)">
+    <span class="card-icon">🥚</span><h2 class="card-title">Elipses</h2>
+  </div>
+  <div class="card-body">
+    <div class="def"><div class="def-lbl">Definición</div><p>Una <strong>elipse</strong> es el lugar geométrico de los puntos del plano cuya <strong>suma de distancias a dos puntos fijos</strong> (focos) es constante e igual a 2a.</p></div>
+    <div class="two-col">
+      <div class="fml"><div class="fml-lbl">Eje mayor horizontal (a &gt; b)</div><div class="fml-text">x²/a² + y²/b² = 1</div><div class="fml-note">Centro en el origen</div></div>
+      <div class="fml"><div class="fml-lbl">Eje mayor vertical (a &gt; b)</div><div class="fml-text">x²/b² + y²/a² = 1</div><div class="fml-note">Centro en el origen</div></div>
+    </div>
+    <div class="fml"><div class="fml-lbl">Elipse con centro en (h, k)</div><div class="fml-text">(x−h)²/a² + (y−k)²/b² = 1</div></div>
+    <h3>Elementos de la elipse</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Elemento</th><th>Descripción</th><th>Eje horiz. (centro origen)</th></tr>
+      <tr><td><strong>a</strong></td><td>Semieje mayor (el mayor)</td><td>a &gt; b &gt; 0</td></tr>
+      <tr><td><strong>b</strong></td><td>Semieje menor (el menor)</td><td>—</td></tr>
+      <tr><td><strong>c</strong></td><td>Distancia del centro a cada foco</td><td>c² = a² − b²</td></tr>
+      <tr><td><strong>Focos</strong></td><td>Dos puntos especiales en el eje mayor</td><td>F₁(−c, 0) y F₂(c, 0)</td></tr>
+      <tr><td><strong>Vértices</strong></td><td>Extremos del eje mayor</td><td>V₁(−a, 0) y V₂(a, 0)</td></tr>
+      <tr><td><strong>Covertices</strong></td><td>Extremos del eje menor</td><td>B₁(0, b) y B₂(0, −b)</td></tr>
+      <tr><td><strong>Excentricidad</strong></td><td>Qué tan "estirada" es (0 &lt; e &lt; 1)</td><td>e = c/a</td></tr>
+    </table></div>
+    <div class="def" style="border-left-color:#4A6FA5"><div class="def-lbl" style="color:#4A6FA5">Relación fundamental</div><p><strong>c² = a² − b²</strong>  →  a² = b² + c²<br>Si e ≈ 0: casi un círculo. Si e ≈ 1: muy alargada.</p></div>
+    <div class="ex"><div class="ex-lbl">Ejemplo</div><p>x²/25 + y²/9 = 1: a²=25→a=5, b²=9→b=3, c²=25−9=16→c=4<br>Focos: F(±4, 0) | Vértices: V(±5, 0) | Excentricidad: e = 4/5 = 0.8</p></div>
+  </div>
+</div>
+
+</section>
+</main>
+</div>
+
+<script>
+function sw(tab){
+  var sl=document.getElementById('sec-l');
+  var sm=document.getElementById('sec-m');
+  var nl=document.getElementById('nav-l');
+  var nm=document.getElementById('nav-m');
+  var bl=document.getElementById('btn-l');
+  var bm=document.getElementById('btn-m');
+  var tl=document.getElementById('ts-lengua');
+  var tm=document.getElementById('ts-math');
+  if(tab==='l'){
+    sl.classList.add('visible');sm.classList.remove('visible');
+    nl.style.display='block';nm.style.display='none';
+    if(tl)tl.style.display='block';if(tm)tm.style.display='none';
+    bl.className='tab-btn tl';bm.className='tab-btn';
+  } else {
+    sm.classList.add('visible');sl.classList.remove('visible');
+    nm.style.display='block';nl.style.display='none';
+    if(tm)tm.style.display='block';if(tl)tl.style.display='none';
+    bm.className='tab-btn tm';bl.className='tab-btn';
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── FIX NAVEGACIÓN INTERNA (Claude artifact viewer) ──
+// Intercepta todos los clicks en links #anchor y hace scroll con JS
+document.addEventListener('click', function(e){
+  var link = e.target.closest('a[href^="#"]');
+  if(link){
+    e.preventDefault();
+    e.stopPropagation();
+    var id = link.getAttribute('href').substring(1);
+    var target = document.getElementById(id);
+    if(target){
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+}, true);
+
+// ── PANEL DE TEMAS (FAB) ──
+function openTopics(){
+  document.getElementById('ts-overlay').classList.add('ts-open');
+  document.body.style.overflow='hidden';
+}
+function closeTopics(e){
+  if(!e || e.target===document.getElementById('ts-overlay')){
+    document.getElementById('ts-overlay').classList.remove('ts-open');
+    document.body.style.overflow='';
+  }
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape') closeTopics();
+});
+
+// ── SIDEBAR MÓVIL ──
+function toggleSidebar(){
+  var sb = document.querySelector('.sidebar');
+  var ov = document.getElementById('sb-overlay');
+  var mb = document.getElementById('menu-btn');
+  var isOpen = sb.classList.contains('sb-open');
+  if(isOpen){ closeSidebar(); }
+  else {
+    sb.classList.add('sb-open');
+    ov.classList.add('sb-open');
+    mb.querySelectorAll('span')[0].style.transform='rotate(45deg) translate(5px,5px)';
+    mb.querySelectorAll('span')[1].style.opacity='0';
+    mb.querySelectorAll('span')[2].style.transform='rotate(-45deg) translate(5px,-5px)';
+  }
+}
+function closeSidebar(){
+  var sb = document.querySelector('.sidebar');
+  var ov = document.getElementById('sb-overlay');
+  var mb = document.getElementById('menu-btn');
+  sb.classList.remove('sb-open');
+  ov.classList.remove('sb-open');
+  mb.querySelectorAll('span')[0].style.transform='';
+  mb.querySelectorAll('span')[1].style.opacity='';
+  mb.querySelectorAll('span')[2].style.transform='';
+}
+
+// Cerrar sidebar al hacer click en un link (móvil)
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.sb-link').forEach(function(link){
+    link.addEventListener('click', function(){
+      if(window.innerWidth <= 600) closeSidebar();
+    });
+  });
+});
+
+// Active sidebar link on scroll
+var allLinks=document.querySelectorAll('.sb-link');
+function setActive(){
+  var scrollY=window.scrollY+100;
+  var active=null;
+  allLinks.forEach(function(link){
+    var target=document.querySelector(link.getAttribute('href'));
+    if(target && target.getBoundingClientRect().top+window.scrollY<=scrollY) active=link;
+  });
+  allLinks.forEach(function(l){l.classList.remove('active')});
+  if(active) active.classList.add('active');
+}
+window.addEventListener('scroll',setActive,{passive:true});
+
+// ══════════════════════════════════════════
+//  QUIZ DATA — 30 problemas (uno por tema)
+// ══════════════════════════════════════════
+var QZ = {
+  'yuxtaposicion':{
+    q:'¿Cuál de las siguientes oraciones es un ejemplo de yuxtaposición?',
+    opts:['Llegué y me senté de inmediato.','Llegué; me senté; abrí el libro.','No fui porque llovía mucho.','Llegué aunque estaba cansada.'],
+    ans:1,
+    tip:'La yuxtaposición une oraciones <strong>sin nexos</strong>. La opción correcta usa punto y coma como único separador, sin conjunciones. Las otras usan "y" (copulativo), "porque" (causal) y "aunque" (concesivo), que son nexos explícitos. Vuelve a leer la definición y los tipos.'
+  },
+  'sustantivos':{
+    q:'"Manada, bandada, enjambre, cardumen" son ejemplos de sustantivos…',
+    opts:['Propios','Abstractos','Colectivos','Derivados'],
+    ans:2,
+    tip:'Los sustantivos <strong>colectivos</strong> designan en singular a un conjunto de seres. La clave: están en singular pero aluden a muchos. Repasa la tabla: individuales (un ser) vs colectivos (grupo de seres). Manada = grupo de mamíferos; bandada = grupo de aves.'
+  },
+  'adjetivos':{
+    q:'En "Quiero el tercer pastel, el más dulce de todos", ¿qué tipo de adjetivos aparecen?',
+    opts:['Dos adjetivos calificativos en grado positivo','Un numeral ordinal y un superlativo relativo','Un indefinido y un comparativo de superioridad','Un demostrativo y un calificativo en grado positivo'],
+    ans:1,
+    tip:'"<strong>tercer</strong>" es adjetivo numeral ordinal. "<strong>el más dulce de todos</strong>" es superlativo relativo (destaca al superior dentro de un grupo específico). Repasa los tipos determinativos y los grados del adjetivo calificativo en la tabla.'
+  },
+  'verbos':{
+    q:'"Espero que termines el trabajo a tiempo." El verbo "termines" está en modo…',
+    opts:['Indicativo — expresa un hecho real','Subjuntivo — expresa deseo o posibilidad','Imperativo — expresa una orden directa','Infinitivo — forma no personal'],
+    ans:1,
+    tip:'El <strong>subjuntivo</strong> aparece tras verbos de deseo, emoción o duda: esperar que, querer que, ojalá... Truco: si puedes reemplazarlo por "tal vez termine", es subjuntivo. El indicativo expresaría certeza: "Terminas el trabajo a tiempo."'
+  },
+  'adverbios':{
+    q:'"Quizás llegue tarde; mañana, definitivamente, no faltaré." ¿Cuál adverbio es de DUDA?',
+    opts:['tarde','mañana','quizás','definitivamente'],
+    ans:2,
+    tip:'"tarde" = modo. "mañana" = tiempo. "definitivamente" = afirmación (certeza). Solo <strong>quizás</strong> expresa incertidumbre → duda. Los adverbios de duda siempre indican posibilidad, no certeza: quizás, acaso, tal vez, probablemente.'
+  },
+  'preposiciones':{
+    q:'"Viajé ___ Madrid ___ tren ___ llegar a tiempo." ¿Cuál es el orden correcto?',
+    opts:['para / en / por','a / en / para','de / por / para','hacia / con / de'],
+    ans:1,
+    tip:'"Viajé <strong>a</strong> Madrid" (dirección). "<strong>en</strong> tren" (medio de transporte). "<strong>para</strong> llegar a tiempo" (finalidad). Recordá los usos clave: A=dirección, EN=medio o lugar, PARA=finalidad o destino.'
+  },
+  'conjunciones':{
+    q:'"Estudié toda la noche; por lo tanto, aprobé el examen." ¿Qué tipo de conjunción es "por lo tanto"?',
+    opts:['Copulativa (suma acciones)','Adversativa (expresa contraste)','Causal (explica la causa)','Consecutiva (expresa consecuencia)'],
+    ans:3,
+    tip:'Las <strong>consecutivas</strong> expresan un resultado lógico de lo anterior (por lo tanto, así que, de modo que). Compará: causal = explica POR QUÉ pasó algo (porque); consecutiva = dice QUÉ PASÓ COMO RESULTADO. Si invertís el orden, usarías causal.'
+  },
+  'comp-directo':{
+    q:'¿Cuál es el complemento directo en "La profesora explicó los ejercicios a los alumnos"?',
+    opts:['"La profesora" — es el sujeto','"a los alumnos" — complemento indirecto','"los ejercicios" — recibe la acción','No tiene CD porque es verbo intransitivo'],
+    ans:2,
+    tip:'Sustituye el pronombre: "La profesora <strong>los</strong> explicó a los alumnos." → LOS = CD masculino plural. "a los alumnos" se sustituye por "les" = Complemento Indirecto. El método de sustitución es el más rápido y confiable.'
+  },
+  'paronimos':{
+    q:'Seleccioná la oración que usa el parónimo correcto.',
+    opts:['"No debés infringir tanto esfuerzo en el trabajo." ','El árbitro decidió infligir una tarjeta roja al jugador.','La empresa infligió el reglamento interno varias veces.','El juez decidió infligir una multa al infractor.'],
+    ans:3,
+    tip:'<strong>INFLIGIR</strong> = causar/imponer un castigo o daño. <strong>INFRINGIR</strong> = violar o incumplir una norma. La opción correcta usa infligir bien: imponer (causar) una multa. Las otras confunden los términos: "infringir esfuerzo" no existe; "infligir el reglamento" debería ser "infringir".'
+  },
+  'voz-pasiva':{
+    q:'¿Cuál es la transformación correcta a voz pasiva de "Los vecinos eligieron al nuevo presidente"?',
+    opts:['Al nuevo presidente se eligió por los vecinos.','El nuevo presidente fue elegido por los vecinos.','El nuevo presidente eligió a los vecinos.','Los vecinos fueron elegidos por el nuevo presidente.'],
+    ans:1,
+    tip:'CD activo (al nuevo presidente) → <strong>sujeto paciente</strong> de la pasiva. Sujeto activo (los vecinos) → <strong>complemento agente</strong> (por + los vecinos). Verbo: <strong>ser + participio</strong> concordando con el nuevo sujeto. El participio "elegido" concuerda en masculino singular con "el nuevo presidente".'
+  },
+  'pron-relativos':{
+    q:'"La escritora ___ obra ganó el premio fue entrevistada." ¿Qué pronombre relativo es correcto?',
+    opts:['"que" — el más usado para personas y cosas','"quien" — para personas con preposición','"cuya" — indica posesión, concuerda con "obra"','"donde" — indica lugar'],
+    ans:2,
+    tip:'<strong>CUYO/CUYA</strong> indica posesión y concuerda con la cosa poseída (no con el antecedente). Aquí "cuya obra" = "su obra" (de la escritora). Concuerda con "obra" (femenino singular). La prueba: si puedes sustituirlo por "su/sus + sustantivo", usa cuyo/cuya.'
+  },
+  'funciones-lengua':{
+    q:'"¿Aló? ¿Me escuchás? ¿Seguís ahí?" — Estas frases cumplen principalmente la función…',
+    opts:['Referencial — transmiten información objetiva','Expresiva — expresan emociones del hablante','Fática — verifican que el canal funciona','Metalingüística — hablan sobre el lenguaje mismo'],
+    ans:2,
+    tip:'La función <strong>FÁTICA</strong> siempre gira en torno al <strong>canal</strong>: ¿la conexión funciona? ¿estamos comunicados? Recordá el modelo de Jakobson: cada función corresponde a un factor. Canal → Fática. No confundas con apelativa (que busca influir en el receptor).'
+  },
+  'tipos-textos':{
+    q:'Un ensayo que defiende "la educación pública es un derecho" con argumentos y evidencias es un texto…',
+    opts:['Expositivo — informa objetivamente sin tomar postura','Narrativo — relata una secuencia de hechos','Argumentativo — defiende una tesis con argumentos','Instructivo — guía paso a paso una acción'],
+    ans:2,
+    tip:'La clave para distinguir expositivo de argumentativo: el expositivo <strong>informa</strong> sin opinión (enciclopedia); el argumentativo <strong>defiende una postura (tesis)</strong> y busca convencer. Si tiene "se debe", "es necesario", "sostengo que"... es argumentativo.'
+  },
+  'analogias':{
+    q:'"MÉDICO : ENFERMEDAD :: BOMBERO : ___" ¿Qué completa la analogía?',
+    opts:['Hospital — lugar donde trabaja el médico','Incendio — combate lo mismo que el médico','Agua — herramienta del bombero','Uniforme — lo que viste el bombero'],
+    ans:1,
+    tip:'La relación es <strong>función-adversario</strong>: el médico combate la enfermedad → el bombero combate el <em>incendio</em>. No confundas con el instrumento (agua) ni el lugar (cuartel). La analogía pregunta contra qué lucha el bombero, igual que el médico lucha contra la enfermedad.'
+  },
+  'ley-senos':{
+    q:'En un triángulo, a = 8, A = 30°, B = 45°. Aplicando la ley de senos, ¿cuánto mide el lado b?',
+    opts:['b ≈ 6.5','b ≈ 9.4','b ≈ 11.3','b ≈ 14.7'],
+    ans:2,
+    tip:'Ley de senos: b/sen(B) = a/sen(A) → <strong>b = a · sen(B) / sen(A)</strong> = 8 · sen(45°) / sen(30°) = 8 · (√2/2) / (1/2) = 8·√2 ≈ 11.31. Recuerda: sen(45°)=√2/2≈0.707 y sen(30°)=0.5. Siempre identifica bien qué lado es opuesto a qué ángulo.'
+  },
+  'trigonometria':{
+    q:'En un triángulo rectángulo, θ = 60° y el cateto adyacente mide 5. ¿Cuánto mide la hipotenusa?',
+    opts:['H = 5√3 ≈ 8.66','H = 5√2 ≈ 7.07','H = 10','H = 2.5'],
+    ans:2,
+    tip:'CAH: cos(θ) = Adyacente / Hipotenusa → <strong>H = Adyacente / cos(θ)</strong>. Con θ=60°: cos(60°) = 1/2. Entonces H = 5 ÷ (1/2) = <strong>10</strong>. Recuerda SOH-CAH-TOA y verifica siempre con los valores notables de la tabla.'
+  },
+  'recta':{
+    q:'¿Cuál es la ecuación de la recta que pasa por (2, 1) y es paralela a y = 3x − 4?',
+    opts:['y = 3x + 5','y = 3x − 5','y = −(1/3)x + 5/3','y = 3x − 1'],
+    ans:1,
+    tip:'Paralelas tienen la <strong>misma pendiente</strong> (m = 3). Usa punto-pendiente: y − y₁ = m(x − x₁) con el punto (2, 1): y − 1 = 3(x − 2) → y = 3x − 6 + 1 = <strong>3x − 5</strong>. Verifica: f(2) = 6−5 = 1 ✓'
+  },
+  'parabola':{
+    q:'En la parábola y = −2(x + 3)² + 7, ¿cuál es el vértice y hacia dónde abre?',
+    opts:['V(3, 7) — abre hacia arriba','V(−3, 7) — abre hacia abajo','V(3, −7) — abre hacia abajo','V(−3, −7) — abre hacia arriba'],
+    ans:1,
+    tip:'Forma vértice: y = a(x − h)² + k. Cuidado: y = −2(x + 3)² = −2(x − (−3))², entonces <strong>h = −3</strong> (no +3). k = 7. Vértice: V(−3, 7). Como a = −2 < 0 → <strong>abre hacia abajo</strong>. El signo de h siempre se invierte.'
+  },
+  'circunferencia':{
+    q:'Dada x² + y² − 6x + 4y − 3 = 0, ¿cuáles son el centro y el radio?',
+    opts:['C(3, −2), r = 4','C(−3, 2), r = 4','C(3, −2), r = 16','C(6, −4), r = 3'],
+    ans:0,
+    tip:'Completa el cuadrado: (x²−6x+<strong>9</strong>)+(y²+4y+<strong>4</strong>)=3+9+4=16 → (x−3)²+(y+2)²=16. Centro C(3,−2). Radio r=√16=<strong>4</strong>. Recuerda: el centro tiene signo opuesto al de los coeficientes. D=−6→h=3; E=4→k=−2.'
+  },
+  'areas':{
+    q:'Un triángulo tiene base 12 y altura 8. Un trapecio tiene bases 6 y 10, altura 5. ¿Cuál tiene mayor área?',
+    opts:['El trapecio — A = 50 cm²','El triángulo — A = 48 cm²','Tienen la misma área (40 cm²)','El trapecio — A = 40 cm²'],
+    ans:1,
+    tip:'Triángulo: A = (b×h)/2 = (12×8)/2 = <strong>48 cm²</strong>. Trapecio: A = ((b₁+b₂)×h)/2 = ((6+10)×5)/2 = 16×5/2 = <strong>40 cm²</strong>. El triángulo tiene más área. Repasa bien cuándo dividir por 2 y cómo se usan las dos bases del trapecio.'
+  },
+  'regla-corresp':{
+    q:'Si f(x) = x² − 4x + 3, ¿para qué valores de x se cumple f(x) = 0?',
+    opts:['x = 2 y x = 4','x = −1 y x = −3','x = 1 y x = 3','x = 0 y x = 4'],
+    ans:2,
+    tip:'Iguala a 0 y factoriza: x² − 4x + 3 = 0 → <strong>(x − 1)(x − 3) = 0</strong> → x = 1 o x = 3. Verifica: f(1) = 1−4+3 = 0 ✓ f(3) = 9−12+3 = 0 ✓. Si no puedes factorizar, usa la fórmula cuadrática.'
+  },
+  'combinaciones':{
+    q:'Un equipo de 11 jugadores elige un capitán y un subcapitán. ¿De cuántas maneras puede hacerse?',
+    opts:['55 maneras — C(11,2)','121 maneras — 11²','110 maneras — P(11,2)','22 maneras — 11+11'],
+    ans:2,
+    tip:'El orden <strong>importa</strong> (no es lo mismo capitán que subcapitán) → es una <strong>permutación</strong>. P(11,2) = 11!/(11−2)! = 11×10 = <strong>110</strong>. Si fuera elegir 2 sin cargo (sin orden), usarías C(11,2) = 55. La diferencia clave: ¿cambia el resultado si intercambiás las personas?'
+  },
+  'dispersion':{
+    q:'Para el conjunto {6, 8, 10, 12, 14}, ¿cuánto vale la varianza (σ²)?',
+    opts:['σ² = 4','σ² = 8','σ² = 2,83','σ² = 10'],
+    ans:1,
+    tip:'Media x̄ = 50/5 = 10. Desviaciones al cuadrado: (6−10)²=16, (8−10)²=4, (10−10)²=0, (12−10)²=4, (14−10)²=16. Suma = 40. <strong>σ² = 40/5 = 8</strong>. La desviación estándar sería √8 ≈ 2.83 (esa es la opción C, que es σ no σ²).'
+  },
+  'secciones-circulo':{
+    q:'Un sector circular tiene radio 6 cm y ángulo central de 120°. ¿Cuál es su área?',
+    opts:['6π cm²','18π cm²','12π cm²','36π cm²'],
+    ans:2,
+    tip:'A_sector = (θ/360°) × π × r². Con θ=120° y r=6: A = (120/360) × π × 36 = <strong>(1/3) × 36π = 12π cm²</strong>. Simplificá primero la fracción: 120/360 = 1/3. Luego multiplicá por π r². Recordá la diferencia entre sector (trozo de pizza) y segmento circular.'
+  },
+  'areas-sombreadas':{
+    q:'Un cuadrado de lado 10 tiene un círculo inscrito (radio = 5). ¿Cuál es el área de las esquinas sombreadas?',
+    opts:['25π cm²','100 + 25π cm²','100 − 25π cm²','50π cm²'],
+    ans:2,
+    tip:'Estrategia: A_sombreada = A_cuadrado − A_círculo = l² − πr² = 10² − π(5²) = <strong>100 − 25π ≈ 21.46 cm²</strong>. Siempre identifica primero qué es la figura completa y qué hay que restar. La zona sombreada es lo que "sobra" después de quitar el círculo.'
+  },
+  'volumenes':{
+    q:'Una esfera tiene radio 3 cm. ¿Cuál es su volumen exacto?',
+    opts:['9π cm³','12π cm³','36π cm³','108π cm³'],
+    ans:2,
+    tip:'V_esfera = (4/3)πr³. Con r = 3: V = (4/3) × π × 3³ = (4/3) × 27π = <strong>36π cm³</strong>. Atención: no confundas con la superficie (4πr² = 36π también con r=3, pero es la fórmula de superficie, no de volumen). Memoriza: volumen tiene r³, superficie tiene r².'
+  },
+  'dominios':{
+    q:'¿Cuál es el dominio de f(x) = √(x + 5) / (x − 2)?',
+    opts:['x ≥ −5 y x ≠ 2, es decir [−5,2) ∪ (2,+∞)','x ≥ −5, es decir [−5,+∞)','x ≠ 2, es decir ℝ\\{2}','Todos los reales ℝ'],
+    ans:0,
+    tip:'Dos restricciones simultáneas: 1) <strong>Raíz par</strong>: x+5 ≥ 0 → x ≥ −5. 2) <strong>Denominador ≠ 0</strong>: x−2 ≠ 0 → x ≠ 2. Dom = intersección de ambas = [−5,+∞) excluyendo el 2 = [−5,2)∪(2,+∞). Busca TODAS las restricciones antes de escribir el dominio.'
+  },
+  'valor-absoluto':{
+    q:'¿Cuál es el conjunto solución de |2x − 3| ≤ 5?',
+    opts:['−1 ≤ x ≤ 4, es decir [−1, 4]','x ≤ −1 o x ≥ 4','−4 ≤ x ≤ 1','x ≤ 4'],
+    ans:0,
+    tip:'|expresión| ≤ k → <strong>−k ≤ expresión ≤ k</strong>. Entonces: −5 ≤ 2x−3 ≤ 5. Sumá 3: −2 ≤ 2x ≤ 8. Dividí por 2: <strong>−1 ≤ x ≤ 4</strong>. La forma > o ≥ da unión (dos rayos); la forma < o ≤ da intersección (intervalo cerrado). ¡No las confundas!'
+  },
+  'func-exp':{
+    q:'¿Para qué valor de x se cumple 3^(2x − 1) = 27?',
+    opts:['x = 1','x = 1.5','x = 3','x = 2'],
+    ans:3,
+    tip:'Expresa ambos lados como potencia de la misma base: 27 = 3³. Entonces 3^(2x−1) = 3³ → igualar exponentes: <strong>2x − 1 = 3</strong> → 2x = 4 → <strong>x = 2</strong>. Verifica: 3^(2·2−1) = 3³ = 27 ✓. La clave es escribir todo en la misma base antes de igualar.'
+  },
+  'elipses':{
+    q:'En la elipse x²/16 + y²/7 = 1, ¿cuánto valen a, b y c, y dónde están los focos?',
+    opts:['a=4, b=√7, c=3; focos en (±3, 0)','a=16, b=7, c=9; focos en (±9, 0)','a=4, b=√7, c=3; focos en (0, ±3)','a=4, b=√7, c=√23; focos en (±√23, 0)'],
+    ans:0,
+    tip:'a²=16→a=4 (mayor, en eje x). b²=7→b=√7. c²=a²−b²=16−7=9→<strong>c=3</strong>. Como el eje mayor es horizontal (a² está con x²), los focos están en <strong>(±3, 0)</strong>. Si a² estuviera con y², los focos irían en (0, ±c). Siempre identifica primero qué eje es el mayor.'
+  }
+};
+
+// ══════════════════════════════════════════
+//  CONSTRUIR Y RENDERIZAR QUIZZES
+// ══════════════════════════════════════════
+function buildQuiz(id, d) {
+  var letters = ['A','B','C','D'];
+  var opts = d.opts.map(function(o, i) {
+    return '<button class="opt-btn" data-idx="'+i+'" onclick="checkQ(\''+id+'\','+i+')">'+letters[i]+'. '+o+'</button>';
+  }).join('');
+  return '<div class="quiz-section" id="qz-'+id+'">'
+    +'<div class="quiz-header">'
+    +'<span class="quiz-badge">🧪 Ponte a prueba</span>'
+    +'<button class="quiz-reset" id="rst-'+id+'" onclick="resetQ(\''+id+'\')">↺ Intentar de nuevo</button>'
+    +'</div>'
+    +'<p class="quiz-q">'+d.q+'</p>'
+    +'<div class="quiz-opts" id="opts-'+id+'">'+opts+'</div>'
+    +'<div id="fb-'+id+'"></div>'
+    +'</div>';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  Object.keys(QZ).forEach(function(id) {
+    var card = document.getElementById(id);
+    if (card) {
+      var body = card.querySelector('.card-body');
+      body.insertAdjacentHTML('beforeend', buildQuiz(id, QZ[id]));
+    }
+  });
+});
+
+// ══════════════════════════════════════════
+//  VERIFICAR RESPUESTA
+// ══════════════════════════════════════════
+function checkQ(id, idx) {
+  var d = QZ[id];
+  var optsDiv = document.getElementById('opts-'+id);
+  var fb = document.getElementById('fb-'+id);
+  var rst = document.getElementById('rst-'+id);
+
+  optsDiv.querySelectorAll('.opt-btn').forEach(function(btn, i) {
+    btn.disabled = true;
+    if (i === d.ans) btn.classList.add('opt-correct');
+    else if (i === idx) btn.classList.add('opt-wrong');
+  });
+
+  rst.style.display = 'inline-block';
+
+  if (idx === d.ans) {
+    fb.className = 'quiz-fb fb-ok';
+    fb.innerHTML = '<div class="fb-title">🎉 ¡Felicitaciones! ¡Lo resolviste perfectamente!</div>'
+      +'<p>Excelente trabajo. Demostraste que entiendes este tema en profundidad. ✨</p>';
+    launchFireworks(id);
+  } else {
+    fb.className = 'quiz-fb fb-no';
+    fb.innerHTML = '<div class="fb-title">💡 ¡Casi! Revisá este concepto</div>'
+      +'<p><strong>Consejo de estudio:</strong> '+d.tip+'</p>';
+  }
+}
+
+// ══════════════════════════════════════════
+//  REINICIAR QUIZ
+// ══════════════════════════════════════════
+function resetQ(id) {
+  var optsDiv = document.getElementById('opts-'+id);
+  var fb = document.getElementById('fb-'+id);
+  var rst = document.getElementById('rst-'+id);
+  optsDiv.querySelectorAll('.opt-btn').forEach(function(btn) {
+    btn.disabled = false;
+    btn.className = 'opt-btn';
+  });
+  fb.innerHTML = '';
+  fb.className = '';
+  rst.style.display = 'none';
+}
+
+// ══════════════════════════════════════════
+//  FUEGOS ARTIFICIALES 🎆
+// ══════════════════════════════════════════
+function launchFireworks(id) {
+  var canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999;';
+  document.body.appendChild(canvas);
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  var ctx = canvas.getContext('2d');
+
+  var section = document.getElementById('qz-'+id);
+  var rect = section.getBoundingClientRect();
+  var cx = rect.left + rect.width / 2;
+  var cy = rect.top + rect.height / 2;
+
+  var COLORS = ['#F9A8D4','#FDE68A','#EC4899','#FBCFE8','#C026D3','#ffffff','#FCA5A5','#A7F3D0','#93C5FD','#F472B6','#FEF08A'];
+
+  function burst(ox, oy, count, speedMult) {
+    var pts = [];
+    for (var i = 0; i < count; i++) {
+      var angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+      var speed = (Math.random() * 5 + 3) * speedMult;
+      pts.push({
+        x: ox, y: oy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - Math.random() * 3,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        size: Math.random() * 5 + 2,
+        alpha: 1,
+        decay: Math.random() * 0.018 + 0.01,
+        gravity: 0.13,
+        shape: Math.random() > 0.5 ? 'circle' : 'star'
+      });
+    }
+    return pts;
+  }
+
+  var particles = burst(cx, cy, 90, 1);
+
+  // Bursts adicionales
+  var delays = [
+    {t:350, x:cx - 120, y:cy - 100, n:60, s:0.9},
+    {t:500, x:cx + 130, y:cy - 80, n:60, s:0.9},
+    {t:700, x:cx, y:cy - 160, n:70, s:1.1},
+    {t:900, x:cx - 80, y:cy - 60, n:50, s:0.8},
+    {t:1050, x:cx + 90, y:cy - 50, n:50, s:0.8}
+  ];
+  delays.forEach(function(d) {
+    setTimeout(function() {
+      particles = particles.concat(burst(d.x, d.y, d.n, d.s));
+    }, d.t);
+  });
+
+  function drawStar(ctx, x, y, r, color, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (var i = 0; i < 5; i++) {
+      var a = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+      var ax = x + Math.cos(a) * r;
+      var ay = y + Math.sin(a) * r;
+      var bx = x + Math.cos(a + Math.PI / 5) * r * 0.4;
+      var by = y + Math.sin(a + Math.PI / 5) * r * 0.4;
+      i === 0 ? ctx.moveTo(ax, ay) : ctx.lineTo(ax, ay);
+      ctx.lineTo(bx, by);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(function(p) { return p.alpha > 0.02; });
+    particles.forEach(function(p) {
+      p.x += p.vx; p.y += p.vy;
+      p.vy += p.gravity;
+      p.vx *= 0.985;
+      p.alpha -= p.decay;
+      if (p.shape === 'star') {
+        drawStar(ctx, p.x, p.y, p.size, p.color, p.alpha);
+      } else {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    });
+    if (particles.length > 0) requestAnimationFrame(animate);
+    else canvas.remove();
+  }
+  animate();
+}
+</script>
+</body>
+</html>
