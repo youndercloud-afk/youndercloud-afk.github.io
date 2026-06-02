@@ -1765,20 +1765,7 @@ function buildSolver(id, probs){
     +'</div>';
 }
 
-document.addEventListener('DOMContentLoaded', function(){
-  Object.keys(SD).forEach(function(id){
-    var card = document.getElementById(id);
-    if(card){
-      var body = card.querySelector('.card-body');
-      var quiz = body.querySelector('.quiz-section');
-      var html = buildSolver(id, SD[id]);
-      if(quiz) quiz.insertAdjacentHTML('beforebegin', html);
-      else body.insertAdjacentHTML('beforeend', html);
-      // Render primer problema sin animar
-      renderProb(id, 0, false);
-    }
-  });
-});
+
 
 // Active sidebar link on scroll
 var allLinks=document.querySelectorAll('.sb-link');
