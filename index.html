@@ -373,6 +373,65 @@ strong{color:var(--text);font-weight:700}
 }
 .sheet-chip:hover{background:#FCE7F3;border-color:#F472B6;color:#BE185D}
 .sheet-chip .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* ── SOLVER ANIMADO ── */
+.solver{margin-top:1.4rem;border-top:2px dashed #FBCFE8;padding-top:1.2rem}
+.solver-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
+.solver-title{font-family:'Syne',sans-serif;font-weight:800;font-size:.88rem;color:#BE185D;display:flex;align-items:center;gap:.4rem}
+.solver-replay{
+  background:linear-gradient(135deg,#EC4899,#C026D3);color:#fff;
+  border:none;border-radius:50px;padding:.32rem .9rem;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;
+  cursor:pointer;display:flex;align-items:center;gap:.35rem;
+  transition:all .2s;box-shadow:0 3px 10px rgba(236,72,153,.3);
+}
+.solver-replay:hover{transform:scale(1.05);box-shadow:0 5px 16px rgba(236,72,153,.4)}
+.solver-replay:active{transform:scale(.96)}
+.prob-tabs{display:flex;gap:.4rem;margin-bottom:.85rem;flex-wrap:wrap}
+.prob-tab{
+  padding:.3rem .8rem;border-radius:50px;border:1.5px solid #FBCFE8;
+  background:#FFF8FB;color:#9E7E8C;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.74rem;
+  cursor:pointer;transition:all .2s;
+}
+.prob-tab.active{background:linear-gradient(135deg,#EC4899,#C026D3);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(236,72,153,.25)}
+.solver-screen{
+  background:linear-gradient(135deg,#1A1A2E,#2D2060);
+  border-radius:14px;padding:1.1rem 1.25rem;min-height:200px;
+  position:relative;overflow:hidden;
+}
+.solver-screen::before{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:120px;height:120px;border-radius:50%;
+  background:rgba(236,72,153,.07);
+}
+.s-step{
+  opacity:0;transform:translateY(10px);
+  transition:opacity .4s ease,transform .4s ease;
+  margin-bottom:.75rem;
+}
+.s-step.show{opacity:1;transform:translateY(0)}
+.s-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.65rem;
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:.22rem}
+.s-content{font-family:'Courier New',monospace;font-size:.88rem;line-height:1.6;font-weight:600}
+.s-problem .s-label{color:#F9A8D4}
+.s-problem .s-content{color:#fff;font-size:.9rem;font-family:'Nunito',sans-serif;font-weight:700}
+.s-data .s-label{color:#93C5FD}
+.s-data .s-content{color:#BAE6FD}
+.s-formula .s-label{color:#FDE68A}
+.s-formula .s-content{color:#FEF08A;font-size:.95rem}
+.s-sub .s-label{color:#A7F3D0}
+.s-sub .s-content{color:#6EE7B7}
+.s-calc .s-label{color:#FBCFE8}
+.s-calc .s-content{color:#F9A8D4}
+.s-result{
+  background:linear-gradient(135deg,rgba(236,72,153,.25),rgba(192,38,211,.2));
+  border:1.5px solid rgba(249,168,212,.4);
+  border-radius:10px;padding:.6rem 1rem;margin-top:.3rem;
+}
+.s-result .s-label{color:#F472B6}
+.s-result .s-content{color:#fff;font-size:1.05rem;font-family:'Syne',sans-serif;font-weight:800}
+.s-divider{border:none;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0}
 </style>
 </head>
 <body>
@@ -1053,7 +1112,9 @@ strong{color:var(--text);font-weight:700}
       </div>
     </div>
     <div class="def" style="border-left-color:#2980B9"><div class="def-lbl" style="color:#2980B9">Nota importante</div><p>Cuando el triángulo es <strong>rectángulo</strong>, la Ley de Cosenos se reduce al Teorema de Pitágoras: si C = 90°, entonces c² = a² + b²</p></div>
-  </div>
+  
+<div class="solver" id="slv-ley-senos"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('ley-senos')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('ley-senos',0)">Problema 1</button><button class="prob-tab" onclick="selProb('ley-senos',1)">Problema 2</button><button class="prob-tab" onclick="selProb('ley-senos',2)">Problema 3</button></div><div class="solver-screen" id="scr-ley-senos"><div id="prob-ley-senos-0" style="display:block"><div class="s-step s-problem show" id="st-ley-senos-0-0"><div class="s-label">📋 Problema</div><div class="s-content">a=8, A=30°, B=45°. Hallar b.</div></div><div class="s-step s-data show" id="st-ley-senos-0-1"><div class="s-label">📌 Datos</div><div class="s-content">a=8, A=30°, B=45°</div></div><div class="s-step s-formula show" id="st-ley-senos-0-2"><div class="s-label">📐 Ley Senos</div><div class="s-content">b/sen(B) = a/sen(A)</div></div><div class="s-step s-sub show" id="st-ley-senos-0-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">b/sen(45°) = 8/sen(30°)</div></div><div class="s-step s-calc show" id="st-ley-senos-0-4"><div class="s-label">🧮 Calculo</div><div class="s-content">b = 8×0.707/0.5 = 11.31</div></div><div class="s-step s-result show" id="st-ley-senos-0-5"><div class="s-label">✅ Resultado</div><div class="s-content">b ≈ 11.31 unidades</div></div></div><div id="prob-ley-senos-1" style="display:none"><div class="s-step s-problem show" id="st-ley-senos-1-0"><div class="s-label">📋 Problema</div><div class="s-content">b=12, B=60°, C=80°. Hallar c.</div></div><div class="s-step s-data show" id="st-ley-senos-1-1"><div class="s-label">📌 Datos</div><div class="s-content">b=12, B=60°, C=80°</div></div><div class="s-step s-formula show" id="st-ley-senos-1-2"><div class="s-label">📐 Ley Senos</div><div class="s-content">c/sen(C) = b/sen(B)</div></div><div class="s-step s-sub show" id="st-ley-senos-1-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">c/sen(80°) = 12/sen(60°)</div></div><div class="s-step s-calc show" id="st-ley-senos-1-4"><div class="s-label">🧮 Calculo</div><div class="s-content">c = 12×0.985/0.866 ≈ 13.65</div></div><div class="s-step s-result show" id="st-ley-senos-1-5"><div class="s-label">✅ Resultado</div><div class="s-content">c ≈ 13.65 unidades</div></div></div><div id="prob-ley-senos-2" style="display:none"><div class="s-step s-problem show" id="st-ley-senos-2-0"><div class="s-label">📋 Problema</div><div class="s-content">a=6, b=8, A=40°. Hallar B.</div></div><div class="s-step s-data show" id="st-ley-senos-2-1"><div class="s-label">📌 Datos</div><div class="s-content">a=6, b=8, A=40°, B=?</div></div><div class="s-step s-formula show" id="st-ley-senos-2-2"><div class="s-label">📐 Ley Senos</div><div class="s-content">sen(B)/b = sen(A)/a</div></div><div class="s-step s-sub show" id="st-ley-senos-2-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">sen(B)/8 = sen(40°)/6</div></div><div class="s-step s-calc show" id="st-ley-senos-2-4"><div class="s-label">🧮 Calculo</div><div class="s-content">sen(B)=0.857 → B=arcsen(0.857)</div></div><div class="s-step s-result show" id="st-ley-senos-2-5"><div class="s-label">✅ Resultado</div><div class="s-content">B ≈ 59°</div></div></div></div></div>
+</div>
 </div>
 
 <!-- TRIGONOMETRÍA -->
@@ -1094,7 +1155,9 @@ strong{color:var(--text);font-weight:700}
       <div class="mc" style="border-top-color:#8E44AD"><div class="mc-title">Ángulos negativos</div><div class="mc-text">sen(−θ) = −sen(θ)<br>cos(−θ) = cos(θ)</div></div>
     </div>
     <div class="ex"><div class="ex-lbl">Truco para memorizar los valores de seno</div><p>sen: √0/2, √1/2, √2/2, √3/2, √4/2 para 0°, 30°, 45°, 60°, 90°. El coseno es el orden inverso.</p></div>
-  </div>
+  
+<div class="solver" id="slv-trigonometria"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('trigonometria')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('trigonometria',0)">Problema 1</button><button class="prob-tab" onclick="selProb('trigonometria',1)">Problema 2</button><button class="prob-tab" onclick="selProb('trigonometria',2)">Problema 3</button></div><div class="solver-screen" id="scr-trigonometria"><div id="prob-trigonometria-0" style="display:block"><div class="s-step s-problem show" id="st-trigonometria-0-0"><div class="s-label">📋 Problema</div><div class="s-content">θ=30°, H=10. Hallar cateto opuesto.</div></div><div class="s-step s-data show" id="st-trigonometria-0-1"><div class="s-label">📌 Datos</div><div class="s-content">θ=30°, H=10, O=?</div></div><div class="s-step s-formula show" id="st-trigonometria-0-2"><div class="s-label">📐 Fórmula</div><div class="s-content">sen(θ) = O / H</div></div><div class="s-step s-sub show" id="st-trigonometria-0-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">sen(30°) = O / 10</div></div><div class="s-step s-calc show" id="st-trigonometria-0-4"><div class="s-label">🧮 Calculo</div><div class="s-content">0.5 = O/10  →  O = 5</div></div><div class="s-step s-result show" id="st-trigonometria-0-5"><div class="s-label">✅ Resultado</div><div class="s-content">O = 5 unidades</div></div></div><div id="prob-trigonometria-1" style="display:none"><div class="s-step s-problem show" id="st-trigonometria-1-0"><div class="s-label">📋 Problema</div><div class="s-content">θ=45°, A=7. Hallar hipotenusa.</div></div><div class="s-step s-data show" id="st-trigonometria-1-1"><div class="s-label">📌 Datos</div><div class="s-content">θ=45°, A=7, H=?</div></div><div class="s-step s-formula show" id="st-trigonometria-1-2"><div class="s-label">📐 Fórmula</div><div class="s-content">cos(θ) = A / H</div></div><div class="s-step s-sub show" id="st-trigonometria-1-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">cos(45°) = 7/H  →  H = 7/cos(45°)</div></div><div class="s-step s-calc show" id="st-trigonometria-1-4"><div class="s-label">🧮 Calculo</div><div class="s-content">H = 7 ÷ (√2/2) = 7√2</div></div><div class="s-step s-result show" id="st-trigonometria-1-5"><div class="s-label">✅ Resultado</div><div class="s-content">H = 7√2 ≈ 9.90 unidades</div></div></div><div id="prob-trigonometria-2" style="display:none"><div class="s-step s-problem show" id="st-trigonometria-2-0"><div class="s-label">📋 Problema</div><div class="s-content">θ=60°, O=9. Hallar cateto adyacente.</div></div><div class="s-step s-data show" id="st-trigonometria-2-1"><div class="s-label">📌 Datos</div><div class="s-content">θ=60°, O=9, A=?</div></div><div class="s-step s-formula show" id="st-trigonometria-2-2"><div class="s-label">📐 Fórmula</div><div class="s-content">tan(θ) = O / A</div></div><div class="s-step s-sub show" id="st-trigonometria-2-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">tan(60°) = 9/A  →  A = 9/√3</div></div><div class="s-step s-calc show" id="st-trigonometria-2-4"><div class="s-label">🧮 Calculo</div><div class="s-content">A = 9/√3 = 3√3</div></div><div class="s-step s-result show" id="st-trigonometria-2-5"><div class="s-label">✅ Resultado</div><div class="s-content">A = 3√3 ≈ 5.20 unidades</div></div></div></div></div>
+</div>
 </div>
 
 <!-- RECTA -->
@@ -1127,7 +1190,9 @@ strong{color:var(--text);font-weight:700}
       <tr><td>m = indefinida</td><td>Recta vertical (x = a)</td></tr>
     </table></div>
     <div class="ex"><div class="ex-lbl">Ejemplo</div><p>Recta que pasa por (2,3) y (4,7): m = (7−3)/(4−2) = 4/2 = <strong>2</strong> → y−3 = 2(x−2) → <strong>y = 2x − 1</strong></p></div>
-  </div>
+  
+<div class="solver" id="slv-recta"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('recta')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('recta',0)">Problema 1</button><button class="prob-tab" onclick="selProb('recta',1)">Problema 2</button><button class="prob-tab" onclick="selProb('recta',2)">Problema 3</button></div><div class="solver-screen" id="scr-recta"><div id="prob-recta-0" style="display:block"><div class="s-step s-problem show" id="st-recta-0-0"><div class="s-label">📋 Problema</div><div class="s-content">Recta por (1,2) y (3,6).</div></div><div class="s-step s-data show" id="st-recta-0-1"><div class="s-label">📌 Datos</div><div class="s-content">P₁(1,2), P₂(3,6)</div></div><div class="s-step s-formula show" id="st-recta-0-2"><div class="s-label">📐 Pendiente</div><div class="s-content">m=(y₂−y₁)/(x₂−x₁)</div></div><div class="s-step s-sub show" id="st-recta-0-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">m=(6−2)/(3−1)=4/2=2</div></div><div class="s-step s-calc show" id="st-recta-0-4"><div class="s-label">🧮 Ecuación</div><div class="s-content">y−2=2(x−1) → y=2x</div></div><div class="s-step s-result show" id="st-recta-0-5"><div class="s-label">✅ Resultado</div><div class="s-content">y = 2x</div></div></div><div id="prob-recta-1" style="display:none"><div class="s-step s-problem show" id="st-recta-1-0"><div class="s-label">📋 Problema</div><div class="s-content">Perpendicular a y=3x+1 por (0,4).</div></div><div class="s-step s-data show" id="st-recta-1-1"><div class="s-label">📌 Datos</div><div class="s-content">m₁=3, punto(0,4)</div></div><div class="s-step s-formula show" id="st-recta-1-2"><div class="s-label">📐 Perpend.</div><div class="s-content">m₁×m₂=−1 → m₂=−1/3</div></div><div class="s-step s-sub show" id="st-recta-1-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">y−4=−(1/3)(x−0)</div></div><div class="s-step s-calc show" id="st-recta-1-4"><div class="s-label">🧮 Simplifica</div><div class="s-content">y = −x/3 + 4</div></div><div class="s-step s-result show" id="st-recta-1-5"><div class="s-label">✅ Resultado</div><div class="s-content">y = −(1/3)x + 4</div></div></div><div id="prob-recta-2" style="display:none"><div class="s-step s-problem show" id="st-recta-2-0"><div class="s-label">📋 Problema</div><div class="s-content">Distancia de A(−2,1) a B(4,9).</div></div><div class="s-step s-data show" id="st-recta-2-1"><div class="s-label">📌 Datos</div><div class="s-content">A(−2,1), B(4,9)</div></div><div class="s-step s-formula show" id="st-recta-2-2"><div class="s-label">📐 Distancia</div><div class="s-content">d=√[(x₂−x₁)²+(y₂−y₁)²]</div></div><div class="s-step s-sub show" id="st-recta-2-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">d=√[6²+8²]=√[36+64]</div></div><div class="s-step s-calc show" id="st-recta-2-4"><div class="s-label">🧮 Calculo</div><div class="s-content">d=√100</div></div><div class="s-step s-result show" id="st-recta-2-5"><div class="s-label">✅ Resultado</div><div class="s-content">d = 10 unidades</div></div></div></div></div>
+</div>
 </div>
 
 <!-- PARÁBOLA -->
@@ -1164,7 +1229,9 @@ strong{color:var(--text);font-weight:700}
     </table></div>
     <div class="def" style="border-left-color:#D35400"><div class="def-lbl" style="color:#D35400">p = distancia vértice-foco</div><p>Si p &gt; 0 → abre arriba/derecha. Si p &lt; 0 → abre abajo/izquierda.<br>La parábola es el lugar geométrico de todos los puntos equidistantes del foco y de la directriz.</p></div>
     <div class="ex"><div class="ex-lbl">Ejemplo</div><p>y = 2(x−3)² + 1: Vértice V(3,1), a=2 &gt; 0 → abre arriba, Foco: F(3, 1+1/8) = F(3, 1.125), Directriz: y = 0.875</p></div>
-  </div>
+  
+<div class="solver" id="slv-parabola"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('parabola')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('parabola',0)">Problema 1</button><button class="prob-tab" onclick="selProb('parabola',1)">Problema 2</button><button class="prob-tab" onclick="selProb('parabola',2)">Problema 3</button></div><div class="solver-screen" id="scr-parabola"><div id="prob-parabola-0" style="display:block"><div class="s-step s-problem show" id="st-parabola-0-0"><div class="s-label">📋 Problema</div><div class="s-content">y=2(x−3)²+1. Vértice, foco, directriz.</div></div><div class="s-step s-data show" id="st-parabola-0-1"><div class="s-label">📌 Identifico</div><div class="s-content">a=2, h=3, k=1</div></div><div class="s-step s-formula show" id="st-parabola-0-2"><div class="s-label">📐 Fórmulas</div><div class="s-content">V(h,k) | F(h,k+1/4a) | d:y=k−1/4a</div></div><div class="s-step s-sub show" id="st-parabola-0-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">V(3,1) | F(3,1.125) | d:y=0.875</div></div><div class="s-step s-calc show" id="st-parabola-0-4"><div class="s-label">🧮 Dirección</div><div class="s-content">a=2>0 → abre hacia arriba ↑</div></div><div class="s-step s-result show" id="st-parabola-0-5"><div class="s-label">✅ Resultado</div><div class="s-content">V(3,1) | F(3,1.125) | y=0.875</div></div></div><div id="prob-parabola-1" style="display:none"><div class="s-step s-problem show" id="st-parabola-1-0"><div class="s-label">📋 Problema</div><div class="s-content">x²=12y. Foco y directriz.</div></div><div class="s-step s-data show" id="st-parabola-1-1"><div class="s-label">📌 Forma</div><div class="s-content">x²=4py → 4p=12 → p=3</div></div><div class="s-step s-formula show" id="st-parabola-1-2"><div class="s-label">📐 Foco</div><div class="s-content">F(0,p) | Directriz: y=−p</div></div><div class="s-step s-sub show" id="st-parabola-1-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">F(0,3) | d: y=−3</div></div><div class="s-step s-calc show" id="st-parabola-1-4"><div class="s-label">🧮 Dirección</div><div class="s-content">p>0 → abre hacia arriba ↑</div></div><div class="s-step s-result show" id="st-parabola-1-5"><div class="s-label">✅ Resultado</div><div class="s-content">V(0,0) | F(0,3) | y=−3</div></div></div><div id="prob-parabola-2" style="display:none"><div class="s-step s-problem show" id="st-parabola-2-0"><div class="s-label">📋 Problema</div><div class="s-content">V(−1,2) que pasa por (1,6). ¿Cuál es la ecuación?</div></div><div class="s-step s-data show" id="st-parabola-2-1"><div class="s-label">📌 Datos</div><div class="s-content">h=−1, k=2, punto(1,6)</div></div><div class="s-step s-formula show" id="st-parabola-2-2"><div class="s-label">📐 Forma vértice</div><div class="s-content">y=a(x−h)²+k</div></div><div class="s-step s-sub show" id="st-parabola-2-3"><div class="s-label">🔄 Sustituyo pt</div><div class="s-content">6=a(1+1)²+2 → 4a=4</div></div><div class="s-step s-calc show" id="st-parabola-2-4"><div class="s-label">🧮 Despejo a</div><div class="s-content">a=1</div></div><div class="s-step s-result show" id="st-parabola-2-5"><div class="s-label">✅ Ecuación</div><div class="s-content">y = (x+1)² + 2</div></div></div></div></div>
+</div>
 </div>
 
 <!-- CIRCUNFERENCIA -->
@@ -1190,7 +1257,9 @@ strong{color:var(--text);font-weight:700}
       <tr><td>(D/2)² + (E/2)² − F &lt; 0</td><td>Circunferencia imaginaria (no existe)</td></tr>
     </table></div>
     <div class="ex"><div class="ex-lbl">Ejemplo</div><p>x² + y² − 6x + 4y − 3 = 0 → (x−3)² + (y+2)² = 9+4+3 = 16 → Centro C(3,−2), Radio r = 4</p></div>
-  </div>
+  
+<div class="solver" id="slv-circunferencia"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('circunferencia')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('circunferencia',0)">Problema 1</button><button class="prob-tab" onclick="selProb('circunferencia',1)">Problema 2</button><button class="prob-tab" onclick="selProb('circunferencia',2)">Problema 3</button></div><div class="solver-screen" id="scr-circunferencia"><div id="prob-circunferencia-0" style="display:block"><div class="s-step s-problem show" id="st-circunferencia-0-0"><div class="s-label">📋 Problema</div><div class="s-content">x²+y²−6x+4y−3=0. Centro y radio.</div></div><div class="s-step s-data show" id="st-circunferencia-0-1"><div class="s-label">📌 D=−6, E=4, F=−3</div><div class="s-content">Completar cuadrado</div></div><div class="s-step s-formula show" id="st-circunferencia-0-2"><div class="s-label">📐 Proceso</div><div class="s-content">(x²−6x+9)+(y²+4y+4)=3+9+4</div></div><div class="s-step s-sub show" id="st-circunferencia-0-3"><div class="s-label">🔄 Factorizo</div><div class="s-content">(x−3)²+(y+2)²=16</div></div><div class="s-step s-calc show" id="st-circunferencia-0-4"><div class="s-label">🧮 Extraigo</div><div class="s-content">h=3, k=−2, r²=16</div></div><div class="s-step s-result show" id="st-circunferencia-0-5"><div class="s-label">✅ Resultado</div><div class="s-content">C(3,−2) | r = 4</div></div></div><div id="prob-circunferencia-1" style="display:none"><div class="s-step s-problem show" id="st-circunferencia-1-0"><div class="s-label">📋 Problema</div><div class="s-content">C(2,−1), r=5. Ecuación general.</div></div><div class="s-step s-data show" id="st-circunferencia-1-1"><div class="s-label">📌 Datos</div><div class="s-content">h=2, k=−1, r=5</div></div><div class="s-step s-formula show" id="st-circunferencia-1-2"><div class="s-label">📐 Canónica</div><div class="s-content">(x−2)²+(y+1)²=25</div></div><div class="s-step s-sub show" id="st-circunferencia-1-3"><div class="s-label">🔄 Expando</div><div class="s-content">x²−4x+4+y²+2y+1=25</div></div><div class="s-step s-calc show" id="st-circunferencia-1-4"><div class="s-label">🧮 Ordeno</div><div class="s-content">x²+y²−4x+2y−20=0</div></div><div class="s-step s-result show" id="st-circunferencia-1-5"><div class="s-label">✅ Resultado</div><div class="s-content">x²+y²−4x+2y−20=0</div></div></div><div id="prob-circunferencia-2" style="display:none"><div class="s-step s-problem show" id="st-circunferencia-2-0"><div class="s-label">📋 Problema</div><div class="s-content">x²+y²−2x+4y+5=0. ¿Es real?</div></div><div class="s-step s-data show" id="st-circunferencia-2-1"><div class="s-label">📌 D=−2, E=4, F=5</div><div class="s-content">r²=(D/2)²+(E/2)²−F</div></div><div class="s-step s-formula show" id="st-circunferencia-2-2"><div class="s-label">📐 Calculo</div><div class="s-content">r²=(−1)²+(2)²−5=0</div></div><div class="s-step s-sub show" id="st-circunferencia-2-3"><div class="s-label">🔄 Conclusión</div><div class="s-content">r²=0 → es un PUNTO</div></div><div class="s-step s-calc show" id="st-circunferencia-2-4"><div class="s-label">🧮 Centro</div><div class="s-content">C(1,−2)</div></div><div class="s-step s-result show" id="st-circunferencia-2-5"><div class="s-label">✅ Resultado</div><div class="s-content">Circunferencia degenerada (punto)</div></div></div></div></div>
+</div>
 </div>
 
 <!-- ÁREAS -->
@@ -1220,7 +1289,9 @@ strong{color:var(--text);font-weight:700}
         <li><strong>Trapecio</strong> con b₁=6, b₂=10, h=4: A = (6+10)×4/2 = <strong>32</strong></li>
       </ul>
     </div>
-  </div>
+  
+<div class="solver" id="slv-areas"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('areas')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('areas',0)">Problema 1</button><button class="prob-tab" onclick="selProb('areas',1)">Problema 2</button><button class="prob-tab" onclick="selProb('areas',2)">Problema 3</button></div><div class="solver-screen" id="scr-areas"><div id="prob-areas-0" style="display:block"><div class="s-step s-problem show" id="st-areas-0-0"><div class="s-label">📋 Problema</div><div class="s-content">Triángulo: b=14, h=9.</div></div><div class="s-step s-data show" id="st-areas-0-1"><div class="s-label">📌 Datos</div><div class="s-content">b=14, h=9</div></div><div class="s-step s-formula show" id="st-areas-0-2"><div class="s-label">📐 Fórmula</div><div class="s-content">A=(b×h)/2</div></div><div class="s-step s-sub show" id="st-areas-0-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">A=(14×9)/2</div></div><div class="s-step s-calc show" id="st-areas-0-4"><div class="s-label">🧮 Calculo</div><div class="s-content">A=126/2=63</div></div><div class="s-step s-result show" id="st-areas-0-5"><div class="s-label">✅ Resultado</div><div class="s-content">A = 63 cm²</div></div></div><div id="prob-areas-1" style="display:none"><div class="s-step s-problem show" id="st-areas-1-0"><div class="s-label">📋 Problema</div><div class="s-content">Trapecio: b₁=8, b₂=12, h=5.</div></div><div class="s-step s-data show" id="st-areas-1-1"><div class="s-label">📌 Datos</div><div class="s-content">b₁=8, b₂=12, h=5</div></div><div class="s-step s-formula show" id="st-areas-1-2"><div class="s-label">📐 Fórmula</div><div class="s-content">A=((b₁+b₂)×h)/2</div></div><div class="s-step s-sub show" id="st-areas-1-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">A=((8+12)×5)/2</div></div><div class="s-step s-calc show" id="st-areas-1-4"><div class="s-label">🧮 Calculo</div><div class="s-content">A=(20×5)/2=50</div></div><div class="s-step s-result show" id="st-areas-1-5"><div class="s-label">✅ Resultado</div><div class="s-content">A = 50 cm²</div></div></div><div id="prob-areas-2" style="display:none"><div class="s-step s-problem show" id="st-areas-2-0"><div class="s-label">📋 Problema</div><div class="s-content">Círculo con diámetro=10.</div></div><div class="s-step s-data show" id="st-areas-2-1"><div class="s-label">📌 Datos</div><div class="s-content">d=10 → r=5</div></div><div class="s-step s-formula show" id="st-areas-2-2"><div class="s-label">📐 Fórmula</div><div class="s-content">A=π×r²</div></div><div class="s-step s-sub show" id="st-areas-2-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">A=π×25</div></div><div class="s-step s-calc show" id="st-areas-2-4"><div class="s-label">🧮 Calculo</div><div class="s-content">A=25π</div></div><div class="s-step s-result show" id="st-areas-2-5"><div class="s-label">✅ Resultado</div><div class="s-content">A=25π ≈ 78.54 cm²</div></div></div></div></div>
+</div>
 </div>
 
 <!-- REGLA DE CORRESPONDENCIA -->
@@ -1247,7 +1318,9 @@ strong{color:var(--text);font-weight:700}
         <tr><td>3</td><td>3(3) − 2</td><td>7</td></tr>
       </table></div>
     </div>
-  </div>
+  
+<div class="solver" id="slv-regla-corresp"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('regla-corresp')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('regla-corresp',0)">Problema 1</button><button class="prob-tab" onclick="selProb('regla-corresp',1)">Problema 2</button><button class="prob-tab" onclick="selProb('regla-corresp',2)">Problema 3</button></div><div class="solver-screen" id="scr-regla-corresp"><div id="prob-regla-corresp-0" style="display:block"><div class="s-step s-problem show" id="st-regla-corresp-0-0"><div class="s-label">📋 Problema</div><div class="s-content">f(x)=x²−3x+2. Hallar f(0), f(2), f(−1).</div></div><div class="s-step s-data show" id="st-regla-corresp-0-1"><div class="s-label">📌 Función</div><div class="s-content">f(x)=x²−3x+2</div></div><div class="s-step s-formula show" id="st-regla-corresp-0-2"><div class="s-label">📐 f(0)</div><div class="s-content">f(0)=0−0+2=2</div></div><div class="s-step s-sub show" id="st-regla-corresp-0-3"><div class="s-label">🔄 f(2)</div><div class="s-content">f(2)=4−6+2=0</div></div><div class="s-step s-calc show" id="st-regla-corresp-0-4"><div class="s-label">🧮 f(−1)</div><div class="s-content">f(−1)=1+3+2=6</div></div><div class="s-step s-result show" id="st-regla-corresp-0-5"><div class="s-label">✅ Resultados</div><div class="s-content">f(0)=2 | f(2)=0 | f(−1)=6</div></div></div><div id="prob-regla-corresp-1" style="display:none"><div class="s-step s-problem show" id="st-regla-corresp-1-0"><div class="s-label">📋 Problema</div><div class="s-content">f(x)=2x+1, g(x)=x². Hallar f(g(3)).</div></div><div class="s-step s-data show" id="st-regla-corresp-1-1"><div class="s-label">📌 Funciones</div><div class="s-content">f(x)=2x+1 | g(x)=x²</div></div><div class="s-step s-formula show" id="st-regla-corresp-1-2"><div class="s-label">📐 Estrategia</div><div class="s-content">Primero g(3), luego f(resultado)</div></div><div class="s-step s-sub show" id="st-regla-corresp-1-3"><div class="s-label">🔄 g(3)</div><div class="s-content">g(3)=9</div></div><div class="s-step s-calc show" id="st-regla-corresp-1-4"><div class="s-label">🧮 f(9)</div><div class="s-content">f(9)=2(9)+1=19</div></div><div class="s-step s-result show" id="st-regla-corresp-1-5"><div class="s-label">✅ Resultado</div><div class="s-content">f(g(3)) = 19</div></div></div><div id="prob-regla-corresp-2" style="display:none"><div class="s-step s-problem show" id="st-regla-corresp-2-0"><div class="s-label">📋 Problema</div><div class="s-content">Tabla f(x)=x² para x∈{−2,−1,0,1,2}.</div></div><div class="s-step s-data show" id="st-regla-corresp-2-1"><div class="s-label">📌 Función</div><div class="s-content">f(x)=x²</div></div><div class="s-step s-formula show" id="st-regla-corresp-2-2"><div class="s-label">📐 Evalúo</div><div class="s-content">f(−2)=4 | f(−1)=1 | f(0)=0</div></div><div class="s-step s-sub show" id="st-regla-corresp-2-3"><div class="s-label">🔄 Más</div><div class="s-content">f(1)=1 | f(2)=4</div></div><div class="s-step s-calc show" id="st-regla-corresp-2-4"><div class="s-label">🧮 Verifico</div><div class="s-content">Cada x→un único valor ✓ Es función</div></div><div class="s-step s-result show" id="st-regla-corresp-2-5"><div class="s-label">✅ Dominio</div><div class="s-content">Dom=ℝ | Rango=[0,+∞)</div></div></div></div></div>
+</div>
 </div>
 
 <!-- COMBINACIONES -->
@@ -1276,7 +1349,9 @@ strong{color:var(--text);font-weight:700}
         <li><strong>Permutación total:</strong> Ordenar 4 libros: 4! = <strong>24 formas</strong></li>
       </ul>
     </div>
-  </div>
+  
+<div class="solver" id="slv-combinaciones"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('combinaciones')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('combinaciones',0)">Problema 1</button><button class="prob-tab" onclick="selProb('combinaciones',1)">Problema 2</button><button class="prob-tab" onclick="selProb('combinaciones',2)">Problema 3</button></div><div class="solver-screen" id="scr-combinaciones"><div id="prob-combinaciones-0" style="display:block"><div class="s-step s-problem show" id="st-combinaciones-0-0"><div class="s-label">📋 Problema</div><div class="s-content">Elegir 3 libros de 7 (sin orden).</div></div><div class="s-step s-data show" id="st-combinaciones-0-1"><div class="s-label">📌 Datos</div><div class="s-content">n=7, r=3 (orden NO importa)</div></div><div class="s-step s-formula show" id="st-combinaciones-0-2"><div class="s-label">📐 C(n,r)</div><div class="s-content">C(n,r)=n!/[r!(n−r)!]</div></div><div class="s-step s-sub show" id="st-combinaciones-0-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">C(7,3)=7!/[3!×4!]</div></div><div class="s-step s-calc show" id="st-combinaciones-0-4"><div class="s-label">🧮 Calculo</div><div class="s-content">=(7×6×5)/(3×2×1)=210/6</div></div><div class="s-step s-result show" id="st-combinaciones-0-5"><div class="s-label">✅ Resultado</div><div class="s-content">C(7,3) = 35 formas</div></div></div><div id="prob-combinaciones-1" style="display:none"><div class="s-step s-problem show" id="st-combinaciones-1-0"><div class="s-label">📋 Problema</div><div class="s-content">Ordenar 5 personas en fila.</div></div><div class="s-step s-data show" id="st-combinaciones-1-1"><div class="s-label">📌 Datos</div><div class="s-content">n=5 (orden SÍ importa)</div></div><div class="s-step s-formula show" id="st-combinaciones-1-2"><div class="s-label">📐 P(n)</div><div class="s-content">P(n)=n!</div></div><div class="s-step s-sub show" id="st-combinaciones-1-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">P(5)=5!</div></div><div class="s-step s-calc show" id="st-combinaciones-1-4"><div class="s-label">🧮 Calculo</div><div class="s-content">=5×4×3×2×1</div></div><div class="s-step s-result show" id="st-combinaciones-1-5"><div class="s-label">✅ Resultado</div><div class="s-content">P(5) = 120 formas</div></div></div><div id="prob-combinaciones-2" style="display:none"><div class="s-step s-problem show" id="st-combinaciones-2-0"><div class="s-label">📋 Problema</div><div class="s-content">De 10, elegir capitán y subcapitán.</div></div><div class="s-step s-data show" id="st-combinaciones-2-1"><div class="s-label">📌 Datos</div><div class="s-content">n=10, r=2 (orden SÍ importa)</div></div><div class="s-step s-formula show" id="st-combinaciones-2-2"><div class="s-label">📐 P(n,r)</div><div class="s-content">P(n,r)=n!/(n−r)!</div></div><div class="s-step s-sub show" id="st-combinaciones-2-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">P(10,2)=10!/8!</div></div><div class="s-step s-calc show" id="st-combinaciones-2-4"><div class="s-label">🧮 Calculo</div><div class="s-content">=10×9</div></div><div class="s-step s-result show" id="st-combinaciones-2-5"><div class="s-label">✅ Resultado</div><div class="s-content">P(10,2) = 90 formas</div></div></div></div></div>
+</div>
 </div>
 
 <!-- MEDIDAS DE DISPERSIÓN -->
@@ -1302,7 +1377,9 @@ strong{color:var(--text);font-weight:700}
     <div class="ex"><div class="ex-lbl">Ejemplo</div><p>Datos: {2, 4, 4, 4, 5, 5, 7, 9} → n=8, x̄ = 40/8 = <strong>5</strong><br>
     Desviaciones²: (2−5)²+(4−5)²+(4−5)²+(4−5)²+(5−5)²+(5−5)²+(7−5)²+(9−5)² = 9+1+1+1+0+0+4+16 = 32<br>
     σ² = 32/8 = 4 → σ = <strong>2</strong></p></div>
-  </div>
+  
+<div class="solver" id="slv-dispersion"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('dispersion')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('dispersion',0)">Problema 1</button><button class="prob-tab" onclick="selProb('dispersion',1)">Problema 2</button><button class="prob-tab" onclick="selProb('dispersion',2)">Problema 3</button></div><div class="solver-screen" id="scr-dispersion"><div id="prob-dispersion-0" style="display:block"><div class="s-step s-problem show" id="st-dispersion-0-0"><div class="s-label">📋 Problema</div><div class="s-content">Media y σ de {4,8,6,5,7}.</div></div><div class="s-step s-data show" id="st-dispersion-0-1"><div class="s-label">📌 Datos</div><div class="s-content">{4,8,6,5,7}, n=5</div></div><div class="s-step s-formula show" id="st-dispersion-0-2"><div class="s-label">📐 Media</div><div class="s-content">x̄=Σxᵢ/n=(4+8+6+5+7)/5=6</div></div><div class="s-step s-sub show" id="st-dispersion-0-3"><div class="s-label">🔄 Desv²</div><div class="s-content">(−2)²+(2)²+(0)²+(−1)²+(1)²=10</div></div><div class="s-step s-calc show" id="st-dispersion-0-4"><div class="s-label">🧮 σ</div><div class="s-content">σ²=10/5=2 → σ=√2≈1.41</div></div><div class="s-step s-result show" id="st-dispersion-0-5"><div class="s-label">✅ Resultado</div><div class="s-content">x̄=6 | σ≈1.41</div></div></div><div id="prob-dispersion-1" style="display:none"><div class="s-step s-problem show" id="st-dispersion-1-0"><div class="s-label">📋 Problema</div><div class="s-content">Rango y varianza de {2,4,4,4,5,5,7,9}.</div></div><div class="s-step s-data show" id="st-dispersion-1-1"><div class="s-label">📌 Datos</div><div class="s-content">{2,4,4,4,5,5,7,9}, n=8</div></div><div class="s-step s-formula show" id="st-dispersion-1-2"><div class="s-label">📐 Rango</div><div class="s-content">R=Máx−Mín=9−2=7</div></div><div class="s-step s-sub show" id="st-dispersion-1-3"><div class="s-label">🔄 x̄</div><div class="s-content">x̄=40/8=5</div></div><div class="s-step s-calc show" id="st-dispersion-1-4"><div class="s-label">🧮 σ²</div><div class="s-content">Σ(xᵢ−5)²=32 → σ²=32/8=4 → σ=2</div></div><div class="s-step s-result show" id="st-dispersion-1-5"><div class="s-label">✅ Resultado</div><div class="s-content">R=7 | σ²=4 | σ=2</div></div></div><div id="prob-dispersion-2" style="display:none"><div class="s-step s-problem show" id="st-dispersion-2-0"><div class="s-label">📋 Problema</div><div class="s-content">CV: A(x̄=50,σ=5) vs B(x̄=20,σ=4).</div></div><div class="s-step s-data show" id="st-dispersion-2-1"><div class="s-label">📌 Datos</div><div class="s-content">A:x̄=50,σ=5 | B:x̄=20,σ=4</div></div><div class="s-step s-formula show" id="st-dispersion-2-2"><div class="s-label">📐 CV</div><div class="s-content">CV=(σ/x̄)×100%</div></div><div class="s-step s-sub show" id="st-dispersion-2-3"><div class="s-label">🔄 CV_A</div><div class="s-content">CV_A=(5/50)×100=10%</div></div><div class="s-step s-calc show" id="st-dispersion-2-4"><div class="s-label">🧮 CV_B</div><div class="s-content">CV_B=(4/20)×100=20%</div></div><div class="s-step s-result show" id="st-dispersion-2-5"><div class="s-label">✅ Conclusión</div><div class="s-content">Grupo B más disperso (20%)</div></div></div></div></div>
+</div>
 </div>
 
 <!-- SECCIONES DEL CÍRCULO -->
@@ -1331,7 +1408,9 @@ strong{color:var(--text);font-weight:700}
         <li><strong>Sector:</strong> r=6, θ=90° → A = (90/360)×π×36 = 9π ≈ <strong>28.27</strong></li>
       </ul>
     </div>
-  </div>
+  
+<div class="solver" id="slv-secciones-circulo"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('secciones-circulo')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('secciones-circulo',0)">Problema 1</button><button class="prob-tab" onclick="selProb('secciones-circulo',1)">Problema 2</button><button class="prob-tab" onclick="selProb('secciones-circulo',2)">Problema 3</button></div><div class="solver-screen" id="scr-secciones-circulo"><div id="prob-secciones-circulo-0" style="display:block"><div class="s-step s-problem show" id="st-secciones-circulo-0-0"><div class="s-label">📋 Problema</div><div class="s-content">Arco: r=8, θ=90°.</div></div><div class="s-step s-data show" id="st-secciones-circulo-0-1"><div class="s-label">📌 Datos</div><div class="s-content">r=8, θ=90°</div></div><div class="s-step s-formula show" id="st-secciones-circulo-0-2"><div class="s-label">📐 Arco</div><div class="s-content">L=(θ/360°)×2πr</div></div><div class="s-step s-sub show" id="st-secciones-circulo-0-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">L=(90/360)×2π×8=(1/4)×16π</div></div><div class="s-step s-calc show" id="st-secciones-circulo-0-4"><div class="s-label">🧮 Calculo</div><div class="s-content">L=4π</div></div><div class="s-step s-result show" id="st-secciones-circulo-0-5"><div class="s-label">✅ Resultado</div><div class="s-content">L=4π ≈ 12.57 unidades</div></div></div><div id="prob-secciones-circulo-1" style="display:none"><div class="s-step s-problem show" id="st-secciones-circulo-1-0"><div class="s-label">📋 Problema</div><div class="s-content">Sector: r=6, θ=120°.</div></div><div class="s-step s-data show" id="st-secciones-circulo-1-1"><div class="s-label">📌 Datos</div><div class="s-content">r=6, θ=120°</div></div><div class="s-step s-formula show" id="st-secciones-circulo-1-2"><div class="s-label">📐 Sector</div><div class="s-content">A=(θ/360°)×π×r²</div></div><div class="s-step s-sub show" id="st-secciones-circulo-1-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">A=(120/360)×π×36=(1/3)×36π</div></div><div class="s-step s-calc show" id="st-secciones-circulo-1-4"><div class="s-label">🧮 Calculo</div><div class="s-content">A=12π</div></div><div class="s-step s-result show" id="st-secciones-circulo-1-5"><div class="s-label">✅ Resultado</div><div class="s-content">A=12π ≈ 37.70 cm²</div></div></div><div id="prob-secciones-circulo-2" style="display:none"><div class="s-step s-problem show" id="st-secciones-circulo-2-0"><div class="s-label">📋 Problema</div><div class="s-content">Corona: R=10, r=6.</div></div><div class="s-step s-data show" id="st-secciones-circulo-2-1"><div class="s-label">📌 Datos</div><div class="s-content">R=10, r=6</div></div><div class="s-step s-formula show" id="st-secciones-circulo-2-2"><div class="s-label">📐 Corona</div><div class="s-content">A=π(R²−r²)</div></div><div class="s-step s-sub show" id="st-secciones-circulo-2-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">A=π(100−36)=64π</div></div><div class="s-step s-calc show" id="st-secciones-circulo-2-4"><div class="s-label">🧮 Calculo</div><div class="s-content">64π</div></div><div class="s-step s-result show" id="st-secciones-circulo-2-5"><div class="s-label">✅ Resultado</div><div class="s-content">A=64π ≈ 201.06 cm²</div></div></div></div></div>
+</div>
 </div>
 
 <!-- ÁREAS SOMBREADAS -->
@@ -1356,7 +1435,9 @@ strong{color:var(--text);font-weight:700}
       <tr><td>Anillo (corona)</td><td>A = π(R² − r²)</td></tr>
     </table></div>
     <div class="ex"><div class="ex-lbl">Ejemplo resuelto</div><p>Cuadrado de lado 10 cm con un círculo inscrito (r=5):<br>A_sombreada (esquinas) = 10² − π(5²) = 100 − 25π ≈ 100 − 78.54 = <strong>21.46 cm²</strong></p></div>
-  </div>
+  
+<div class="solver" id="slv-areas-sombreadas"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('areas-sombreadas')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('areas-sombreadas',0)">Problema 1</button><button class="prob-tab" onclick="selProb('areas-sombreadas',1)">Problema 2</button><button class="prob-tab" onclick="selProb('areas-sombreadas',2)">Problema 3</button></div><div class="solver-screen" id="scr-areas-sombreadas"><div id="prob-areas-sombreadas-0" style="display:block"><div class="s-step s-problem show" id="st-areas-sombreadas-0-0"><div class="s-label">📋 Problema</div><div class="s-content">Cuadrado l=10 con círculo inscrito r=5.</div></div><div class="s-step s-data show" id="st-areas-sombreadas-0-1"><div class="s-label">📌 Estrategia</div><div class="s-content">A_sombra=A_□−A_○</div></div><div class="s-step s-formula show" id="st-areas-sombreadas-0-2"><div class="s-label">📐 Calculo</div><div class="s-content">A_□=100 | A_○=25π</div></div><div class="s-step s-sub show" id="st-areas-sombreadas-0-3"><div class="s-label">🔄 Resto</div><div class="s-content">A=100−25π</div></div><div class="s-step s-calc show" id="st-areas-sombreadas-0-4"><div class="s-label">🧮 Numérico</div><div class="s-content">≈100−78.54</div></div><div class="s-step s-result show" id="st-areas-sombreadas-0-5"><div class="s-label">✅ Resultado</div><div class="s-content">A ≈ 21.46 cm²</div></div></div><div id="prob-areas-sombreadas-1" style="display:none"><div class="s-step s-problem show" id="st-areas-sombreadas-1-0"><div class="s-label">📋 Problema</div><div class="s-content">Rectángulo 12×8 con semicírculos r=4.</div></div><div class="s-step s-data show" id="st-areas-sombreadas-1-1"><div class="s-label">📌 Estrategia</div><div class="s-content">A_sombra=A_rect−A_2sc</div></div><div class="s-step s-formula show" id="st-areas-sombreadas-1-2"><div class="s-label">📐 Calculo</div><div class="s-content">A_rect=96 | A_2sc=16π</div></div><div class="s-step s-sub show" id="st-areas-sombreadas-1-3"><div class="s-label">🔄 Resto</div><div class="s-content">A=96−16π</div></div><div class="s-step s-calc show" id="st-areas-sombreadas-1-4"><div class="s-label">🧮 Numérico</div><div class="s-content">≈96−50.27</div></div><div class="s-step s-result show" id="st-areas-sombreadas-1-5"><div class="s-label">✅ Resultado</div><div class="s-content">A ≈ 45.73 cm²</div></div></div><div id="prob-areas-sombreadas-2" style="display:none"><div class="s-step s-problem show" id="st-areas-sombreadas-2-0"><div class="s-label">📋 Problema</div><div class="s-content">Triángulo b=10, h=8 con círculo r=2.</div></div><div class="s-step s-data show" id="st-areas-sombreadas-2-1"><div class="s-label">📌 Estrategia</div><div class="s-content">A_sombra=A_△−A_○</div></div><div class="s-step s-formula show" id="st-areas-sombreadas-2-2"><div class="s-label">📐 Calculo</div><div class="s-content">A_△=40 | A_○=4π</div></div><div class="s-step s-sub show" id="st-areas-sombreadas-2-3"><div class="s-label">🔄 Resto</div><div class="s-content">A=40−4π</div></div><div class="s-step s-calc show" id="st-areas-sombreadas-2-4"><div class="s-label">🧮 Numérico</div><div class="s-content">≈40−12.57</div></div><div class="s-step s-result show" id="st-areas-sombreadas-2-5"><div class="s-label">✅ Resultado</div><div class="s-content">A ≈ 27.43 cm²</div></div></div></div></div>
+</div>
 </div>
 
 <!-- VOLÚMENES -->
@@ -1382,7 +1463,9 @@ strong{color:var(--text);font-weight:700}
         <li><strong>Cono</strong> r=5, h=12: V = (1/3)π×25×12 = <strong>100π ≈ 314.2</strong></li>
       </ul>
     </div>
-  </div>
+  
+<div class="solver" id="slv-volumenes"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('volumenes')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('volumenes',0)">Problema 1</button><button class="prob-tab" onclick="selProb('volumenes',1)">Problema 2</button><button class="prob-tab" onclick="selProb('volumenes',2)">Problema 3</button></div><div class="solver-screen" id="scr-volumenes"><div id="prob-volumenes-0" style="display:block"><div class="s-step s-problem show" id="st-volumenes-0-0"><div class="s-label">📋 Problema</div><div class="s-content">Cilindro: r=4, h=10.</div></div><div class="s-step s-data show" id="st-volumenes-0-1"><div class="s-label">📌 Datos</div><div class="s-content">r=4, h=10</div></div><div class="s-step s-formula show" id="st-volumenes-0-2"><div class="s-label">📐 V=πr²h</div><div class="s-content">V=π×r²×h</div></div><div class="s-step s-sub show" id="st-volumenes-0-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">V=π×16×10</div></div><div class="s-step s-calc show" id="st-volumenes-0-4"><div class="s-label">🧮 Calculo</div><div class="s-content">V=160π</div></div><div class="s-step s-result show" id="st-volumenes-0-5"><div class="s-label">✅ Resultado</div><div class="s-content">V=160π ≈ 502.65 cm³</div></div></div><div id="prob-volumenes-1" style="display:none"><div class="s-step s-problem show" id="st-volumenes-1-0"><div class="s-label">📋 Problema</div><div class="s-content">Cono: r=3, h=8.</div></div><div class="s-step s-data show" id="st-volumenes-1-1"><div class="s-label">📌 Datos</div><div class="s-content">r=3, h=8</div></div><div class="s-step s-formula show" id="st-volumenes-1-2"><div class="s-label">📐 V=(1/3)πr²h</div><div class="s-content">V=(1/3)×π×r²×h</div></div><div class="s-step s-sub show" id="st-volumenes-1-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">V=(1/3)×π×9×8</div></div><div class="s-step s-calc show" id="st-volumenes-1-4"><div class="s-label">🧮 Calculo</div><div class="s-content">V=(1/3)×72π=24π</div></div><div class="s-step s-result show" id="st-volumenes-1-5"><div class="s-label">✅ Resultado</div><div class="s-content">V=24π ≈ 75.40 cm³</div></div></div><div id="prob-volumenes-2" style="display:none"><div class="s-step s-problem show" id="st-volumenes-2-0"><div class="s-label">📋 Problema</div><div class="s-content">Esfera: r=6.</div></div><div class="s-step s-data show" id="st-volumenes-2-1"><div class="s-label">📌 Datos</div><div class="s-content">r=6</div></div><div class="s-step s-formula show" id="st-volumenes-2-2"><div class="s-label">📐 V=(4/3)πr³</div><div class="s-content">V=(4/3)×π×r³</div></div><div class="s-step s-sub show" id="st-volumenes-2-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">V=(4/3)×π×216</div></div><div class="s-step s-calc show" id="st-volumenes-2-4"><div class="s-label">🧮 Calculo</div><div class="s-content">V=288π</div></div><div class="s-step s-result show" id="st-volumenes-2-5"><div class="s-label">✅ Resultado</div><div class="s-content">V=288π ≈ 904.78 cm³</div></div></div></div></div>
+</div>
 </div>
 
 <!-- DOMINIOS -->
@@ -1411,7 +1494,9 @@ strong{color:var(--text);font-weight:700}
       <tr><td>ℝ\{2}</td><td>Todos los reales excepto 2</td><td>x≠2</td></tr>
     </table></div>
     <div class="ex"><div class="ex-lbl">Ejemplo combinado</div><p>f(x) = √(x+4) / (x−1): raíz → x+4≥0 → x≥−4; denominador → x≠1<br>Dom: [−4, 1) ∪ (1, +∞)</p></div>
-  </div>
+  
+<div class="solver" id="slv-dominios"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('dominios')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('dominios',0)">Problema 1</button><button class="prob-tab" onclick="selProb('dominios',1)">Problema 2</button><button class="prob-tab" onclick="selProb('dominios',2)">Problema 3</button></div><div class="solver-screen" id="scr-dominios"><div id="prob-dominios-0" style="display:block"><div class="s-step s-problem show" id="st-dominios-0-0"><div class="s-label">📋 Problema</div><div class="s-content">f(x)=√(2x−6). Dominio.</div></div><div class="s-step s-data show" id="st-dominios-0-1"><div class="s-label">📌 Restricción</div><div class="s-content">Raíz par → radicando ≥ 0</div></div><div class="s-step s-formula show" id="st-dominios-0-2"><div class="s-label">📐 Condición</div><div class="s-content">2x−6 ≥ 0</div></div><div class="s-step s-sub show" id="st-dominios-0-3"><div class="s-label">🔄 Resuelvo</div><div class="s-content">2x ≥ 6  →  x ≥ 3</div></div><div class="s-step s-calc show" id="st-dominios-0-4"><div class="s-label">🧮 Notación</div><div class="s-content">[3, +∞)</div></div><div class="s-step s-result show" id="st-dominios-0-5"><div class="s-label">✅ Dominio</div><div class="s-content">Dom(f) = [3, +∞)</div></div></div><div id="prob-dominios-1" style="display:none"><div class="s-step s-problem show" id="st-dominios-1-0"><div class="s-label">📋 Problema</div><div class="s-content">f(x)=1/(x²−4). Dominio.</div></div><div class="s-step s-data show" id="st-dominios-1-1"><div class="s-label">📌 Restricción</div><div class="s-content">Denominador ≠ 0</div></div><div class="s-step s-formula show" id="st-dominios-1-2"><div class="s-label">📐 Condición</div><div class="s-content">x²−4≠0 → (x−2)(x+2)≠0</div></div><div class="s-step s-sub show" id="st-dominios-1-3"><div class="s-label">🔄 Excluyo</div><div class="s-content">x≠2  y  x≠−2</div></div><div class="s-step s-calc show" id="st-dominios-1-4"><div class="s-label">🧮 Notación</div><div class="s-content">ℝ \ {−2, 2}</div></div><div class="s-step s-result show" id="st-dominios-1-5"><div class="s-label">✅ Dominio</div><div class="s-content">(−∞,−2)∪(−2,2)∪(2,+∞)</div></div></div><div id="prob-dominios-2" style="display:none"><div class="s-step s-problem show" id="st-dominios-2-0"><div class="s-label">📋 Problema</div><div class="s-content">f(x)=ln(x+3)/√(5−x). Dominio.</div></div><div class="s-step s-data show" id="st-dominios-2-1"><div class="s-label">📌 Restricciones</div><div class="s-content">Log:x+3>0 | Raíz denom:5−x>0</div></div><div class="s-step s-formula show" id="st-dominios-2-2"><div class="s-label">📐 Resuelvo</div><div class="s-content">x>−3  y  x<5</div></div><div class="s-step s-sub show" id="st-dominios-2-3"><div class="s-label">🔄 Intersecto</div><div class="s-content">−3 < x < 5</div></div><div class="s-step s-calc show" id="st-dominios-2-4"><div class="s-label">🧮 Notación</div><div class="s-content">(−3, 5)</div></div><div class="s-step s-result show" id="st-dominios-2-5"><div class="s-label">✅ Dominio</div><div class="s-content">Dom(f) = (−3, 5)</div></div></div></div></div>
+</div>
 </div>
 
 <!-- VALOR ABSOLUTO -->
@@ -1444,7 +1529,9 @@ strong{color:var(--text);font-weight:700}
     <div class="ex"><div class="ex-lbl">Ejemplo: |x − 2| ≤ 3</div>
       <p>−3 ≤ x−2 ≤ 3 → −1 ≤ x ≤ 5 → Solución: <strong>[−1, 5]</strong></p>
     </div>
-  </div>
+  
+<div class="solver" id="slv-valor-absoluto"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('valor-absoluto')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('valor-absoluto',0)">Problema 1</button><button class="prob-tab" onclick="selProb('valor-absoluto',1)">Problema 2</button><button class="prob-tab" onclick="selProb('valor-absoluto',2)">Problema 3</button></div><div class="solver-screen" id="scr-valor-absoluto"><div id="prob-valor-absoluto-0" style="display:block"><div class="s-step s-problem show" id="st-valor-absoluto-0-0"><div class="s-label">📋 Problema</div><div class="s-content">|3x−6|=9. Resolver.</div></div><div class="s-step s-data show" id="st-valor-absoluto-0-1"><div class="s-label">📌 Ecuación</div><div class="s-content">|3x−6|=9</div></div><div class="s-step s-formula show" id="st-valor-absoluto-0-2"><div class="s-label">📐 Regla</div><div class="s-content">expr=k ó expr=−k</div></div><div class="s-step s-sub show" id="st-valor-absoluto-0-3"><div class="s-label">🔄 Caso 1</div><div class="s-content">3x−6=9 → x=5</div></div><div class="s-step s-calc show" id="st-valor-absoluto-0-4"><div class="s-label">🧮 Caso 2</div><div class="s-content">3x−6=−9 → x=−1</div></div><div class="s-step s-result show" id="st-valor-absoluto-0-5"><div class="s-label">✅ Solución</div><div class="s-content">x=5  y  x=−1</div></div></div><div id="prob-valor-absoluto-1" style="display:none"><div class="s-step s-problem show" id="st-valor-absoluto-1-0"><div class="s-label">📋 Problema</div><div class="s-content">|x+2|≤4. Resolver.</div></div><div class="s-step s-data show" id="st-valor-absoluto-1-1"><div class="s-label">📌 Inecuación</div><div class="s-content">|x+2|≤4</div></div><div class="s-step s-formula show" id="st-valor-absoluto-1-2"><div class="s-label">📐 Regla</div><div class="s-content">−k ≤ expr ≤ k</div></div><div class="s-step s-sub show" id="st-valor-absoluto-1-3"><div class="s-label">🔄 Aplico</div><div class="s-content">−4 ≤ x+2 ≤ 4</div></div><div class="s-step s-calc show" id="st-valor-absoluto-1-4"><div class="s-label">🧮 Resto 2</div><div class="s-content">−6 ≤ x ≤ 2</div></div><div class="s-step s-result show" id="st-valor-absoluto-1-5"><div class="s-label">✅ Solución</div><div class="s-content">x ∈ [−6, 2]</div></div></div><div id="prob-valor-absoluto-2" style="display:none"><div class="s-step s-problem show" id="st-valor-absoluto-2-0"><div class="s-label">📋 Problema</div><div class="s-content">|2x+1|>5. Resolver.</div></div><div class="s-step s-data show" id="st-valor-absoluto-2-1"><div class="s-label">📌 Inecuación</div><div class="s-content">|2x+1|>5</div></div><div class="s-step s-formula show" id="st-valor-absoluto-2-2"><div class="s-label">📐 Regla</div><div class="s-content">expr>k ó expr<−k</div></div><div class="s-step s-sub show" id="st-valor-absoluto-2-3"><div class="s-label">🔄 Caso 1</div><div class="s-content">2x+1>5 → x>2</div></div><div class="s-step s-calc show" id="st-valor-absoluto-2-4"><div class="s-label">🧮 Caso 2</div><div class="s-content">2x+1<−5 → x<−3</div></div><div class="s-step s-result show" id="st-valor-absoluto-2-5"><div class="s-label">✅ Solución</div><div class="s-content">x∈(−∞,−3) ∪ (2,+∞)</div></div></div></div></div>
+</div>
 </div>
 
 <!-- FUNCIONES EXPONENCIALES -->
@@ -1483,7 +1570,9 @@ strong{color:var(--text);font-weight:700}
     <div class="ex"><div class="ex-lbl">Ejemplo: resolver 2ˣ = 8</div>
       <p>Escribir 8 como potencia de 2: 8 = 2³ → 2ˣ = 2³ → <strong>x = 3</strong></p>
     </div>
-  </div>
+  
+<div class="solver" id="slv-func-exp"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('func-exp')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('func-exp',0)">Problema 1</button><button class="prob-tab" onclick="selProb('func-exp',1)">Problema 2</button><button class="prob-tab" onclick="selProb('func-exp',2)">Problema 3</button></div><div class="solver-screen" id="scr-func-exp"><div id="prob-func-exp-0" style="display:block"><div class="s-step s-problem show" id="st-func-exp-0-0"><div class="s-label">📋 Problema</div><div class="s-content">2^(x+1)=16. Resolver.</div></div><div class="s-step s-data show" id="st-func-exp-0-1"><div class="s-label">📌 Ecuación</div><div class="s-content">2^(x+1)=16</div></div><div class="s-step s-formula show" id="st-func-exp-0-2"><div class="s-label">📐 Estrategia</div><div class="s-content">Misma base: 16=2⁴</div></div><div class="s-step s-sub show" id="st-func-exp-0-3"><div class="s-label">🔄 Igualo</div><div class="s-content">2^(x+1)=2⁴</div></div><div class="s-step s-calc show" id="st-func-exp-0-4"><div class="s-label">🧮 Exptes</div><div class="s-content">x+1=4 → x=3</div></div><div class="s-step s-result show" id="st-func-exp-0-5"><div class="s-label">✅ Solución</div><div class="s-content">x = 3</div></div></div><div id="prob-func-exp-1" style="display:none"><div class="s-step s-problem show" id="st-func-exp-1-0"><div class="s-label">📋 Problema</div><div class="s-content">3^(2x)=27. Resolver.</div></div><div class="s-step s-data show" id="st-func-exp-1-1"><div class="s-label">📌 Ecuación</div><div class="s-content">3^(2x)=27</div></div><div class="s-step s-formula show" id="st-func-exp-1-2"><div class="s-label">📐 Estrategia</div><div class="s-content">27=3³</div></div><div class="s-step s-sub show" id="st-func-exp-1-3"><div class="s-label">🔄 Igualo</div><div class="s-content">3^(2x)=3³</div></div><div class="s-step s-calc show" id="st-func-exp-1-4"><div class="s-label">🧮 Exptes</div><div class="s-content">2x=3 → x=3/2</div></div><div class="s-step s-result show" id="st-func-exp-1-5"><div class="s-label">✅ Solución</div><div class="s-content">x = 1.5</div></div></div><div id="prob-func-exp-2" style="display:none"><div class="s-step s-problem show" id="st-func-exp-2-0"><div class="s-label">📋 Problema</div><div class="s-content">Tabla f(x)=2ˣ para x=−2 a 2.</div></div><div class="s-step s-data show" id="st-func-exp-2-1"><div class="s-label">📌 Función</div><div class="s-content">f(x)=2ˣ (base>1, creciente)</div></div><div class="s-step s-formula show" id="st-func-exp-2-2"><div class="s-label">📐 Evalúo</div><div class="s-content">f(−2)=1/4  f(−1)=1/2  f(0)=1</div></div><div class="s-step s-sub show" id="st-func-exp-2-3"><div class="s-label">🔄 Más</div><div class="s-content">f(1)=2   f(2)=4</div></div><div class="s-step s-calc show" id="st-func-exp-2-4"><div class="s-label">🧮 Propiedades</div><div class="s-content">Dom:ℝ | Rango:(0,+∞) | Asíntota:y=0</div></div><div class="s-step s-result show" id="st-func-exp-2-5"><div class="s-label">✅ Conclusión</div><div class="s-content">Siempre positiva, pasa por (0,1)</div></div></div></div></div>
+</div>
 </div>
 
 <!-- ELIPSES -->
@@ -1511,7 +1600,9 @@ strong{color:var(--text);font-weight:700}
     </table></div>
     <div class="def" style="border-left-color:#4A6FA5"><div class="def-lbl" style="color:#4A6FA5">Relación fundamental</div><p><strong>c² = a² − b²</strong>  →  a² = b² + c²<br>Si e ≈ 0: casi un círculo. Si e ≈ 1: muy alargada.</p></div>
     <div class="ex"><div class="ex-lbl">Ejemplo</div><p>x²/25 + y²/9 = 1: a²=25→a=5, b²=9→b=3, c²=25−9=16→c=4<br>Focos: F(±4, 0) | Vértices: V(±5, 0) | Excentricidad: e = 4/5 = 0.8</p></div>
-  </div>
+  
+<div class="solver" id="slv-elipses"><div class="solver-hdr"><div class="solver-title">🎬 Resolución paso a paso</div><button class="solver-replay" onclick="playSolver('elipses')">▶ Reproducir</button></div><div class="prob-tabs"><button class="prob-tab active" onclick="selProb('elipses',0)">Problema 1</button><button class="prob-tab" onclick="selProb('elipses',1)">Problema 2</button><button class="prob-tab" onclick="selProb('elipses',2)">Problema 3</button></div><div class="solver-screen" id="scr-elipses"><div id="prob-elipses-0" style="display:block"><div class="s-step s-problem show" id="st-elipses-0-0"><div class="s-label">📋 Problema</div><div class="s-content">x²/25+y²/9=1. Todos los elementos.</div></div><div class="s-step s-data show" id="st-elipses-0-1"><div class="s-label">📌 Identifico</div><div class="s-content">a²=25→a=5 | b²=9→b=3 (eje horiz.)</div></div><div class="s-step s-formula show" id="st-elipses-0-2"><div class="s-label">📐 c²=a²−b²</div><div class="s-content">c²=25−9=16 → c=4</div></div><div class="s-step s-sub show" id="st-elipses-0-3"><div class="s-label">🔄 Elementos</div><div class="s-content">Focos:F(±4,0) | Vértices:V(±5,0)</div></div><div class="s-step s-calc show" id="st-elipses-0-4"><div class="s-label">🧮 Excentricidad</div><div class="s-content">e=c/a=4/5=0.8</div></div><div class="s-step s-result show" id="st-elipses-0-5"><div class="s-label">✅ Resultado</div><div class="s-content">F(±4,0) | V(±5,0) | e=0.8</div></div></div><div id="prob-elipses-1" style="display:none"><div class="s-step s-problem show" id="st-elipses-1-0"><div class="s-label">📋 Problema</div><div class="s-content">a=6, b=4, eje horizontal. Escribir ecuación.</div></div><div class="s-step s-data show" id="st-elipses-1-1"><div class="s-label">📌 Datos</div><div class="s-content">a=6, b=4, eje horiz., C(0,0)</div></div><div class="s-step s-formula show" id="st-elipses-1-2"><div class="s-label">📐 Forma</div><div class="s-content">x²/a²+y²/b²=1</div></div><div class="s-step s-sub show" id="st-elipses-1-3"><div class="s-label">🔄 Sustituyo</div><div class="s-content">x²/36+y²/16=1</div></div><div class="s-step s-calc show" id="st-elipses-1-4"><div class="s-label">🧮 c</div><div class="s-content">c²=36−16=20 → c=2√5 ≈ 4.47</div></div><div class="s-step s-result show" id="st-elipses-1-5"><div class="s-label">✅ Ecuación</div><div class="s-content">x²/36 + y²/16 = 1</div></div></div><div id="prob-elipses-2" style="display:none"><div class="s-step s-problem show" id="st-elipses-2-0"><div class="s-label">📋 Problema</div><div class="s-content">(x−2)²/16+(y+1)²/7=1. Centro y focos.</div></div><div class="s-step s-data show" id="st-elipses-2-1"><div class="s-label">📌 Identifico</div><div class="s-content">h=2,k=−1 → C(2,−1) | a²=16,b²=7</div></div><div class="s-step s-formula show" id="st-elipses-2-2"><div class="s-label">📐 c²=a²−b²</div><div class="s-content">c²=16−7=9 → c=3</div></div><div class="s-step s-sub show" id="st-elipses-2-3"><div class="s-label">🔄 Focos</div><div class="s-content">F₁(h−c,k)=F₁(−1,−1)<br>F₂(h+c,k)=F₂(5,−1)</div></div><div class="s-step s-calc show" id="st-elipses-2-4"><div class="s-label">🧮 Excentricidad</div><div class="s-content">e=3/4=0.75</div></div><div class="s-step s-result show" id="st-elipses-2-5"><div class="s-label">✅ Resultado</div><div class="s-content">C(2,−1)|F₁(−1,−1)|F₂(5,−1)</div></div></div></div></div>
+</div>
 </div>
 
 </section>
@@ -1519,7 +1610,7 @@ strong{color:var(--text);font-weight:700}
 </div>
 
 <script>
-function sw(tab){
+window.sw = function(tab){
   var sl=document.getElementById('sec-l');
   var sm=document.getElementById('sec-m');
   var nl=document.getElementById('nav-l');
@@ -1542,6 +1633,46 @@ function sw(tab){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+
+// ══════════════════════════════════════════
+//  SOLVER ANIMADO — FUNCIONES
+// ══════════════════════════════════════════
+window.selProb = function(id, idx){
+  // Cambiar tab activo
+  var tabs = document.querySelectorAll('#slv-'+id+' .prob-tab');
+  tabs.forEach(function(t,i){ t.className='prob-tab'+(i===idx?' active':''); });
+  // Mostrar problema seleccionado (ya pre-renderizado, mostrar todos los steps)
+  var scr = document.getElementById('scr-'+id);
+  for(var i=0;i<3;i++){
+    var prob = document.getElementById('prob-'+id+'-'+i);
+    if(prob) prob.style.display = (i===idx)?'block':'none';
+  }
+  // Mostrar todos los steps del problema seleccionado
+  var activeProb = document.getElementById('prob-'+id+'-'+idx);
+  if(activeProb){
+    activeProb.querySelectorAll('.s-step').forEach(function(s){ s.classList.add('show'); });
+  }
+}
+
+window.playSolver = function(id){
+  // Detectar qué problema está activo
+  var activeIdx = 0;
+  var tabs = document.querySelectorAll('#slv-'+id+' .prob-tab');
+  tabs.forEach(function(t,i){ if(t.classList.contains('active')) activeIdx=i; });
+  
+  var activeProb = document.getElementById('prob-'+id+'-'+activeIdx);
+  if(!activeProb) return;
+  
+  // Ocultar todos los steps
+  var steps = activeProb.querySelectorAll('.s-step');
+  steps.forEach(function(s){ s.classList.remove('show'); });
+  
+  // Animar uno por uno
+  steps.forEach(function(s, i){
+    setTimeout(function(){ s.classList.add('show'); }, i * 650);
+  });
+}
+
 // ── FIX NAVEGACIÓN INTERNA (Claude artifact viewer) ──
 // Intercepta todos los clicks en links #anchor y hace scroll con JS
 document.addEventListener('click', function(e){
@@ -1558,11 +1689,11 @@ document.addEventListener('click', function(e){
 }, true);
 
 // ── PANEL DE TEMAS (FAB) ──
-function openTopics(){
+window.openTopics = function(){
   document.getElementById('ts-overlay').classList.add('ts-open');
   document.body.style.overflow='hidden';
 }
-function closeTopics(e){
+window.closeTopics = function(e){
   if(!e || e.target===document.getElementById('ts-overlay')){
     document.getElementById('ts-overlay').classList.remove('ts-open');
     document.body.style.overflow='';
@@ -1573,7 +1704,7 @@ document.addEventListener('keydown',function(e){
 });
 
 // ── SIDEBAR MÓVIL ──
-function toggleSidebar(){
+window.toggleSidebar = function(){
   var sb = document.querySelector('.sidebar');
   var ov = document.getElementById('sb-overlay');
   var mb = document.getElementById('menu-btn');
@@ -1587,7 +1718,7 @@ function toggleSidebar(){
     mb.querySelectorAll('span')[2].style.transform='rotate(-45deg) translate(5px,-5px)';
   }
 }
-function closeSidebar(){
+window.closeSidebar = function(){
   var sb = document.querySelector('.sidebar');
   var ov = document.getElementById('sb-overlay');
   var mb = document.getElementById('menu-btn');
@@ -1607,9 +1738,51 @@ document.addEventListener('DOMContentLoaded', function(){
   });
 });
 
+
+// ══════════════════════════════════════════
+//  SOLVER DATA — 3 problemas animados por tema
+// ══════════════════════════════════════════
+// ══════════════════════════════════════════
+//  SOLVER ANIMADO — FUNCIONES
+// ══════════════════════════════════════════
+//  SOLVER DATA — 3 problemas animados por tema
+// ══════════════════════════════════════════
+
+// ══════════════════════════════════════════
+//  CONSTRUIR SOLVERS ANIMADOS
+// ══════════════════════════════════════════
+function buildSolver(id, probs){
+  var tabs = probs.map(function(p,i){
+    return '<button class="prob-tab'+(i===0?' active':'')+'" onclick="selProb(''+id+'','+i+')">Problema '+(i+1)+'</button>';
+  }).join('');
+  return '<div class="solver" id="slv-'+id+'">'
+    +'<div class="solver-hdr">'
+    +'<div class="solver-title">🎬 Resolución paso a paso</div>'
+    +'<button class="solver-replay" onclick="playSolver(''+id+'')">▶ Reproducir</button>'
+    +'</div>'
+    +'<div class="prob-tabs">'+tabs+'</div>'
+    +'<div class="solver-screen" id="scr-'+id+'"></div>'
+    +'</div>';
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  Object.keys(SD).forEach(function(id){
+    var card = document.getElementById(id);
+    if(card){
+      var body = card.querySelector('.card-body');
+      var quiz = body.querySelector('.quiz-section');
+      var html = buildSolver(id, SD[id]);
+      if(quiz) quiz.insertAdjacentHTML('beforebegin', html);
+      else body.insertAdjacentHTML('beforeend', html);
+      // Render primer problema sin animar
+      renderProb(id, 0, false);
+    }
+  });
+});
+
 // Active sidebar link on scroll
 var allLinks=document.querySelectorAll('.sb-link');
-function setActive(){
+window.setActive = function(){
   var scrollY=window.scrollY+100;
   var active=null;
   allLinks.forEach(function(link){
@@ -1839,7 +2012,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // ══════════════════════════════════════════
 //  VERIFICAR RESPUESTA
 // ══════════════════════════════════════════
-function checkQ(id, idx) {
+window.checkQ = function(id, idx) {
   var d = QZ[id];
   var optsDiv = document.getElementById('opts-'+id);
   var fb = document.getElementById('fb-'+id);
@@ -1868,7 +2041,7 @@ function checkQ(id, idx) {
 // ══════════════════════════════════════════
 //  REINICIAR QUIZ
 // ══════════════════════════════════════════
-function resetQ(id) {
+window.resetQ = function(id) {
   var optsDiv = document.getElementById('opts-'+id);
   var fb = document.getElementById('fb-'+id);
   var rst = document.getElementById('rst-'+id);
@@ -1884,7 +2057,7 @@ function resetQ(id) {
 // ══════════════════════════════════════════
 //  FUEGOS ARTIFICIALES 🎆
 // ══════════════════════════════════════════
-function launchFireworks(id) {
+window.launchFireworks = function(id) {
   var canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999;';
   document.body.appendChild(canvas);
