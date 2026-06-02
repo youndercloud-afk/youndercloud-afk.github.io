@@ -30,7 +30,7 @@ body{
   line-height:1.6;
 }
 [id]{scroll-margin-top:82px}
-.deco-fixed{position:fixed;pointer-events:none;z-index:999;}
+.deco-fixed{position:fixed;pointer-events:none;z-index:0;}
 .deco-tr{top:0;right:0;width:240px;height:240px;opacity:.5}
 .deco-bl{bottom:0;left:0;width:200px;height:200px;opacity:.45;transform:scaleX(-1)}
 .hdr{
@@ -400,56 +400,56 @@ strong{color:var(--text);font-weight:700}
     <div id="sheet-l">
       <div class="sheet-section">📝 Lengua</div>
       <div class="sheet-grid">
-        <a class="sheet-chip" href="#" onclick="goTo('yuxtaposicion');closeTopics();return false;"><span class="dot" style="background:#E84393"></span>Yuxtaposición</a>
-        <a class="sheet-chip" href="#" onclick="goTo('sustantivos');closeTopics();return false;"><span class="dot" style="background:#FF6B35"></span>Sustantivos</a>
-        <a class="sheet-chip" href="#" onclick="goTo('adjetivos');closeTopics();return false;"><span class="dot" style="background:#F7B731"></span>Adjetivos</a>
-        <a class="sheet-chip" href="#" onclick="goTo('verbos');closeTopics();return false;"><span class="dot" style="background:#20BF6B"></span>Verbos</a>
-        <a class="sheet-chip" href="#" onclick="goTo('adverbios');closeTopics();return false;"><span class="dot" style="background:#4361EE"></span>Adverbios</a>
-        <a class="sheet-chip" href="#" onclick="goTo('preposiciones');closeTopics();return false;"><span class="dot" style="background:#A55EEA"></span>Preposiciones</a>
-        <a class="sheet-chip" href="#" onclick="goTo('conjunciones');closeTopics();return false;"><span class="dot" style="background:#FC5C7D"></span>Conjunciones</a>
-        <a class="sheet-chip" href="#" onclick="goTo('comp-directo');closeTopics();return false;"><span class="dot" style="background:#FF9500"></span>Compl. Directo</a>
-        <a class="sheet-chip" href="#" onclick="goTo('paronimos');closeTopics();return false;"><span class="dot" style="background:#00B894"></span>Parónimos</a>
-        <a class="sheet-chip" href="#" onclick="goTo('voz-pasiva');closeTopics();return false;"><span class="dot" style="background:#6C5CE7"></span>Voz Pasiva</a>
-        <a class="sheet-chip" href="#" onclick="goTo('pron-relativos');closeTopics();return false;"><span class="dot" style="background:#F7C948"></span>Pron. Relativos</a>
-        <a class="sheet-chip" href="#" onclick="goTo('funciones-lengua');closeTopics();return false;"><span class="dot" style="background:#E84393"></span>Func. Lengua</a>
-        <a class="sheet-chip" href="#" onclick="goTo('tipos-textos');closeTopics();return false;"><span class="dot" style="background:#26C6DA"></span>Tipos Textos</a>
-        <a class="sheet-chip" href="#" onclick="goTo('analogias');closeTopics();return false;"><span class="dot" style="background:#FF7675"></span>Analogías</a>
-        <a class="sheet-chip" href="#" onclick="goTo('conectores-coherencia');closeTopics();return false;"><span class="dot" style="background:#E84393"></span>Conectores</a>
-        <a class="sheet-chip" href="#" onclick="goTo('sinonimos-antonimos');closeTopics();return false;"><span class="dot" style="background:#F7B731"></span>Sinónimos/Ant.</a>
-        <a class="sheet-chip" href="#" onclick="goTo('pragmatica');closeTopics();return false;"><span class="dot" style="background:#26C6DA"></span>Pragmática</a>
-        <a class="sheet-chip" href="#" onclick="goTo('puntuacion');closeTopics();return false;"><span class="dot" style="background:#FF7675"></span>Puntuación</a>
-        <a class="sheet-chip" href="#" onclick="goTo('ortografia-tildes');closeTopics();return false;"><span class="dot" style="background:#00B894"></span>Ortografía</a>
-        <a class="sheet-chip" href="#" onclick="goTo('concordancia');closeTopics();return false;"><span class="dot" style="background:#A55EEA"></span>Concordancia</a>
+        <a class="sheet-chip" href="#yuxtaposicion" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#E84393"></span>Yuxtaposición</a>
+        <a class="sheet-chip" href="#sustantivos" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#FF6B35"></span>Sustantivos</a>
+        <a class="sheet-chip" href="#adjetivos" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#F7B731"></span>Adjetivos</a>
+        <a class="sheet-chip" href="#verbos" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#20BF6B"></span>Verbos</a>
+        <a class="sheet-chip" href="#adverbios" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#4361EE"></span>Adverbios</a>
+        <a class="sheet-chip" href="#preposiciones" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#A55EEA"></span>Preposiciones</a>
+        <a class="sheet-chip" href="#conjunciones" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#FC5C7D"></span>Conjunciones</a>
+        <a class="sheet-chip" href="#comp-directo" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#FF9500"></span>Compl. Directo</a>
+        <a class="sheet-chip" href="#paronimos" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#00B894"></span>Parónimos</a>
+        <a class="sheet-chip" href="#voz-pasiva" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#6C5CE7"></span>Voz Pasiva</a>
+        <a class="sheet-chip" href="#pron-relativos" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#F7C948"></span>Pron. Relativos</a>
+        <a class="sheet-chip" href="#funciones-lengua" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#E84393"></span>Func. Lengua</a>
+        <a class="sheet-chip" href="#tipos-textos" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#26C6DA"></span>Tipos Textos</a>
+        <a class="sheet-chip" href="#analogias" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#FF7675"></span>Analogías</a>
+        <a class="sheet-chip" href="#conectores-coherencia" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#E84393"></span>Conectores</a>
+        <a class="sheet-chip" href="#sinonimos-antonimos" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#F7B731"></span>Sinónimos/Ant.</a>
+        <a class="sheet-chip" href="#pragmatica" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#26C6DA"></span>Pragmática</a>
+        <a class="sheet-chip" href="#puntuacion" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#FF7675"></span>Puntuación</a>
+        <a class="sheet-chip" href="#ortografia-tildes" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#00B894"></span>Ortografía</a>
+        <a class="sheet-chip" href="#concordancia" data-sec="l" onclick="return chipTo(event,this)"><span class="dot" style="background:#A55EEA"></span>Concordancia</a>
       </div>
     </div>
     <div id="sheet-m" style="display:none">
       <div class="sheet-section">🔢 Matemáticas</div>
       <div class="sheet-grid">
-        <a class="sheet-chip" href="#" onclick="goTo('ecuaciones-lineales');closeTopics();return false;"><span class="dot" style="background:#1565C0"></span>Ec. Lineales</a>
-        <a class="sheet-chip" href="#" onclick="goTo('sistemas-ecuaciones');closeTopics();return false;"><span class="dot" style="background:#283593"></span>Sistemas Ec.</a>
-        <a class="sheet-chip" href="#" onclick="goTo('funcion-lineal');closeTopics();return false;"><span class="dot" style="background:#00838F"></span>Función Lineal</a>
-        <a class="sheet-chip" href="#" onclick="goTo('porcentajes-proporciones');closeTopics();return false;"><span class="dot" style="background:#2E7D32"></span>Porcentajes</a>
-        <a class="sheet-chip" href="#" onclick="goTo('probabilidad');closeTopics();return false;"><span class="dot" style="background:#6A1B9A"></span>Probabilidad</a>
-        <a class="sheet-chip" href="#" onclick="goTo('ecuaciones-cuadraticas');closeTopics();return false;"><span class="dot" style="background:#BF360C"></span>Ec. Cuadráticas</a>
-        <a class="sheet-chip" href="#" onclick="goTo('polinomios');closeTopics();return false;"><span class="dot" style="background:#4E342E"></span>Polinomios</a>
-        <a class="sheet-chip" href="#" onclick="goTo('exponentes-radicales');closeTopics();return false;"><span class="dot" style="background:#37474F"></span>Exponentes</a>
-        <a class="sheet-chip" href="#" onclick="goTo('fracciones-algebraicas');closeTopics();return false;"><span class="dot" style="background:#880E4F"></span>Fracciones Alg.</a>
-        <a class="sheet-chip" href="#" onclick="goTo('ley-senos');closeTopics();return false;"><span class="dot" style="background:#2980B9"></span>Ley Senos/Cos.</a>
-        <a class="sheet-chip" href="#" onclick="goTo('trigonometria');closeTopics();return false;"><span class="dot" style="background:#8E44AD"></span>Trigonometría</a>
-        <a class="sheet-chip" href="#" onclick="goTo('recta');closeTopics();return false;"><span class="dot" style="background:#16A085"></span>Recta</a>
-        <a class="sheet-chip" href="#" onclick="goTo('parabola');closeTopics();return false;"><span class="dot" style="background:#D35400"></span>Parábola</a>
-        <a class="sheet-chip" href="#" onclick="goTo('circunferencia');closeTopics();return false;"><span class="dot" style="background:#C0392B"></span>Circunferencia</a>
-        <a class="sheet-chip" href="#" onclick="goTo('areas');closeTopics();return false;"><span class="dot" style="background:#27AE60"></span>Áreas</a>
-        <a class="sheet-chip" href="#" onclick="goTo('regla-corresp');closeTopics();return false;"><span class="dot" style="background:#1565C0"></span>Regla Corresp.</a>
-        <a class="sheet-chip" href="#" onclick="goTo('combinaciones');closeTopics();return false;"><span class="dot" style="background:#6C3483"></span>Combinaciones</a>
-        <a class="sheet-chip" href="#" onclick="goTo('dispersion');closeTopics();return false;"><span class="dot" style="background:#117A65"></span>Dispersión</a>
-        <a class="sheet-chip" href="#" onclick="goTo('secciones-circulo');closeTopics();return false;"><span class="dot" style="background:#1A5276"></span>Secc. Círculo</a>
-        <a class="sheet-chip" href="#" onclick="goTo('areas-sombreadas');closeTopics();return false;"><span class="dot" style="background:#6E2F91"></span>Áreas Sombreadas</a>
-        <a class="sheet-chip" href="#" onclick="goTo('volumenes');closeTopics();return false;"><span class="dot" style="background:#1B4F72"></span>Volúmenes</a>
-        <a class="sheet-chip" href="#" onclick="goTo('dominios');closeTopics();return false;"><span class="dot" style="background:#922B21"></span>Dominios</a>
-        <a class="sheet-chip" href="#" onclick="goTo('valor-absoluto');closeTopics();return false;"><span class="dot" style="background:#145A32"></span>Valor Absoluto</a>
-        <a class="sheet-chip" href="#" onclick="goTo('func-exp');closeTopics();return false;"><span class="dot" style="background:#784212"></span>Func. Exp/Log</a>
-        <a class="sheet-chip" href="#" onclick="goTo('elipses');closeTopics();return false;"><span class="dot" style="background:#212F3D"></span>Elipses</a>
+        <a class="sheet-chip" href="#ecuaciones-lineales" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#1565C0"></span>Ec. Lineales</a>
+        <a class="sheet-chip" href="#sistemas-ecuaciones" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#283593"></span>Sistemas Ec.</a>
+        <a class="sheet-chip" href="#funcion-lineal" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#00838F"></span>Función Lineal</a>
+        <a class="sheet-chip" href="#porcentajes-proporciones" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#2E7D32"></span>Porcentajes</a>
+        <a class="sheet-chip" href="#probabilidad" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#6A1B9A"></span>Probabilidad</a>
+        <a class="sheet-chip" href="#ecuaciones-cuadraticas" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#BF360C"></span>Ec. Cuadráticas</a>
+        <a class="sheet-chip" href="#polinomios" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#4E342E"></span>Polinomios</a>
+        <a class="sheet-chip" href="#exponentes-radicales" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#37474F"></span>Exponentes</a>
+        <a class="sheet-chip" href="#fracciones-algebraicas" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#880E4F"></span>Fracciones Alg.</a>
+        <a class="sheet-chip" href="#ley-senos" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#2980B9"></span>Ley Senos/Cos.</a>
+        <a class="sheet-chip" href="#trigonometria" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#8E44AD"></span>Trigonometría</a>
+        <a class="sheet-chip" href="#recta" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#16A085"></span>Recta</a>
+        <a class="sheet-chip" href="#parabola" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#D35400"></span>Parábola</a>
+        <a class="sheet-chip" href="#circunferencia" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#C0392B"></span>Circunferencia</a>
+        <a class="sheet-chip" href="#areas" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#27AE60"></span>Áreas</a>
+        <a class="sheet-chip" href="#regla-corresp" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#1565C0"></span>Regla Corresp.</a>
+        <a class="sheet-chip" href="#combinaciones" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#6C3483"></span>Combinaciones</a>
+        <a class="sheet-chip" href="#dispersion" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#117A65"></span>Dispersión</a>
+        <a class="sheet-chip" href="#secciones-circulo" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#1A5276"></span>Secc. Círculo</a>
+        <a class="sheet-chip" href="#areas-sombreadas" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#6E2F91"></span>Áreas Sombreadas</a>
+        <a class="sheet-chip" href="#volumenes" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#1B4F72"></span>Volúmenes</a>
+        <a class="sheet-chip" href="#dominios" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#922B21"></span>Dominios</a>
+        <a class="sheet-chip" href="#valor-absoluto" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#145A32"></span>Valor Absoluto</a>
+        <a class="sheet-chip" href="#func-exp" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#784212"></span>Func. Exp/Log</a>
+        <a class="sheet-chip" href="#elipses" data-sec="m" onclick="return chipTo(event,this)"><span class="dot" style="background:#212F3D"></span>Elipses</a>
       </div>
     </div>
   </div>
@@ -475,54 +475,54 @@ strong{color:var(--text);font-weight:700}
 <aside class="sidebar">
   <div id="nav-l">
     <div class="sb-section">Lengua</div>
-    <a class="sb-link" href="#" onclick="goTo('yuxtaposicion');return false;"><span class="dot" style="background:#E84393"></span>Yuxtaposición</a>
-    <a class="sb-link" href="#" onclick="goTo('sustantivos');return false;"><span class="dot" style="background:#FF6B35"></span>Sustantivos</a>
-    <a class="sb-link" href="#" onclick="goTo('adjetivos');return false;"><span class="dot" style="background:#F7B731"></span>Adjetivos</a>
-    <a class="sb-link" href="#" onclick="goTo('verbos');return false;"><span class="dot" style="background:#20BF6B"></span>Verbos</a>
-    <a class="sb-link" href="#" onclick="goTo('adverbios');return false;"><span class="dot" style="background:#4361EE"></span>Adverbios</a>
-    <a class="sb-link" href="#" onclick="goTo('preposiciones');return false;"><span class="dot" style="background:#A55EEA"></span>Preposiciones</a>
-    <a class="sb-link" href="#" onclick="goTo('conjunciones');return false;"><span class="dot" style="background:#FC5C7D"></span>Conjunciones</a>
-    <a class="sb-link" href="#" onclick="goTo('comp-directo');return false;"><span class="dot" style="background:#FF9500"></span>Complemento Directo</a>
-    <a class="sb-link" href="#" onclick="goTo('paronimos');return false;"><span class="dot" style="background:#00B894"></span>Parónimos</a>
-    <a class="sb-link" href="#" onclick="goTo('voz-pasiva');return false;"><span class="dot" style="background:#6C5CE7"></span>Voz Pasiva</a>
-    <a class="sb-link" href="#" onclick="goTo('pron-relativos');return false;"><span class="dot" style="background:#F7C948"></span>Pronombres Relativos</a>
-    <a class="sb-link" href="#" onclick="goTo('funciones-lengua');return false;"><span class="dot" style="background:#E84393"></span>Funciones de la Lengua</a>
-    <a class="sb-link" href="#" onclick="goTo('tipos-textos');return false;"><span class="dot" style="background:#26C6DA"></span>Tipos de Textos</a>
-    <a class="sb-link" href="#" onclick="goTo('analogias');return false;"><span class="dot" style="background:#FF7675"></span>Analogías</a>
-    <a class="sb-link" href="#" onclick="goTo('conectores-coherencia');return false;"><span class="dot" style="background:#E84393"></span>Conectores y Cohesión</a>
-    <a class="sb-link" href="#" onclick="goTo('sinonimos-antonimos');return false;"><span class="dot" style="background:#F7B731"></span>Sinónimos y Antónimos</a>
-    <a class="sb-link" href="#" onclick="goTo('pragmatica');return false;"><span class="dot" style="background:#26C6DA"></span>Pragmática</a>
-    <a class="sb-link" href="#" onclick="goTo('puntuacion');return false;"><span class="dot" style="background:#FF7675"></span>Puntuación</a>
-    <a class="sb-link" href="#" onclick="goTo('ortografia-tildes');return false;"><span class="dot" style="background:#00B894"></span>Ortografía y Tildes</a>
-    <a class="sb-link" href="#" onclick="goTo('concordancia');return false;"><span class="dot" style="background:#A55EEA"></span>Concordancia</a>
+    <a class="sb-link" href="#yuxtaposicion" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#E84393"></span>Yuxtaposición</a>
+    <a class="sb-link" href="#sustantivos" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#FF6B35"></span>Sustantivos</a>
+    <a class="sb-link" href="#adjetivos" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#F7B731"></span>Adjetivos</a>
+    <a class="sb-link" href="#verbos" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#20BF6B"></span>Verbos</a>
+    <a class="sb-link" href="#adverbios" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#4361EE"></span>Adverbios</a>
+    <a class="sb-link" href="#preposiciones" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#A55EEA"></span>Preposiciones</a>
+    <a class="sb-link" href="#conjunciones" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#FC5C7D"></span>Conjunciones</a>
+    <a class="sb-link" href="#comp-directo" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#FF9500"></span>Complemento Directo</a>
+    <a class="sb-link" href="#paronimos" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#00B894"></span>Parónimos</a>
+    <a class="sb-link" href="#voz-pasiva" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#6C5CE7"></span>Voz Pasiva</a>
+    <a class="sb-link" href="#pron-relativos" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#F7C948"></span>Pronombres Relativos</a>
+    <a class="sb-link" href="#funciones-lengua" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#E84393"></span>Funciones de la Lengua</a>
+    <a class="sb-link" href="#tipos-textos" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#26C6DA"></span>Tipos de Textos</a>
+    <a class="sb-link" href="#analogias" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#FF7675"></span>Analogías</a>
+    <a class="sb-link" href="#conectores-coherencia" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#E84393"></span>Conectores y Cohesión</a>
+    <a class="sb-link" href="#sinonimos-antonimos" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#F7B731"></span>Sinónimos y Antónimos</a>
+    <a class="sb-link" href="#pragmatica" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#26C6DA"></span>Pragmática</a>
+    <a class="sb-link" href="#puntuacion" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#FF7675"></span>Puntuación</a>
+    <a class="sb-link" href="#ortografia-tildes" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#00B894"></span>Ortografía y Tildes</a>
+    <a class="sb-link" href="#concordancia" data-sec="l" onclick="return navTo(event,this)"><span class="dot" style="background:#A55EEA"></span>Concordancia</a>
   </div>
   <div id="nav-m" style="display:none">
     <div class="sb-section">Matemáticas</div>
-    <a class="sb-link" href="#" onclick="goTo('ecuaciones-lineales');return false;"><span class="dot" style="background:#1565C0"></span>Ecuaciones Lineales</a>
-    <a class="sb-link" href="#" onclick="goTo('sistemas-ecuaciones');return false;"><span class="dot" style="background:#283593"></span>Sistemas de Ecuaciones</a>
-    <a class="sb-link" href="#" onclick="goTo('funcion-lineal');return false;"><span class="dot" style="background:#00838F"></span>Función Lineal</a>
-    <a class="sb-link" href="#" onclick="goTo('porcentajes-proporciones');return false;"><span class="dot" style="background:#2E7D32"></span>Porcentajes y Proporciones</a>
-    <a class="sb-link" href="#" onclick="goTo('probabilidad');return false;"><span class="dot" style="background:#6A1B9A"></span>Probabilidad</a>
-    <a class="sb-link" href="#" onclick="goTo('ecuaciones-cuadraticas');return false;"><span class="dot" style="background:#BF360C"></span>Ecuaciones Cuadráticas</a>
-    <a class="sb-link" href="#" onclick="goTo('polinomios');return false;"><span class="dot" style="background:#4E342E"></span>Polinomios</a>
-    <a class="sb-link" href="#" onclick="goTo('exponentes-radicales');return false;"><span class="dot" style="background:#37474F"></span>Exponentes y Radicales</a>
-    <a class="sb-link" href="#" onclick="goTo('fracciones-algebraicas');return false;"><span class="dot" style="background:#880E4F"></span>Fracciones Algebraicas</a>
-    <a class="sb-link" href="#" onclick="goTo('ley-senos');return false;"><span class="dot" style="background:#2980B9"></span>Ley de Senos y Cosenos</a>
-    <a class="sb-link" href="#" onclick="goTo('trigonometria');return false;"><span class="dot" style="background:#8E44AD"></span>Sen, Cos, Tan</a>
-    <a class="sb-link" href="#" onclick="goTo('recta');return false;"><span class="dot" style="background:#16A085"></span>Fórmulas de la Recta</a>
-    <a class="sb-link" href="#" onclick="goTo('parabola');return false;"><span class="dot" style="background:#D35400"></span>Fórmulas de la Parábola</a>
-    <a class="sb-link" href="#" onclick="goTo('circunferencia');return false;"><span class="dot" style="background:#C0392B"></span>Circunferencia</a>
-    <a class="sb-link" href="#" onclick="goTo('areas');return false;"><span class="dot" style="background:#27AE60"></span>Áreas de Figuras</a>
-    <a class="sb-link" href="#" onclick="goTo('regla-corresp');return false;"><span class="dot" style="background:#1565C0"></span>Regla de Correspondencia</a>
-    <a class="sb-link" href="#" onclick="goTo('combinaciones');return false;"><span class="dot" style="background:#6C3483"></span>Combinaciones</a>
-    <a class="sb-link" href="#" onclick="goTo('dispersion');return false;"><span class="dot" style="background:#117A65"></span>Medidas de Dispersión</a>
-    <a class="sb-link" href="#" onclick="goTo('secciones-circulo');return false;"><span class="dot" style="background:#1A5276"></span>Secciones del Círculo</a>
-    <a class="sb-link" href="#" onclick="goTo('areas-sombreadas');return false;"><span class="dot" style="background:#6E2F91"></span>Áreas Sombreadas</a>
-    <a class="sb-link" href="#" onclick="goTo('volumenes');return false;"><span class="dot" style="background:#1B4F72"></span>Volúmenes</a>
-    <a class="sb-link" href="#" onclick="goTo('dominios');return false;"><span class="dot" style="background:#922B21"></span>Dominios</a>
-    <a class="sb-link" href="#" onclick="goTo('valor-absoluto');return false;"><span class="dot" style="background:#145A32"></span>Valor Absoluto</a>
-    <a class="sb-link" href="#" onclick="goTo('func-exp');return false;"><span class="dot" style="background:#784212"></span>Funciones Exponenciales</a>
-    <a class="sb-link" href="#" onclick="goTo('elipses');return false;"><span class="dot" style="background:#212F3D"></span>Elipses</a>
+    <a class="sb-link" href="#ecuaciones-lineales" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#1565C0"></span>Ecuaciones Lineales</a>
+    <a class="sb-link" href="#sistemas-ecuaciones" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#283593"></span>Sistemas de Ecuaciones</a>
+    <a class="sb-link" href="#funcion-lineal" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#00838F"></span>Función Lineal</a>
+    <a class="sb-link" href="#porcentajes-proporciones" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#2E7D32"></span>Porcentajes y Proporciones</a>
+    <a class="sb-link" href="#probabilidad" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#6A1B9A"></span>Probabilidad</a>
+    <a class="sb-link" href="#ecuaciones-cuadraticas" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#BF360C"></span>Ecuaciones Cuadráticas</a>
+    <a class="sb-link" href="#polinomios" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#4E342E"></span>Polinomios</a>
+    <a class="sb-link" href="#exponentes-radicales" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#37474F"></span>Exponentes y Radicales</a>
+    <a class="sb-link" href="#fracciones-algebraicas" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#880E4F"></span>Fracciones Algebraicas</a>
+    <a class="sb-link" href="#ley-senos" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#2980B9"></span>Ley de Senos y Cosenos</a>
+    <a class="sb-link" href="#trigonometria" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#8E44AD"></span>Sen, Cos, Tan</a>
+    <a class="sb-link" href="#recta" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#16A085"></span>Fórmulas de la Recta</a>
+    <a class="sb-link" href="#parabola" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#D35400"></span>Fórmulas de la Parábola</a>
+    <a class="sb-link" href="#circunferencia" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#C0392B"></span>Circunferencia</a>
+    <a class="sb-link" href="#areas" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#27AE60"></span>Áreas de Figuras</a>
+    <a class="sb-link" href="#regla-corresp" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#1565C0"></span>Regla de Correspondencia</a>
+    <a class="sb-link" href="#combinaciones" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#6C3483"></span>Combinaciones</a>
+    <a class="sb-link" href="#dispersion" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#117A65"></span>Medidas de Dispersión</a>
+    <a class="sb-link" href="#secciones-circulo" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#1A5276"></span>Secciones del Círculo</a>
+    <a class="sb-link" href="#areas-sombreadas" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#6E2F91"></span>Áreas Sombreadas</a>
+    <a class="sb-link" href="#volumenes" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#1B4F72"></span>Volúmenes</a>
+    <a class="sb-link" href="#dominios" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#922B21"></span>Dominios</a>
+    <a class="sb-link" href="#valor-absoluto" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#145A32"></span>Valor Absoluto</a>
+    <a class="sb-link" href="#func-exp" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#784212"></span>Funciones Exponenciales</a>
+    <a class="sb-link" href="#elipses" data-sec="m" onclick="return navTo(event,this)"><span class="dot" style="background:#212F3D"></span>Elipses</a>
   </div>
 </aside>
 
@@ -1729,22 +1729,6 @@ strong{color:var(--text);font-weight:700}
 </div>
 <!-- FIN LAYOUT -->
 <script>
-// ── GOTO (scroll + switch tab) ──
-window.goTo = function(id) {
-  var el = document.getElementById(id);
-  if(!el) return;
-  // Detect which section the element belongs to
-  var inMath = document.getElementById('sec-m').contains(el);
-  var currentMathVisible = document.getElementById('sec-m').classList.contains('visible');
-  if(inMath && !currentMathVisible) {
-    sw('m');
-  } else if(!inMath && currentMathVisible) {
-    sw('l');
-  }
-  // Small delay to let display:block render before scrolling
-  setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
-};
-
 /* ─────── DATOS QUIZ ─────── */
 var QZ = {
   'yuxtaposicion':{q:'¿Cuál de estos es un ejemplo de yuxtaposición?',opts:['Llegué y saludé.','Llegué aunque no quería.','Llegué, saludé, me fui.','Llegué porque me llamaron.'],ans:2,tip:'La yuxtaposición une oraciones <strong>sin nexo</strong>, solo con puntuación como la coma.'},
@@ -1762,16 +1746,16 @@ var QZ = {
   'tipos-textos':{q:'Un manual de instrucciones es un texto…',opts:['Narrativo','Argumentativo','Instruccional','Descriptivo'],ans:2,tip:'El texto <strong>instruccional</strong> guía acciones paso a paso usando verbos en imperativo.'},
   'analogias':{q:'PINCEL : PINTAR :: BISTURÍ : ___',opts:['HOSPITAL','MÉDICO','OPERAR','CORTAR'],ans:2,tip:'La relación es <strong>herramienta→función</strong>: un bisturí sirve para <em>operar</em>.'},
   'ley-senos':{q:'En un triángulo a=8, A=30°, B=45°. Usando la Ley de Senos, ¿cuánto vale b?',opts:['b≈8.5','b≈11.3','b≈9.7','b≈14.2'],ans:1,tip:'b = a·sen(B)/sen(A) = 8·sen(45°)/sen(30°) = 8·0.707/0.5 ≈ <strong>11.3</strong>'},
-  'trigonometria':{q:'Si sen(θ)=0.5, ¿cuánto vale θ?',opts:['30°','45°','60°','90°'],ans:0,tip:'sen(30°) = 1/2 = 0.5. Memoriza: <em>√0/2, √1/2, √2/2, √3/2, √4/2</em> para 0°,30°,45°,60°,90°.'},
+  'trigonometria':{q:'Si sen(θ)=0.5, ¿cuánto vale θ?',opts:['30°','45°','60°','90°'],ans:0,tip:'sen(30°) = 1/2 = 0.5. Memoriza: √0/2, √1/2, √2/2, √3/2, √4/2 para 0°,30°,45°,60°,90°.'},
   'recta':{q:'¿Cuál es la pendiente de la recta que pasa por (0,3) y (2,7)?',opts:['m=1','m=2','m=3','m=4'],ans:1,tip:'m = (7−3)/(2−0) = 4/2 = <strong>2</strong>'},
-  'parabola':{q:'En y=a(x−h)²+k, si a&gt;0 la parábola…',opts:['Abre hacia abajo','Abre hacia la derecha','Abre hacia arriba','Abre hacia la izquierda'],ans:2,tip:'Si <strong>a&gt;0</strong> → abre hacia <em>arriba</em> ↑. Si a&lt;0 → abre hacia abajo ↓.'},
+  'parabola':{q:'En y=a(x−h)²+k, si a>0 la parábola…',opts:['Abre hacia abajo','Abre hacia la derecha','Abre hacia arriba','Abre hacia la izquierda'],ans:2,tip:'Si <strong>a>0</strong> → abre hacia arriba ↑. Si a<0 → abre hacia abajo ↓.'},
   'circunferencia':{q:'En x²+y²+Dx+Ey+F=0, ¿cuál es el centro?',opts:['(D,E)','(D/2, E/2)','(−D/2, −E/2)','(−D, −E)'],ans:2,tip:'Centro: C(−D/2, −E/2). Los signos se invierten al completar el cuadrado.'},
   'areas':{q:'¿Cuánto mide el área de un trapecio con bases 6 y 10 y altura 4?',opts:['32 cm²','40 cm²','24 cm²','48 cm²'],ans:0,tip:'A=((b₁+b₂)×h)/2 = ((6+10)×4)/2 = 64/2 = <strong>32 cm²</strong>'},
   'regla-corresp':{q:'Si f(x)=3x²−2, ¿cuánto vale f(3)?',opts:['21','25','29','15'],ans:1,tip:'f(3)=3(9)−2=27−2=<strong>25</strong>'},
   'combinaciones':{q:'¿Cuántas formas hay de elegir 3 personas de un grupo de 5?',opts:['10','15','20','60'],ans:0,tip:'C(5,3)=5!/(3!×2!)=120/12=<strong>10</strong>'},
   'dispersion':{q:'¿Qué mide la desviación estándar?',opts:['El valor central del conjunto','La dispersión de los datos respecto a la media','El valor máximo menos el mínimo','El porcentaje de datos correctos'],ans:1,tip:'La desviación estándar (σ) mide qué tan dispersos están los datos alrededor de la <strong>media</strong>.'},
   'secciones-circulo':{q:'¿Cuál es el área de un sector circular con r=6 y θ=90°?',opts:['9π','6π','12π','18π'],ans:0,tip:'A=(90/360)×π×36 = (1/4)×36π = <strong>9π</strong>'},
-  'areas-sombreadas':{q:'Un cuadrado de lado 10 tiene un círculo inscrito de radio 5. El área sombreada (cuadrado−círculo) es…',opts:['100−25π','100−10π','50−25π','75−25π'],ans:0,tip:'A=l²−πr²= 100−π×25 = <strong>100−25π</strong> ≈ 21.46 cm²'},
+  'areas-sombreadas':{q:'Un cuadrado de lado 10 tiene un círculo inscrito de radio 5. El área sombreada es…',opts:['100−25π','100−10π','50−25π','75−25π'],ans:0,tip:'A=l²−πr²= 100−π×25 = <strong>100−25π</strong> ≈ 21.46 cm²'},
   'volumenes':{q:'¿Cuál es el volumen de un cilindro con r=3 y h=7?',opts:['21π','63π','42π','9π'],ans:1,tip:'V=π×r²×h=π×9×7=<strong>63π</strong>≈197.92 cm³'},
   'dominios':{q:'¿Cuál es el dominio de f(x)=√(x−5)?',opts:['x>5','x≥5','x≤5','Todos los reales'],ans:1,tip:'Para la raíz cuadrada necesito x−5≥0 → x≥5 → Dom=[5,+∞)'},
   'valor-absoluto':{q:'¿Cuál es la solución de |x−3|=5?',opts:['x=8','x=−2','x=8 ó x=−2','x=2'],ans:2,tip:'|x−3|=5 → x−3=5→x=8 ó x−3=−5→x=−2. <strong>Dos soluciones</strong>.'},
@@ -1783,10 +1767,25 @@ var QZ = {
 function buildQuiz(id) {
   var d = QZ[id]; if (!d) return;
   var el = document.getElementById('quiz-'+id); if (!el) return;
-  var btns = d.opts.map(function(o,i){
-    return '<button class="opt-btn" onclick="checkQ(\''+id+'\','+i+')">'+o+'</button>';
+  var btns = d.opts.map(function(o){
+    return '<button class="opt-btn">'+o+'</button>';
   }).join('');
-  el.innerHTML = '<div class="quiz-section"><div class="quiz-header"><span class="quiz-badge">✏️ Practica</span><button class="quiz-reset" id="rst-'+id+'" onclick="resetQ(\''+id+'\')">↺ Intentar</button></div><p class="quiz-q">'+d.q+'</p><div class="quiz-opts" id="opts-'+id+'">'+btns+'</div><div id="fb-'+id+'" style="display:none"></div></div>';
+  el.innerHTML = '<div class="quiz-section">'
+    + '<div class="quiz-header">'
+    + '<span class="quiz-badge">✏️ Practica</span>'
+    + '<button class="quiz-reset" id="rst-'+id+'" style="display:none">↺ Intentar</button>'
+    + '</div>'
+    + '<p class="quiz-q">'+d.q+'</p>'
+    + '<div class="quiz-opts" id="opts-'+id+'">'+btns+'</div>'
+    + '<div id="fb-'+id+'" style="display:none"></div>'
+    + '</div>';
+  // Attach event listeners (avoids inline-onclick escaping issues)
+  var opts = el.querySelectorAll('.opt-btn');
+  opts.forEach(function(btn, i) {
+    btn.addEventListener('click', function() { checkQ(id, i); });
+  });
+  var rst = document.getElementById('rst-'+id);
+  if (rst) rst.addEventListener('click', function() { resetQ(id); });
 }
 
 /* ─────── QUIZ CHECK ─────── */
@@ -1808,10 +1807,7 @@ window.checkQ = function(id, idx) {
   document.getElementById('rst-'+id).style.display = 'inline-block';
 };
 
-/* ─────── QUIZ RESET ─────── */
-window.resetQ = function(id) {
-  buildQuiz(id);
-};
+window.resetQ = function(id) { buildQuiz(id); };
 
 /* ─────── FIREWORKS ─────── */
 window.launchFireworks = function(id) {
@@ -1862,48 +1858,88 @@ window.selProb = function(id, idx) {
   scr.querySelectorAll('[id^="prob-'+id+'"]').forEach(function(d,i){
     d.style.display = i===idx ? 'block':'none';
   });
-  var tabs = document.querySelectorAll('#slv-'+id+' .prob-tab');
-  tabs.forEach(function(t,i){ t.classList.toggle('active',i===idx); });
+  document.querySelectorAll('#slv-'+id+' .prob-tab').forEach(function(t,i){
+    t.classList.toggle('active',i===idx);
+  });
 };
 
 window.playSolver = function(id) {
-  var activeProb = null;
   var scr = document.getElementById('scr-'+id); if (!scr) return;
+  var activeProb = null;
   scr.querySelectorAll('[id^="prob-'+id+'"]').forEach(function(d){
     if (d.style.display!=='none') activeProb=d;
   });
   if (!activeProb) return;
   var steps = activeProb.querySelectorAll('.s-step');
   steps.forEach(function(s){ s.classList.remove('show'); });
-  steps.forEach(function(s, i){
+  steps.forEach(function(s,i){
     setTimeout(function(){ s.classList.add('show'); }, 650*(i+1));
   });
 };
 
-/* ─────── NAVEGACIÓN ─────── */
+/* ─────── NAVEGACIÓN PRINCIPAL ─────── */
 window.sw = function(tab) {
-  // Switch sections
-  document.getElementById('sec-l').classList.toggle('visible', tab === 'l');
-  document.getElementById('sec-m').classList.toggle('visible', tab === 'm');
-  // Switch sidebars
-  document.getElementById('nav-l').style.display = tab === 'l' ? '' : 'none';
-  document.getElementById('nav-m').style.display = tab === 'm' ? '' : 'none';
-  // Update tab button styles
-  document.getElementById('btn-l').className = 'tab-btn' + (tab === 'l' ? ' tl' : '');
-  document.getElementById('btn-m').className = 'tab-btn' + (tab === 'm' ? ' tm' : '');
-  // Update mobile sheet panels
+  var secL = document.getElementById('sec-l');
+  var secM = document.getElementById('sec-m');
+  if (!secL || !secM) return;
+  // Mostrar/ocultar secciones con clase Y display directo (doble seguridad)
+  if (tab === 'm') {
+    secL.classList.remove('visible'); secL.style.display = 'none';
+    secM.classList.add('visible');    secM.style.display = 'block';
+  } else {
+    secM.classList.remove('visible'); secM.style.display = 'none';
+    secL.classList.add('visible');    secL.style.display = 'block';
+  }
+  // Sidebar nav
+  var navL = document.getElementById('nav-l');
+  var navM = document.getElementById('nav-m');
+  if (navL) navL.style.display = tab === 'l' ? '' : 'none';
+  if (navM) navM.style.display = tab === 'm' ? '' : 'none';
+  // Tab button estilos
+  var btnL = document.getElementById('btn-l');
+  var btnM = document.getElementById('btn-m');
+  if (btnL) btnL.className = 'tab-btn' + (tab === 'l' ? ' tl' : '');
+  if (btnM) btnM.className = 'tab-btn' + (tab === 'm' ? ' tm' : '');
+  // Mobile sheet
   var shL = document.getElementById('sheet-l');
   var shM = document.getElementById('sheet-m');
-  if(shL) shL.style.display = tab === 'l' ? '' : 'none';
-  if(shM) shM.style.display = tab === 'm' ? '' : 'none';
+  if (shL) shL.style.display = tab === 'l' ? '' : 'none';
+  if (shM) shM.style.display = tab === 'm' ? '' : 'none';
   window.scrollTo({top: 0, behavior: 'smooth'});
 };
 
-/* ─────── SIDEBAR ─────── */
+/* ─────── NAVEGACIÓN CON SCROLL (sidebar/chips) ─────── */
+window.navTo = function(e, link) {
+  e.preventDefault();
+  var id  = link.getAttribute('href').slice(1);
+  var sec = link.getAttribute('data-sec') || 'l';
+  sw(sec);
+  setTimeout(function(){
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 80);
+  return false;
+};
+
+window.chipTo = function(e, link) {
+  e.preventDefault();
+  closeTopics();
+  var id  = link.getAttribute('href').slice(1);
+  var sec = link.getAttribute('data-sec') || 'l';
+  sw(sec);
+  setTimeout(function(){
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 120);
+  return false;
+};
+
+/* ─────── SIDEBAR (móvil) ─────── */
 window.toggleSidebar = function() {
-  var sb = document.querySelector('.sidebar');
-  var ov = document.getElementById('sb-overlay');
+  var sb  = document.querySelector('.sidebar');
+  var ov  = document.getElementById('sb-overlay');
   var btn = document.getElementById('menu-btn');
+  if (!sb || !ov) return;
   var open = sb.classList.toggle('sb-open');
   ov.classList.toggle('sb-open', open);
   var spans = btn.querySelectorAll('span');
@@ -1916,51 +1952,46 @@ window.toggleSidebar = function() {
   }
 };
 window.closeSidebar = function() {
-  document.querySelector('.sidebar').classList.remove('sb-open');
-  document.getElementById('sb-overlay').classList.remove('sb-open');
-  var spans = document.getElementById('menu-btn').querySelectorAll('span');
-  spans.forEach(function(s){s.style.transform='';s.style.opacity='';});
+  var sb = document.querySelector('.sidebar');
+  var ov = document.getElementById('sb-overlay');
+  if (!sb || !ov) return;
+  sb.classList.remove('sb-open');
+  ov.classList.remove('sb-open');
+  document.getElementById('menu-btn').querySelectorAll('span').forEach(function(s){
+    s.style.transform=''; s.style.opacity='';
+  });
 };
 
-/* ─────── FAB TOPICS ─────── */
+/* ─────── FAB TOPICS (móvil) ─────── */
 window.openTopics = function() {
   var ov = document.getElementById('ts-overlay');
-  ov.style.display='flex';
-  setTimeout(function(){ ov.classList.add('ts-open'); },10);
+  if (!ov) return;
+  ov.style.display = 'flex';
+  setTimeout(function(){ ov.classList.add('ts-open'); }, 10);
 };
 window.closeTopics = function(e) {
-  if (e && e.target!==document.getElementById('ts-overlay')) return;
+  if (e && e.target !== document.getElementById('ts-overlay')) return;
   var ov = document.getElementById('ts-overlay');
+  if (!ov) return;
   ov.classList.remove('ts-open');
-  setTimeout(function(){ ov.style.display='none'; },300);
+  setTimeout(function(){ ov.style.display = 'none'; }, 300);
 };
 
-/* ─────── ACTIVE LINK ─────── */
+/* ─────── SCROLL SPY (active link) ─────── */
 window.setActive = function() {
   var section = document.querySelector('.section.visible');
   if (!section) return;
-  var cards = section.querySelectorAll('.card[id]');
   var scrollY = window.scrollY + 120;
   var current = '';
-  cards.forEach(function(c){
+  section.querySelectorAll('.card[id]').forEach(function(c){
     if (c.offsetTop <= scrollY) current = c.id;
   });
   document.querySelectorAll('.sb-link').forEach(function(a){
-    var href = a.getAttribute('href');
-    a.classList.toggle('active', href==='#'+current);
+    // Comparar con href="#id"
+    var href = a.getAttribute('href') || '';
+    a.classList.toggle('active', href === '#' + current);
   });
 };
-
-/* ─────── CLICK INTERCEPTOR (móvil) ─────── */
-document.addEventListener('click', function(e) {
-  var a = e.target.closest('a[href^="#"]');
-  if (!a) return;
-  var id = a.getAttribute('href').slice(1);
-  var el = document.getElementById(id); if (!el) return;
-  e.preventDefault();
-  closeSidebar();
-  el.scrollIntoView({behavior:'smooth', block:'start'});
-});
 
 /* ─────── INIT ─────── */
 document.addEventListener('DOMContentLoaded', function() {
